@@ -153,9 +153,18 @@ function Grammar({ points, level }) {
           <p>{g.note}</p>
           {g.forms && (
             <div className="gram-forms" aria-label="Cấu trúc khẳng định, phủ định và nghi vấn">
-              <div><strong>Khẳng định</strong><span className="hz">{g.forms.affirmative}</span></div>
-              <div><strong>Phủ định</strong><span className="hz">{g.forms.negative}</span></div>
-              <div><strong>Nghi vấn</strong><span className="hz">{g.forms.question}</span></div>
+              {[
+                ['affirmative', 'Khẳng định', 'f-aff'],
+                ['negative', 'Phủ định', 'f-neg'],
+                ['question', 'Nghi vấn', 'f-q'],
+              ].map(([k, label, cls]) =>
+                g.forms[k] ? (
+                  <div key={k} className={cls}>
+                    <strong>{label}</strong>
+                    <span className="hz" lang="zh">{g.forms[k]}</span>
+                  </div>
+                ) : null,
+              )}
             </div>
           )}
           <ul className="examples">

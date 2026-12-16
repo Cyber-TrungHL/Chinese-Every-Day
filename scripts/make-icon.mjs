@@ -20,19 +20,19 @@ const ty = +(262 - k * (minY + maxY) / 2).toFixed(1)
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e3f1fb"/>
-      <stop offset="0.55" stop-color="#a9cfec"/>
-      <stop offset="1" stop-color="#6fa6d2"/>
+      <stop offset="0" stop-color="#d4543a"/>
+      <stop offset="0.55" stop-color="#b83a26"/>
+      <stop offset="1" stop-color="#8e2a1a"/>
     </linearGradient>
     <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" rx="116" fill="url(#bg)"/>
   <path d="M116 0h280a116 116 0 0 1 116 116v40C380 120 132 120 0 156v-40A116 116 0 0 1 116 0z" fill="url(#shine)"/>
   <g transform="translate(${tx} ${ty}) scale(${k})">
-    <g transform="translate(0 900) scale(1 -1)" fill="#0f2c44" stroke="#0f2c44" stroke-width="34" stroke-linejoin="round">
+    <g transform="translate(0 900) scale(1 -1)" fill="#fff4ea" stroke="#fff4ea" stroke-width="34" stroke-linejoin="round">
       ${strokes.map((d) => `<path d="${d}"/>`).join('\n      ')}
     </g>
   </g>

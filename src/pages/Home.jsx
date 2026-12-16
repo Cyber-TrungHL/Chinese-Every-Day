@@ -1,6 +1,41 @@
 import { Link } from 'react-router-dom'
 import { useStored } from '../lib/storage'
 import { levelInfo, wordsOf, allWords, newWordCount } from '../data/hsk'
+import { InkScene, Seal } from '../components/InkScene'
+import { Py, SpeakBtn } from '../components/ui'
+
+// Chọn một từ HSK 1–3 cố định cho mỗi ngày
+function wordOfToday() {
+  const pool = [1, 2, 3].flatMap(wordsOf)
+  const d = new Date()
+  const day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000)
+  return pool[(day * 7919) % pool.length]
+}
+
+function DailyWord() {
+  const w = wordOfToday()
+  const date = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
+  return (
+    <section className="daily" aria-label="Chữ hôm nay">
+      <div className="daily-char">
+        <span className="hz daily-hz" lang="zh">{w.hz}</span>
+      </div>
+      <div className="daily-body">
+        <p className="eyebrow">Chữ hôm nay · {date}</p>
+        <div className="daily-line">
+          <Py text={w.py} className="lg" />
+          <SpeakBtn text={w.hz} small />
+        </div>
+        <p className="daily-vi">{w.vi}</p>
+        <p className="daily-meta">
+          <span className="daily-hv">{w.hv}</span>
+          <span>HSK {w.level} · {w.topic}</span>
+        </p>
+      </div>
+      <Link to={`/hsk/${w.level}`} className="daily-link">Xem từ vựng HSK {w.level} →</Link>
+    </section>
+  )
+}
 
 const stages = [
   { id: 'pinyin', title: 'Pinyin: thanh mẫu và vận mẫu', to: '/pinyin', time: '1–2 tuần', hz: '拼', desc: '21 thanh mẫu, 36 vận mẫu và quy tắc viết pinyin. Nền móng để đọc đúng mọi từ về sau.' },
@@ -32,13 +67,17 @@ export default function Home() {
   return (
     <div className="page">
       <section className="hero">
-        <div className="hero-mark hz-brush" aria-hidden="true">学</div>
+        <InkScene />
         <div className="hero-text">
-          <p className="eyebrow">Học tiếng Trung từ A đến Z</p>
-          <h1>Từ âm tiết đầu tiên đến HSK 6</h1>
+          <p className="eyebrow">Học tiếng Trung mỗi ngày</p>
+          <h1>
+            Mỗi ngày một nét chữ,
+            <br />
+            <span className="hero-accent">rồi sẽ thành núi.</span>
+          </h1>
           <p className="lede">
             Lộ trình 10 chặng cho người Việt: học phát âm, nhận mặt chữ, rồi đi qua từng cấp HSK với từ vựng,
-            ngữ pháp, flashcard và bài kiểm tra. Âm Hán Việt đi kèm mỗi từ, vì khoảng 60% từ vựng tiếng Việt có gốc Hán.
+            ngữ pháp, flashcard và bài kiểm tra. Mỗi từ đều kèm âm Hán Việt, vì phần lớn từ vựng tiếng Việt có gốc Hán.
           </p>
           <div className="row">
             {next ? (
@@ -49,7 +88,15 @@ export default function Home() {
             <Link to="/flashcard" className="btn ghost">Mở flashcard</Link>
           </div>
         </div>
+        <figure className="hero-poem">
+          <p className="hz-brush" lang="zh">书山有路勤为径</p>
+          <p className="hz-brush" lang="zh">学海无涯苦作舟</p>
+          <Seal text="每日" />
+          <figcaption>Núi sách có đường, chăm chỉ là lối; biển học không bờ, khổ luyện làm thuyền.</figcaption>
+        </figure>
       </section>
+
+      <DailyWord />
 
       <section className="stats" aria-label="Tiến độ">
         <div className="stat">
