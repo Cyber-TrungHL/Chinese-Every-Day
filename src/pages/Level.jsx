@@ -36,6 +36,7 @@ function LevelView({ level }) {
         <div className="level-actions">
           <Link to={`/flashcard?level=${level}`} className="btn primary">Học flashcard</Link>
           <Link to={`/kiem-tra?level=${level}`} className="btn ghost">Làm bài kiểm tra</Link>
+          <Link to={`/nghe-chep?level=${level}`} className="btn ghost">🎧 Nghe chép & viết</Link>
         </div>
       </header>
       <VoiceNotice />

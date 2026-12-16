@@ -83,13 +83,15 @@ export function BrushWriter({ text, size = 104 }) {
 
 // Tô theo nét: người học tự viết từng nét lên ô chữ, sai thì được gợi ý.
 // Viết xong cả từ thì được cộng nét mực.
-export function TraceWriter({ text, size = 150 }) {
+// outline=false: không hiện chữ mờ (viết lại từ trí nhớ). onDone(số nét sai) gọi khi viết xong cả từ.
+export function TraceWriter({ text, size = 150, outline = true, onDone, reward = true }) {
   const chars = [...text].filter(isHan).slice(0, 4)
   const host = useRef(null)
   const [idx, setIdx] = useState(0)
   const [done, setDone] = useState(false)
   const [mistakes, setMistakes] = useState(0)
   const [failed, setFailed] = useState(false)
+  const missRef = useRef(0)
 
   useEffect(() => {
     if (!host.current || done || !chars[idx]) return undefined
@@ -99,7 +101,7 @@ export function TraceWriter({ text, size = 150 }) {
       height: size,
       padding: 8,
       showCharacter: false,
-      showOutline: true,
+      showOutline: outline,
       strokeColor: css('--ink'),
       outlineColor: css('--line'),
       drawingColor: css('--seal'),
@@ -111,6 +113,7 @@ export function TraceWriter({ text, size = 150 }) {
     })
     w.quiz({
       onMistake: () => {
+        missRef.current += 1
         setMistakes((m) => m + 1)
         setMascot('sad', 900)
       },
@@ -119,16 +122,20 @@ export function TraceWriter({ text, size = 150 }) {
         if (idx + 1 < chars.length) setTimeout(() => setIdx((i) => i + 1), 500)
         else {
           setDone(true)
-          setMascot('cheer', 2200)
-          addInk(2, 'trace')
+          if (reward) {
+            setMascot('cheer', 2200)
+            addInk(2, 'trace')
+          }
+          onDone?.(missRef.current)
         }
       },
     })
     return () => w.cancelQuiz()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx, done, text])
+  }, [idx, done, text, outline])
 
   const again = () => {
+    missRef.current = 0
     setIdx(0)
     setMistakes(0)
     setDone(false)
@@ -144,7 +151,7 @@ export function TraceWriter({ text, size = 150 }) {
         {done ? (
           <>
             Hoàn thành{mistakes ? `, sai ${mistakes} nét` : ', không sai nét nào'}!{' '}
-            <button type="button" className="linkish" onClick={again}>Tô lại</button>
+            {!onDone && <button type="button" className="linkish" onClick={again}>Tô lại</button>}
           </>
         ) : chars.length > 1 ? `Chữ ${idx + 1}/${chars.length}` : 'Tô từng nét'}
       </p>

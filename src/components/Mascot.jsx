@@ -42,6 +42,7 @@ const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
 function routeMood(path) {
   if (path.startsWith('/kiem-tra')) return 'fight'
   if (path.startsWith('/chu-han')) return 'write'
+  if (path.startsWith('/nghe-chep')) return 'listen'
   if (path.startsWith('/hsk') || path.startsWith('/pinyin') || path.startsWith('/flashcard') || path.startsWith('/dich')) return 'read'
   return 'idle'
 }
