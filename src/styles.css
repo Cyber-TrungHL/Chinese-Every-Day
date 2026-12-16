@@ -1360,3 +1360,9 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
   .jc-ranks { gap: 2px; }
   .jc-ranks li small { white-space: normal; text-align: center; line-height: 1.15; font-size: .62rem; }
 }
+.theme-toggle .theme-swatch { position: relative; }
+.theme-toggle .theme-lock { position: absolute; right: -11px; top: -3px; font-size: 9px; line-height: 1; }
+.theme-toggle button.locked { opacity: .7; }
+.theme-toggle button.locked .theme-swatch { font-size: 15px; filter: grayscale(1); }
+.theme-toggle .theme-need { font-size: .62rem; font-weight: 500; color: var(--muted); line-height: 1.2; }
+.theme-toggle .theme-hint { grid-column: 1 / -1; margin: 2px 4px 2px; font-size: .66rem; line-height: 1.35; color: var(--muted); text-align: center; }

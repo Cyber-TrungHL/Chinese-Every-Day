@@ -288,11 +288,15 @@ export function ThemeToggle() {
             className={`special ${t.value} ${mode === t.value ? 'active' : ''} ${locked ? 'locked' : ''}`}
             onClick={() => !locked && setMode(t.value)}
           >
-            <span className="theme-swatch" aria-hidden="true">{locked ? '🔒' : t.mark}</span>
-            <span className="theme-label">{locked ? `${UNLOCKS[t.value]} 墨` : t.label}</span>
+            <span className="theme-swatch" aria-hidden="true">{t.mark}{locked && <span className="theme-lock">🔒</span>}</span>
+            <span className="theme-label">{t.label}</span>
+            {locked && <span className="theme-need">cần {UNLOCKS[t.value]} nét mực</span>}
           </button>
         )
       })}
+      {SPECIAL_THEMES.some((t) => total < UNLOCKS[t.value]) && (
+        <p className="theme-hint">Theme đặc biệt mở khóa bằng nét mực: học, ôn, làm bài đúng là tích được (bạn đang có {total}).</p>
+      )}
     </div>
   )
 }
