@@ -3,6 +3,7 @@ import { useStored } from '../lib/storage'
 import { levelInfo, wordsOf, allWords, newWordCount } from '../data/hsk'
 import { InkScene, Seal } from '../components/InkScene'
 import { Py, SpeakBtn } from '../components/ui'
+import { BrushWriter } from '../components/BrushWriter'
 
 // Chọn một từ HSK 1–3 cố định cho mỗi ngày
 function wordOfToday() {
@@ -17,9 +18,7 @@ function DailyWord() {
   const date = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
   return (
     <section className="daily" aria-label="Chữ hôm nay">
-      <div className="daily-char">
-        <span className="hz daily-hz" lang="zh">{w.hz}</span>
-      </div>
+      <BrushWriter text={w.hz} />
       <div className="daily-body">
         <p className="eyebrow">Chữ hôm nay · {date}</p>
         <div className="daily-line">

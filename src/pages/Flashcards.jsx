@@ -153,6 +153,7 @@ function Deck({ level, setParams }) {
         <div className="fc">
           <p className="muted small">Còn {queue.length} thẻ · Phím cách để lật, 1 = Quên, 2 = Nhớ</p>
           <button
+            key={card.id}
             type="button"
             className={`fc-card ${flipped ? 'flipped' : ''}`}
             onClick={() => {
