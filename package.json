@@ -19,7 +19,8 @@
     "pinyin-pro": "^3.29.5",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.4"
+    "react-router-dom": "^7.18.4",
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",

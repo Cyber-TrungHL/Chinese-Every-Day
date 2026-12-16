@@ -1,8 +1,8 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStored } from '../lib/storage'
 import { levelInfo, wordsOf, allWords, newWordCount } from '../data/hsk'
-import { InkScene, Seal } from '../components/InkScene'
+import { Hero3D } from '../components/Hero3D'
 import { SEASONS, useSeason } from '../lib/season'
 import { Py, SpeakBtn } from '../components/ui'
 import { BrushWriter, TraceWriter } from '../components/BrushWriter'
@@ -79,35 +79,6 @@ function DailyFront({ w, onFlip, hidden }) {
   )
 }
 
-// Hai câu thơ, rê chuột vào từng chữ để xem âm Hán Việt và nghĩa
-const POEM = [
-  [['书', 'thư', 'sách'], ['山', 'sơn', 'núi'], ['有', 'hữu', 'có'], ['路', 'lộ', 'đường'], ['勤', 'cần', 'chăm'], ['为', 'vi', 'làm'], ['径', 'kính', 'lối nhỏ']],
-  [['学', 'học', 'học'], ['海', 'hải', 'biển'], ['无', 'vô', 'không'], ['涯', 'nhai', 'bờ'], ['苦', 'khổ', 'khổ, chịu khó'], ['作', 'tác', 'làm'], ['舟', 'chu', 'thuyền']],
-]
-
-// Rê chuột trên tranh: các lớp núi, mặt trời, chim, thuyền lệch nhau tạo chiều sâu
-function useParallax() {
-  const ref = useRef(null)
-  const frame = useRef(0)
-  const onPointerMove = (e) => {
-    if (e.pointerType !== 'mouse') return
-    const el = ref.current
-    const r = el.getBoundingClientRect()
-    const x = ((e.clientX - r.left) / r.width - 0.5) * 2
-    const y = ((e.clientY - r.top) / r.height - 0.5) * 2
-    cancelAnimationFrame(frame.current)
-    frame.current = requestAnimationFrame(() => {
-      el.style.setProperty('--mx', x.toFixed(3))
-      el.style.setProperty('--my', y.toFixed(3))
-    })
-  }
-  const onPointerLeave = () => {
-    ref.current?.style.setProperty('--mx', 0)
-    ref.current?.style.setProperty('--my', 0)
-  }
-  return { ref, onPointerMove, onPointerLeave }
-}
-
 const stages = [
   { id: 'pinyin', title: 'Pinyin: thanh mẫu và vận mẫu', to: '/pinyin', time: '1–2 tuần', hz: '拼', desc: '21 thanh mẫu, 36 vận mẫu và quy tắc viết pinyin. Nền móng để đọc đúng mọi từ về sau.' },
   { id: 'tones', title: 'Bốn thanh điệu và biến điệu', to: '/pinyin', time: '1 tuần', hz: '声', desc: 'Nghe và phân biệt 4 thanh cùng thanh nhẹ, quy tắc biến điệu của thanh 3, 不 và 一.' },
@@ -134,7 +105,6 @@ export default function Home() {
   const knownAll = known(allWords().map((w) => w.id))
   const doneCount = stages.filter((s) => done[s.id]).length
   const next = stages.find((s) => !done[s.id])
-  const parallax = useParallax()
   const nowSeason = useSeason()
   const [preview, setPreview] = useState(null) // xem thử mùa khác, null = theo giờ thật
   const season = preview ? SEASONS.find((x) => x.id === preview) : nowSeason
@@ -146,8 +116,8 @@ export default function Home() {
 
   return (
     <div className="page">
-      <section className="hero" {...parallax}>
-        <InkScene season={season.id} />
+      <section className="hero hero-3d">
+        <Hero3D season={season.id} />
         <button
           type="button"
           className="season-tag"
@@ -178,17 +148,6 @@ export default function Home() {
             <Link to="/flashcard" className="btn ghost">Mở flashcard</Link>
           </div>
         </div>
-        <figure className="hero-poem">
-          {POEM.map((line, li) => (
-            <p key={li} className="hz-brush" lang="zh" aria-label={line.map((c) => c[0]).join('')}>
-              {line.map(([c, hv, vi]) => (
-                <span key={c} className="poem-ch" tabIndex={0} data-tip={`${hv} · ${vi}`}>{c}</span>
-              ))}
-            </p>
-          ))}
-          <Seal text="每日" />
-          <figcaption>Núi sách có đường, chăm chỉ là lối; biển học không bờ, khổ luyện làm thuyền.</figcaption>
-        </figure>
       </section>
 
       <DailyWord />
