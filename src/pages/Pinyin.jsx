@@ -5,6 +5,7 @@ import { speak } from '../lib/speak'
 import { setMascot } from '../lib/mascot'
 import { addInk } from '../lib/progress'
 import { toneOf, sample } from '../lib/pinyin'
+import { HeadArt } from '../components/HeadArt'
 
 const tabs = [
   { value: 'initials', label: 'Thanh mẫu' },
@@ -19,6 +20,7 @@ export default function Pinyin() {
   return (
     <div className="page">
       <header className="page-head">
+        <HeadArt hz={'音'} />
         <p className="eyebrow">Chặng 1–2</p>
         <h1>Pinyin & thanh điệu</h1>
         <p className="lede">

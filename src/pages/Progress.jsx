@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { levelInfo, newWordCount } from '../data/hsk'
 import { useStored } from '../lib/storage'
+import { HeadArt } from '../components/HeadArt'
 
 const LEVELS = [1, 2, 3, 4, 5, 6]
 const fmt = (t) => new Date(t).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' })
@@ -42,6 +43,7 @@ export default function Progress() {
     return (
       <div className="page">
         <header className="page-head">
+          <HeadArt hz={'进'} />
           <p className="eyebrow">Hồ sơ học tập</p>
           <h1>Tiến độ</h1>
         </header>
@@ -56,6 +58,7 @@ export default function Progress() {
   return (
     <div className="page">
       <header className="page-head">
+        <HeadArt hz={'进'} />
         <p className="eyebrow">Hồ sơ học tập</p>
         <h1>Tiến độ</h1>
         <p className="lede">Dữ liệu được lưu ngay trên thiết bị này, không cần đăng nhập. Đổi trình duyệt hoặc xóa dữ liệu trình duyệt sẽ mất tiến độ.</p>

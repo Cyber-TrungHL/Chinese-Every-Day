@@ -8,6 +8,7 @@ import { useStored } from '../lib/storage'
 import { Py, SpeakBtn, VoiceNotice } from '../components/ui'
 import { shuffle } from '../lib/pinyin'
 import { speak } from '../lib/speak'
+import { HeadArt } from '../components/HeadArt'
 
 // Hệ Leitner 6 hộp: hộp càng cao, càng lâu mới ôn lại (đơn vị: ngày)
 const INTERVAL = [0, 1, 2, 4, 7, 15]
@@ -100,6 +101,7 @@ function Deck({ level, setParams }) {
   return (
     <div className="page">
       <header className="page-head">
+        <HeadArt hz={'记'} />
         <p className="eyebrow">Ôn luyện</p>
         <h1>Flashcard</h1>
         <p className="lede">

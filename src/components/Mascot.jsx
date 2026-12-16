@@ -7,6 +7,7 @@ import { setMascot } from '../lib/mascot'
 import { wordsOf } from '../data/hsk'
 import { shuffle } from '../lib/pinyin'
 import { speak } from '../lib/speak'
+import { sameMeaning } from '../lib/meaning'
 
 // Thành ngữ quen thuộc về việc học (pinyin có biến điệu)
 const IDIOMS = [
@@ -216,7 +217,7 @@ function Idiom({ onBack }) {
 function makeQuestion() {
   const pool = [...wordsOf(1), ...wordsOf(2)]
   const [w, ...rest] = shuffle(pool)
-  const others = rest.filter((o) => o.vi !== w.vi).slice(0, 2)
+  const others = rest.filter((o) => !sameMeaning(o.vi, w.vi)).slice(0, 2)
   return { w, options: shuffle([w, ...others]) }
 }
 
@@ -301,12 +302,37 @@ function Panda() {
   return (
     <svg className="panda" viewBox="0 0 140 150" aria-hidden="true">
       <defs>
-        <radialGradient id="panda-fur" cx=".42" cy=".32" r=".8">
+        <radialGradient id="pd-fur" cx=".38" cy=".3" r=".85">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#ece4d6" />
+          <stop offset=".62" stopColor="#f7f2ea" />
+          <stop offset="1" stopColor="#dcd2c3" />
         </radialGradient>
+        <radialGradient id="pd-black" cx=".35" cy=".28" r=".9">
+          <stop offset="0" stopColor="#4a443e" />
+          <stop offset=".55" stopColor="#25211d" />
+          <stop offset="1" stopColor="#141210" />
+        </radialGradient>
+        <radialGradient id="pd-iris" cx=".45" cy=".4" r=".7">
+          <stop offset="0" stopColor="#5b4030" />
+          <stop offset=".6" stopColor="#22170f" />
+          <stop offset="1" stopColor="#0b0806" />
+        </radialGradient>
+        <linearGradient id="pd-hat" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#4d5c8a" />
+          <stop offset="1" stopColor="#222a45" />
+        </linearGradient>
+        <linearGradient id="pd-scarf" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#e8573c" />
+          <stop offset="1" stopColor="#a92e1d" />
+        </linearGradient>
+        <linearGradient id="pd-bag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#d8a065" />
+          <stop offset="1" stopColor="#a36a35" />
+        </linearGradient>
+        <filter id="pd-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6" /></filter>
+        <filter id="pd-shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" /></filter>
       </defs>
-      <ellipse className="p-shadow" cx="70" cy="143" rx="40" ry="5.5" />
+      <ellipse className="p-shadow" cx="70" cy="143" rx="38" ry="5" filter="url(#pd-shadow)" />
 
       {/* Giấy viết (khi làm bài) */}
       <g className="prop p-paper">
@@ -316,33 +342,36 @@ function Panda() {
       </g>
 
       <g className="p-bob">
-        {/* Chân */}
-        <ellipse className="p-leg" cx="51" cy="134" rx="14" ry="9" />
-        <ellipse className="p-leg" cx="89" cy="134" rx="14" ry="9" />
-        <ellipse className="p-pad" cx="51" cy="136.5" rx="6" ry="3.4" />
-        <ellipse className="p-pad" cx="89" cy="136.5" rx="6" ry="3.4" />
-        {/* Đuôi khăn bay phía sau như áo choàng */}
+        {/* Vạt khăn bay phía sau */}
         <g className="p-cape">
-          <path d="M50 90 C34 96 22 108 12 106 C18 116 30 118 38 112 C30 122 22 124 16 132 C32 134 44 120 52 104z" />
+          <path d="M50 90 C34 96 20 106 10 104 C16 115 29 118 37 112 C29 122 21 125 14 133 C31 136 45 121 53 104z" />
+          <path className="p-fold" d="M44 98 C34 104 26 109 18 110 M46 106 C38 116 30 123 22 129" />
         </g>
-        {/* Thân tròn, bụng màu kem */}
-        <path className="p-white" d="M70 80 C96 80 108 102 106 120 C104 135 88 139 70 139 C52 139 36 135 34 120 C32 102 44 80 70 80 Z" />
-        <ellipse className="p-belly" cx="70" cy="119" rx="19" ry="15" />
-        <path className="p-black" d="M37 101 q33 -19 66 0 l-1 10 q-32 -14 -64 0z" />
-        {/* Quai túi đeo chéo */}
-        <path className="p-strap" d="M45 93 L101 121" />
+        {/* Chân */}
+        <ellipse className="p-leg" cx="52" cy="134" rx="13.5" ry="9" />
+        <ellipse className="p-leg" cx="88" cy="134" rx="13.5" ry="9" />
+        <ellipse className="p-pad" cx="52" cy="137" rx="6" ry="3.2" />
+        <ellipse className="p-pad" cx="88" cy="137" rx="6" ry="3.2" />
+        {/* Thân */}
+        <path className="p-white" d="M70 82 C94 82 105 102 104 119 C103 134 88 139 70 139 C52 139 37 134 36 119 C35 102 46 82 70 82 Z" />
+        <ellipse className="p-belly" cx="70" cy="120" rx="18" ry="14" />
+        <path className="p-black" d="M38 102 q32 -18 64 0 l-1 9 q-31 -13 -62 0z" />
+        {/* Quai và túi da */}
+        <path className="p-strap" d="M45 94 L101 121" />
+        <path className="p-strap-hi" d="M46 93 L101 119.5" />
         <g className="p-bag">
-          <rect x="91" y="112" width="25" height="20" rx="4" className="p-bag-body" />
-          <path d="M91 117 q12.5 8 25 0 v-2.5 a2.5 2.5 0 0 0 -2.5 -2.5 h-20 a2.5 2.5 0 0 0 -2.5 2.5z" className="p-bag-flap" />
-          <circle cx="103.5" cy="121" r="2.2" className="p-clasp" />
+          <rect x="91" y="112" width="25" height="20" rx="4.5" className="p-bag-body" />
+          <rect x="93.5" y="114.5" width="20" height="15" rx="3" className="p-stitch" />
+          <path d="M91 117.5 q12.5 8 25 0 v-3 a3 3 0 0 0 -3 -3 h-19 a3 3 0 0 0 -3 3z" className="p-bag-flap" />
+          <circle cx="103.5" cy="121.5" r="2.3" className="p-clasp" />
         </g>
-        {/* Khăn quàng đỏ */}
+        {/* Khăn quàng */}
         <g className="p-scarf">
-          <path d="M43 85 q27 13 54 0 l1.5 8 q-28.5 14 -57 0z" />
+          <path d="M42 84 q28 14 56 0 l1.5 8.5 q-29.5 15 -59 0z" />
           <path d="M55 95 l-9 19 l7 -2.5 l3.5 5 z" />
           <path d="M60 95 l3 20 l5 -5 l4.5 3 z" />
-          <circle cx="57.5" cy="95" r="5" />
-          <path className="p-scarf-line" d="M45 89.5 q25 11.5 50 0" />
+          <ellipse cx="57.5" cy="95" rx="5.5" ry="4.8" />
+          <path className="p-scarf-line" d="M45 88.5 q25 12 50 0" />
         </g>
 
         {/* Sách (khi đọc) */}
@@ -352,14 +381,16 @@ function Panda() {
           <path d="M51 112 l14 3 M51 117 l14 3 M89 112 l-14 3 M89 117 l-14 3" className="p-book-line" />
         </g>
 
-        {/* Tay trái */}
+        {/* Tay */}
         <g className="p-arm p-arm-l">
           <ellipse className="p-black" cx="40" cy="106" rx="10" ry="16" transform="rotate(20 40 106)" />
         </g>
-        {/* Tay phải có đệm thịt hồng, cầm bút lông */}
         <g className="p-arm p-arm-r">
           <ellipse className="p-black" cx="100" cy="106" rx="10" ry="16" transform="rotate(-20 100 106)" />
-          <ellipse className="p-pad" cx="104" cy="116" rx="4.6" ry="3.6" transform="rotate(-20 104 116)" />
+          <ellipse className="p-pad" cx="104" cy="116" rx="4.8" ry="3.8" transform="rotate(-20 104 116)" />
+          <circle className="p-pad" cx="99.5" cy="119.5" r="1.4" />
+          <circle className="p-pad" cx="103" cy="121.8" r="1.4" />
+          <circle className="p-pad" cx="107" cy="121.4" r="1.4" />
           <g className="prop p-brush">
             <rect x="103" y="92" width="4" height="26" rx="2" transform="rotate(25 105 105)" className="p-brush-stick" />
             <path d="M110 117 q4 6 1 11 q-5 -3 -4 -10z" className="p-brush-tip" />
@@ -368,46 +399,57 @@ function Panda() {
 
         {/* Đầu */}
         <g className="p-head">
-          <circle className="p-black" cx="37" cy="29" r="14" />
-          <circle className="p-black" cx="103" cy="29" r="14" />
-          <circle className="p-ear-in" cx="38" cy="30" r="7" />
-          <circle className="p-ear-in" cx="102" cy="30" r="7" />
-          <ellipse className="p-white" cx="70" cy="56" rx="41" ry="35" />
-          <ellipse className="p-black" cx="53" cy="58" rx="11" ry="13.5" transform="rotate(-30 53 58)" />
-          <ellipse className="p-black" cx="87" cy="58" rx="11" ry="13.5" transform="rotate(30 87 58)" />
+          <circle className="p-black" cx="35" cy="26" r="15" />
+          <circle className="p-black" cx="105" cy="26" r="15" />
+          <circle className="p-ear-in" cx="36.5" cy="27.5" r="7.5" />
+          <circle className="p-ear-in" cx="103.5" cy="27.5" r="7.5" />
+          <ellipse className="p-white" cx="70" cy="55" rx="43" ry="36" />
+          <ellipse className="p-head-hi" cx="56" cy="36" rx="16" ry="8" filter="url(#pd-blur)" />
+          <ellipse className="p-black" cx="52" cy="58" rx="12" ry="14.5" transform="rotate(-32 52 58)" />
+          <ellipse className="p-black" cx="88" cy="58" rx="12" ry="14.5" transform="rotate(32 88 58)" />
           <g className="p-eyes">
-            <circle className="p-eye" cx="55" cy="57" r="6.2" />
-            <circle className="p-eye" cx="85" cy="57" r="6.2" />
-            <circle className="p-pupil" cx="55.6" cy="57.6" r="4.7" />
-            <circle className="p-pupil" cx="84.4" cy="57.6" r="4.7" />
-            <circle className="p-shine" cx="57.2" cy="55.6" r="1.9" />
-            <circle className="p-shine" cx="86" cy="55.6" r="1.9" />
-            <circle className="p-shine" cx="54" cy="59.8" r=".9" />
-            <circle className="p-shine" cx="82.8" cy="59.8" r=".9" />
+            <circle className="p-eye" cx="54.5" cy="57" r="7.2" />
+            <circle className="p-eye" cx="85.5" cy="57" r="7.2" />
+            <circle className="p-pupil" cx="55.2" cy="57.6" r="5.6" />
+            <circle className="p-pupil" cx="84.8" cy="57.6" r="5.6" />
+            <circle className="p-shine" cx="57.2" cy="55.2" r="2.4" />
+            <circle className="p-shine" cx="86.8" cy="55.2" r="2.4" />
+            <circle className="p-shine" cx="53.2" cy="60.4" r="1.1" />
+            <circle className="p-shine" cx="82.8" cy="60.4" r="1.1" />
           </g>
-          <path className="p-closed" d="M49 58 q6 4 12 0 M79 58 q6 4 12 0" />
-          <ellipse className="p-cheek" cx="44" cy="73" rx="6.5" ry="4.5" />
-          <ellipse className="p-cheek" cx="96" cy="73" rx="6.5" ry="4.5" />
-          <path className="p-black" d="M64.5 67 q5.5 -3 11 0 q-1 4.5 -5.5 5.5 q-4.5 -1 -5.5 -5.5z" />
-          <ellipse className="p-nose-shine" cx="68" cy="67.4" rx="1.6" ry=".9" />
-          <path className="p-mouth p-smile" d="M63.5 75 q3.2 4.2 6.5 0 q3.3 4.2 6.5 0" />
-          <path className="p-mouth p-open" d="M63 75 q7 11 14 0 z" />
-          <path className="p-mouth p-frown" d="M63 80 q7 -6 14 0" />
+          <path className="p-closed" d="M48 58 q6.5 4.5 13 0 M79 58 q6.5 4.5 13 0" />
+          <ellipse className="p-cheek" cx="42" cy="73" rx="7.5" ry="5" filter="url(#pd-blur)" />
+          <ellipse className="p-cheek" cx="98" cy="73" rx="7.5" ry="5" filter="url(#pd-blur)" />
+          <path className="p-nose" d="M64 66.5 q6 -3.2 12 0 q-1 5 -6 6 q-5 -1 -6 -6z" />
+          <ellipse className="p-nose-shine" cx="67.8" cy="67" rx="1.8" ry="1" />
+          <g className="p-mouth-wrap">
+            <g className="p-smile">
+              <path className="p-mouth-in" d="M63.5 75 q6.5 9 13 0 q-6.5 2.4 -13 0z" />
+              <path className="p-tongue" d="M66.6 79.4 q3.4 -2.6 6.8 0 q-3.4 2.4 -6.8 0z" />
+            </g>
+            <g className="p-open">
+              <path className="p-mouth-in" d="M62 75 q8 14 16 0 q-8 2.6 -16 0z" />
+              <path className="p-tongue" d="M65.5 81.5 q4.5 -3.4 9 0 q-4.5 3.6 -9 0z" />
+            </g>
+            <path className="p-mouth p-frown" d="M63 80 q7 -6 14 0" />
+          </g>
 
-          {/* Mũ thư sinh có tua vàng */}
-          <g className="p-hat" transform="rotate(-7 70 20)">
-            <path className="p-hat-band" d="M49 27 q21 -8 42 0 l-1.5 9 q-19.5 -6 -39 0z" />
-            <path className="p-hat-top" d="M29 17 L70 4 L111 17 L70 30 Z" />
-            <circle className="p-tassel-knot" cx="70" cy="17" r="2.4" />
-            <path className="p-tassel" d="M70 17 q24 1 33 5 v13" />
-            <ellipse className="p-tassel-knot" cx="103" cy="37" rx="2.6" ry="4.2" />
+          {/* Mũ thư sinh */}
+          <g className="p-hat" transform="rotate(-8 70 18)">
+            <path className="p-hat-band" d="M48 25 q22 -8 44 0 l-1.6 10 q-20.4 -6.5 -40.8 0z" />
+            <path className="p-hat-edge" d="M27 16 L70 30 L113 16 L113 19 L70 33 L27 19 Z" />
+            <path className="p-hat-top" d="M27 16 L70 2 L113 16 L70 30 Z" />
+            <path className="p-hat-sheen" d="M40 15 L70 5.5 L84 10 L52 19.5 Z" />
+            <circle className="p-tassel-knot" cx="70" cy="16" r="2.6" />
+            <path className="p-tassel" d="M70 16 q25 1 34 5 v13" />
+            <path className="p-tassel-end" d="M101.5 33 h5 l1.2 8 h-7.4z" />
           </g>
 
           {/* Tai nghe (khi nghe) */}
           <g className="prop p-phones">
-            <path d="M34 50 q36 -52 72 0" className="p-phones-band" />
-            <rect x="26" y="44" width="14" height="22" rx="6" className="p-phones-cup" />
-            <rect x="100" y="44" width="14" height="22" rx="6" className="p-phones-cup" />
+            <path d="M32 50 q38 -54 76 0" className="p-phones-band" />
+            <rect x="24" y="44" width="14" height="22" rx="6" className="p-phones-cup" />
+            <rect x="102" y="44" width="14" height="22" rx="6" className="p-phones-cup" />
           </g>
         </g>
       </g>

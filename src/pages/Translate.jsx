@@ -4,6 +4,7 @@ import { segment, pinyinSentence } from '../lib/segment'
 import { useStored } from '../lib/storage'
 import { speak } from '../lib/speak'
 import { Py, SpeakBtn, VoiceNotice } from '../components/ui'
+import { HeadArt } from '../components/HeadArt'
 
 const LANG = { zh: 'Tiếng Trung', vi: 'Tiếng Việt' }
 const EXAMPLES = ['你好，很高兴认识你。', '今天天气怎么样？', 'Tôi muốn học tiếng Trung.', 'Nhà vệ sinh ở đâu?', '我们一起去银行吧。']
@@ -139,6 +140,7 @@ export default function Translate() {
   return (
     <div className="page">
       <header className="page-head">
+        <HeadArt hz={'译'} />
         <p className="eyebrow">Công cụ</p>
         <h1>Dịch Trung ↔ Việt</h1>
         <p className="lede">

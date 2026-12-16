@@ -7,6 +7,7 @@ import { GrammarPractice } from '../components/GrammarPractice'
 import { Py, SpeakBtn, Tabs, VoiceNotice } from '../components/ui'
 import { speak } from '../lib/speak'
 import { useStored } from '../lib/storage'
+import { HeadArt } from '../components/HeadArt'
 
 export default function Level() {
   const level = Math.min(6, Math.max(1, Number(useParams().level) || 1))
@@ -22,6 +23,7 @@ function LevelView({ level }) {
   return (
     <div className="page">
       <header className="page-head level-head">
+        <HeadArt hz={'一二三四五六'[level - 1]} />
         <div>
           <p className="eyebrow">Chặng {level + 4} · Trình độ {info.cefr}</p>
           <h1>{info.label}</h1>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { strokes, strokeRules, radicals, structures } from '../data/hanzi'
 import { Py, SpeakBtn, Tabs } from '../components/ui'
 import StrokeGuide from '../components/StrokeGuide'
+import { HeadArt } from '../components/HeadArt'
 
 const tabs = [
   { value: 'strokes', label: 'Nét cơ bản' },
@@ -20,6 +21,7 @@ export default function Hanzi() {
   return (
     <div className="page">
       <header className="page-head">
+        <HeadArt hz={'字'} />
         <p className="eyebrow">Chặng 3–4</p>
         <h1>Chữ Hán & bộ thủ</h1>
         <p className="lede">

@@ -4,10 +4,12 @@ import { wordsOf, levelInfo } from '../data/hsk'
 import { useStored } from '../lib/storage'
 import { Py, VoiceNotice } from '../components/ui'
 import { joinPinyin, sample, shuffle } from '../lib/pinyin'
+import { sameMeaning } from '../lib/meaning'
 import { speak } from '../lib/speak'
 import { setMascot } from '../lib/mascot'
 import { addInk } from '../lib/progress'
 import { celebrate } from '../lib/celebrate'
+import { HeadArt } from '../components/HeadArt'
 
 const TYPES = {
   meaning: 'Chọn nghĩa đúng',
@@ -22,7 +24,7 @@ function buildQuiz(level, listen) {
   const types = ['meaning', 'hanzi', 'pinyin', ...(listen ? ['listen'] : [])]
   return sample(pool, N).map((w, i) => {
     const type = types[i % types.length]
-    const others = sample(pool.filter((o) => o.id !== w.id && o.vi !== w.vi && o.py !== w.py), 3)
+    const others = sample(pool.filter((o) => o.id !== w.id && !sameMeaning(o.vi, w.vi) && o.py !== w.py && o.hz !== w.hz), 3)
     return { type, word: w, options: shuffle([w, ...others]) }
   })
 }
@@ -82,6 +84,7 @@ export default function Quiz() {
   return (
     <div className="page">
       <header className="page-head">
+        <HeadArt hz={'考'} />
         <p className="eyebrow">Ôn luyện</p>
         <h1>Kiểm tra</h1>
         <p className="lede">Mỗi lượt 10 câu trộn bốn dạng: nghĩa, chữ Hán, pinyin và nghe. Điểm cao nhất của từng cấp hiện trên trang Tiến độ.</p>
