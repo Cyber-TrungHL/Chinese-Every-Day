@@ -1390,3 +1390,99 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
   .mood-cheer .p-tassel, .mood-cheer .p-tassel + .p-tassel-knot, .mood-wave .p-tassel, .mood-wave .p-tassel + .p-tassel-knot { animation: tassel .5s ease-in-out infinite alternate; }
   @keyframes tassel { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
 }
+
+/* ====== Tranh màu nước ở hero ====== */
+.wc {
+  --wc-glow: #f9d3ad; --wc-sun-core: #fcd6b0; --wc-sun: #ec8662; --wc-far: #b5cecb; --wc-mid: #8db4ad; --wc-mid2: #5d9188;
+  --wc-near: #4c7b70; --wc-water: #bfd9d3; --wc-water-deep: #93bbb4; --wc-pine: #3b5b45; --wc-pine-hi: #7a9a68; --wc-trunk: #5a4434;
+  --wc-maple: #e0723f; --wc-maple2: #c9462f; --wc-mist: #f7efe2; --wc-bird: #5b5048; --wc-sail: #d8b47e; --wc-hull: #4a3a2c;
+  color: var(--wc-mid2);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='thanhhoa']):not([data-theme='lantern']) .wc {
+    --wc-glow: #3d3654; --wc-sun-core: #fff4d6; --wc-sun: #e9d3a0; --wc-far: #3c4c5e; --wc-mid: #2f4452; --wc-mid2: #243845;
+    --wc-near: #1c2d35; --wc-water: #263b4c; --wc-water-deep: #182833; --wc-pine: #142219; --wc-pine-hi: #2f4a38; --wc-trunk: #3a2c22;
+    --wc-maple: #c9653f; --wc-maple2: #a8432c; --wc-mist: #14120e; --wc-bird: #d8ccb6; --wc-sail: #a68e6a; --wc-hull: #0f0d0b;
+  }
+}
+:root[data-theme='dark'] .wc {
+  --wc-glow: #3d3654; --wc-sun-core: #fff4d6; --wc-sun: #e9d3a0; --wc-far: #3c4c5e; --wc-mid: #2f4452; --wc-mid2: #243845;
+  --wc-near: #1c2d35; --wc-water: #263b4c; --wc-water-deep: #182833; --wc-pine: #142219; --wc-pine-hi: #2f4a38; --wc-trunk: #3a2c22;
+  --wc-maple: #c9653f; --wc-maple2: #a8432c; --wc-mist: #14120e; --wc-bird: #d8ccb6; --wc-sail: #a68e6a; --wc-hull: #0f0d0b;
+}
+:root[data-theme='thanhhoa'] .wc {
+  --wc-glow: #dbe6f8; --wc-sun-core: #d6e2f7; --wc-sun: #4c7cce; --wc-far: #c3d3ee; --wc-mid: #8ea8dc; --wc-mid2: #5576bf;
+  --wc-near: #3a5ca5; --wc-water: #cfdcf2; --wc-water-deep: #9bb3e0; --wc-pine: #1f3f80; --wc-pine-hi: #5577ba; --wc-trunk: #2a3f6e;
+  --wc-maple: #3d6cc2; --wc-maple2: #1f4fa3; --wc-mist: #eef2f7; --wc-bird: #2a3f6e; --wc-sail: #c9d7ef; --wc-hull: #1d2f57;
+}
+:root[data-theme='lantern'] .wc {
+  --wc-glow: #5a3a2a; --wc-sun-core: #ffe7b0; --wc-sun: #ffb347; --wc-far: #30365a; --wc-mid: #283055; --wc-mid2: #1f2646;
+  --wc-near: #1a2040; --wc-water: #1e2445; --wc-water-deep: #12162e; --wc-pine: #262d55; --wc-pine-hi: #46508a; --wc-trunk: #2a2033;
+  --wc-maple: #ff6b4a; --wc-maple2: #ff9a3c; --wc-mist: #0d1020; --wc-bird: #c9c1e6; --wc-sail: #e9b867; --wc-hull: #0a0c18;
+}
+.wc .s-glow { stop-color: var(--wc-glow); }
+.wc .s-sun-core { stop-color: var(--wc-sun-core); }
+.wc .s-sun { stop-color: var(--wc-sun); }
+.wc .s-far { stop-color: var(--wc-far); }
+.wc .s-mid { stop-color: var(--wc-mid); }
+.wc .s-mid2 { stop-color: var(--wc-mid2); }
+.wc .s-near { stop-color: var(--wc-near); }
+.wc .s-water { stop-color: var(--wc-water); }
+.wc .s-water-deep { stop-color: var(--wc-water-deep); }
+.wc .ink-sun { fill: url(#wc-sun); opacity: .95; }
+.wc .wc-halo { fill: var(--wc-sun); opacity: .28; }
+.wc .wc-ridge { fill: none; stroke: var(--wc-near); stroke-width: 2.4; stroke-linecap: round; opacity: .35; }
+.wc .ink-mist rect { fill: var(--wc-mist); opacity: .8; }
+.wc .wc-reflect ellipse { fill: var(--wc-sun); opacity: .5; }
+.wc .wc-ripple path { fill: none; stroke: var(--wc-mist); stroke-width: 1.6; stroke-linecap: round; opacity: .55; }
+.wc .wc-trunk { fill: none; stroke: var(--wc-trunk); stroke-width: 6; stroke-linecap: round; }
+.wc .wc-branch { fill: none; stroke: var(--wc-trunk); stroke-width: 2.6; stroke-linecap: round; }
+.wc .wc-needles { fill: var(--wc-pine); opacity: .92; }
+.wc .wc-needles-hi { fill: var(--wc-pine-hi); opacity: .55; }
+.wc .wc-reeds path { fill: none; stroke: var(--wc-pine); stroke-width: 1.6; stroke-linecap: round; opacity: .7; }
+.wc .wc-maple { fill: var(--wc-maple); opacity: .9; }
+.wc .wc-maple2 { fill: var(--wc-maple2); opacity: .9; }
+.wc .wc-hull { fill: var(--wc-hull); }
+.wc .wc-boat-shadow { fill: none; stroke: var(--wc-hull); stroke-width: 2; opacity: .25; }
+.wc .wc-mast { stroke: var(--wc-hull); stroke-width: 1.6; }
+.wc .wc-sail { fill: var(--wc-sail); }
+.wc .wc-birds { fill: none; stroke: var(--wc-bird); stroke-width: 1.6; stroke-linecap: round; }
+.wc .ink-boat, .wc .ink-birds { opacity: .85; }
+.wc .wc-paper { opacity: .16; mix-blend-mode: multiply; }
+.wc .wc-leaf { opacity: 0; }
+:root[data-theme='lantern'] .wc .wc-paper, :root[data-theme='dark'] .wc .wc-paper { mix-blend-mode: normal; opacity: .06; }
+@media (prefers-reduced-motion: no-preference) {
+  .wc .wc-leaf { transform-box: fill-box; transform-origin: center; animation: leaf-fall 9s linear infinite; }
+  @keyframes leaf-fall {
+    0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+    8% { opacity: .95; }
+    50% { transform: translate(-40px, 50px) rotate(200deg); }
+    85% { opacity: .85; }
+    100% { opacity: 0; transform: translate(-70px, 105px) rotate(420deg); }
+  }
+}
+
+/* Lúc bình thường Tiểu Trúc giơ tay chào như trong tranh, khăn đỏ bay phấp phới */
+.panda .p-cape path { fill: #c8412b; stroke: #8f2a1a; stroke-width: 1.2; stroke-linejoin: round; }
+.panda .p-cape { transform-box: view-box; transform-origin: 50px 96px; }
+.mood-idle .p-arm-r { transform: rotate(-118deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .p-cape { animation: cape 2.4s ease-in-out infinite; }
+  @keyframes cape { 0%, 100% { transform: rotate(0) scaleX(1); } 50% { transform: rotate(-6deg) scaleX(1.06); } }
+  .mood-idle .p-arm-r { animation: idle-wave 4s ease-in-out infinite; }
+  @keyframes idle-wave { 0%, 60%, 100% { transform: rotate(-118deg); } 68%, 84% { transform: rotate(-136deg); } 76%, 92% { transform: rotate(-104deg); } }
+}
+
+/* Chọn giao diện thu gọn một hàng ở đáy cột menu, gấu trúc ngồi ngay phía trên */
+.theme-toggle.compact { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; padding: 3px; }
+.theme-toggle.compact button, .theme-toggle.compact button.special { grid-column: auto; padding: 7px 2px; border-radius: 8px; }
+.theme-toggle.compact .theme-label, .theme-toggle.compact .theme-need { display: none; }
+.theme-toggle.compact .theme-swatch { font-size: 16px; }
+.theme-toggle.compact .theme-hint { font-size: .62rem; margin: 1px 2px 0; }
+@media (min-width: 861px) {
+  .rail { padding-bottom: 12px; gap: 16px; }
+  .rail-foot { margin-top: auto; padding-top: 132px; }
+  .mascot { bottom: 84px; }
+  .mascot-return { bottom: 92px; }
+}
+.ink-scene.wc { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }

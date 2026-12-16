@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { useStored } from '../lib/storage'
-import { addInk, DAILY_GOAL, useProgress } from '../lib/progress'
+import { load, useStored } from '../lib/storage'
+import { addInk, DAILY_GOAL, dayKey, streakOf, useProgress } from '../lib/progress'
 import { celebrate } from '../lib/celebrate'
 import { setMascot } from '../lib/mascot'
 import { wordsOf } from '../data/hsk'
@@ -86,7 +86,13 @@ export function Mascot() {
   useEffect(() => {
     setTemp(null)
     const m = routeMood(pathname)
-    const t = setTimeout(() => say(pick(LINES[m])), 600)
+    const t = setTimeout(() => {
+      const { days = [], today } = load('ink', {})
+      const streak = streakOf(days)
+      const learned = today?.date === dayKey()
+      if (m === 'idle' && streak > 0) say(learned ? `Giỏi lắm! 🔥 ${streak} ngày liên tiếp rồi!` : `Hôm nay bạn học chưa? 🔥 ${streak} ngày liên tiếp!`, 4200)
+      else say(pick(LINES[m]))
+    }, 600)
     return () => clearTimeout(t)
   }, [pathname])
 
@@ -315,6 +321,10 @@ function Panda() {
         <ellipse className="p-leg" cx="89" cy="134" rx="14" ry="9" />
         <ellipse className="p-pad" cx="51" cy="136.5" rx="6" ry="3.4" />
         <ellipse className="p-pad" cx="89" cy="136.5" rx="6" ry="3.4" />
+        {/* Đuôi khăn bay phía sau như áo choàng */}
+        <g className="p-cape">
+          <path d="M50 90 C34 96 22 108 12 106 C18 116 30 118 38 112 C30 122 22 124 16 132 C32 134 44 120 52 104z" />
+        </g>
         {/* Thân tròn, bụng màu kem */}
         <path className="p-white" d="M70 80 C96 80 108 102 106 120 C104 135 88 139 70 139 C52 139 36 135 34 120 C32 102 44 80 70 80 Z" />
         <ellipse className="p-belly" cx="70" cy="119" rx="19" ry="15" />

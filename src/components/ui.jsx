@@ -251,11 +251,11 @@ const SPECIAL_THEMES = [
   { value: 'lantern', label: 'Đèn Lồng', mark: '灯' },
 ]
 
-export function ThemeToggle() {
+export function ThemeToggle({ compact = false }) {
   const [mode, setMode] = useTheme()
   const { total } = useProgress()
   return (
-    <div className="theme-toggle" role="radiogroup" aria-label="Giao diện">
+    <div className={`theme-toggle ${compact ? 'compact' : ''}`} role="radiogroup" aria-label="Giao diện">
       {THEMES.map((t) => (
         <button
           key={t.value}
@@ -295,7 +295,11 @@ export function ThemeToggle() {
         )
       })}
       {SPECIAL_THEMES.some((t) => total < UNLOCKS[t.value]) && (
-        <p className="theme-hint">Theme đặc biệt mở khóa bằng nét mực: học, ôn, làm bài đúng là tích được (bạn đang có {total}).</p>
+        <p className="theme-hint">
+          {compact
+            ? <>🔒 Theme mới: {UNLOCKS.thanhhoa} / {UNLOCKS.lantern} nét mực</>
+            : <>Theme đặc biệt mở khóa bằng nét mực: học, ôn, làm bài đúng là tích được (bạn đang có {total}).</>}
+        </p>
       )}
     </div>
   )

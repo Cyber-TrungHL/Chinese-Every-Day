@@ -80,8 +80,7 @@ function Rail() {
       <JourneyBadge />
       <NavContent />
       <div className="rail-foot">
-        <p className="nav-head">Giao diện</p>
-        <ThemeToggle />
+        <ThemeToggle compact />
       </div>
     </aside>
   )
