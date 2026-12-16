@@ -138,11 +138,10 @@ function Vocab({ topics, level }) {
 function Grammar({ points, level }) {
   return (
     <div className="grammar-list">
-      {level === 3 && (
-        <p className="grammar-intro">
-          HSK 2.0 · HSK 3 có {points.length} trọng điểm ngữ pháp. Mỗi thẻ trình bày công thức, cách dùng và mẫu câu khẳng định, phủ định, nghi vấn.
-        </p>
-      )}
+      <p className="grammar-intro">
+        HSK 2.0 · HSK {level} có {points.length} trọng điểm ngữ pháp. Mỗi thẻ có công thức, cách dùng và câu ví dụ có pinyin;
+        nhiều thẻ có thêm mẫu câu khẳng định, phủ định, nghi vấn.
+      </p>
       {points.map((g, i) => (
         <article key={g.title} className="gram">
           <header>
