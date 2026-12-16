@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { vocab, levelInfo } from '../data/hsk'
 import { grammar } from '../data/grammar'
+import { exercises } from '../data/grammarExercises'
+import { GrammarPractice } from '../components/GrammarPractice'
 import { Py, SpeakBtn, Tabs, VoiceNotice } from '../components/ui'
 import { speak } from '../lib/speak'
 import { useStored } from '../lib/storage'
@@ -39,12 +41,15 @@ function LevelView({ level }) {
         tabs={[
           { value: 'vocab', label: `Từ vựng (${count})` },
           { value: 'grammar', label: `Ngữ pháp (${grammar[level].length})` },
+          { value: 'practice', label: `Bài tập (${exercises[level]?.length ?? 0})` },
         ]}
         value={tab}
         onChange={setTab}
         id="level-tabs"
       />
-      {tab === 'vocab' ? <Vocab topics={topics} level={level} /> : <Grammar points={grammar[level]} level={level} />}
+      {tab === 'vocab' && <Vocab topics={topics} level={level} />}
+      {tab === 'grammar' && <Grammar points={grammar[level]} level={level} />}
+      {tab === 'practice' && <GrammarPractice level={level} />}
       <nav className="pager" aria-label="Chuyển cấp">
         {level > 1 ? <Link to={`/hsk/${level - 1}`} className="btn ghost">← HSK {level - 1}</Link> : <span />}
         {level < 6 && <Link to={`/hsk/${level + 1}`} className="btn ghost">HSK {level + 1} →</Link>}
