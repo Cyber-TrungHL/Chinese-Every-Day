@@ -6,6 +6,8 @@ import { Py, VoiceNotice } from '../components/ui'
 import { joinPinyin, sample, shuffle } from '../lib/pinyin'
 import { speak } from '../lib/speak'
 import { setMascot } from '../lib/mascot'
+import { addInk } from '../lib/progress'
+import { celebrate } from '../lib/celebrate'
 
 const TYPES = {
   meaning: 'Chọn nghĩa đúng',
@@ -59,12 +61,15 @@ export default function Quiz() {
     setPicked(opt.id)
     const ok = opt.id === q.word.id
     setMascot(ok ? 'cheer' : 'sad', 1800)
+    if (ok) addInk(1, 'quiz')
     if (ok) setScore((s) => s + 1)
     else setWrong((w) => [...w, q.word])
     if (i === N - 1) {
       const final = score + (ok ? 1 : 0)
       setBest((b) => ({ ...b, [level]: Math.max(b[level] ?? 0, final) }))
       setHistory((h) => [{ t: Date.now(), level, score: final, total: N }, ...h].slice(0, 100))
+      addInk(5, 'quiz-done')
+      if (final >= 7) setTimeout(() => celebrate(final === N ? 'coins' : 'petals'), 300)
     }
   }
 

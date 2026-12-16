@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import HanziWriter from 'hanzi-writer'
 import { hanziWriterLoader, isHan } from '../lib/strokes'
+import { setMascot } from '../lib/mascot'
+import { addInk } from '../lib/progress'
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
@@ -76,5 +78,76 @@ export function BrushWriter({ text, size = 104 }) {
       ))}
       <span className="brush-hint">{writing ? 'Đang viết…' : 'Viết lại'}</span>
     </button>
+  )
+}
+
+// Tô theo nét: người học tự viết từng nét lên ô chữ, sai thì được gợi ý.
+// Viết xong cả từ thì được cộng nét mực.
+export function TraceWriter({ text, size = 150 }) {
+  const chars = [...text].filter(isHan).slice(0, 4)
+  const host = useRef(null)
+  const [idx, setIdx] = useState(0)
+  const [done, setDone] = useState(false)
+  const [mistakes, setMistakes] = useState(0)
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    if (!host.current || done || !chars[idx]) return undefined
+    host.current.innerHTML = ''
+    const w = HanziWriter.create(host.current, chars[idx], {
+      width: size,
+      height: size,
+      padding: 8,
+      showCharacter: false,
+      showOutline: true,
+      strokeColor: css('--ink'),
+      outlineColor: css('--line'),
+      drawingColor: css('--seal'),
+      highlightColor: css('--gold'),
+      drawingWidth: 22,
+      showHintAfterMisses: 2,
+      charDataLoader: hanziWriterLoader,
+      onLoadCharDataError: () => setFailed(true),
+    })
+    w.quiz({
+      onMistake: () => {
+        setMistakes((m) => m + 1)
+        setMascot('sad', 900)
+      },
+      onCorrectStroke: () => setMascot('write', 1200),
+      onComplete: () => {
+        if (idx + 1 < chars.length) setTimeout(() => setIdx((i) => i + 1), 500)
+        else {
+          setDone(true)
+          setMascot('cheer', 2200)
+          addInk(2, 'trace')
+        }
+      },
+    })
+    return () => w.cancelQuiz()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx, done, text])
+
+  const again = () => {
+    setIdx(0)
+    setMistakes(0)
+    setDone(false)
+  }
+
+  if (failed) return <div className="daily-char trace-box"><span className="hz daily-hz">{text}</span></div>
+  return (
+    <div className="trace">
+      <div className="daily-char trace-box" style={{ width: size, height: size }}>
+        {done ? <span className="hz trace-done" lang="zh">{text}</span> : <span ref={host} className="trace-host" />}
+      </div>
+      <p className="trace-status small">
+        {done ? (
+          <>
+            Hoàn thành{mistakes ? `, sai ${mistakes} nét` : ', không sai nét nào'}!{' '}
+            <button type="button" className="linkish" onClick={again}>Tô lại</button>
+          </>
+        ) : chars.length > 1 ? `Chữ ${idx + 1}/${chars.length}` : 'Tô từng nét'}
+      </p>
+    </div>
   )
 }

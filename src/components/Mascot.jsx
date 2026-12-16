@@ -1,6 +1,28 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useStored } from '../lib/storage'
+import { addInk, DAILY_GOAL, useProgress } from '../lib/progress'
+import { celebrate } from '../lib/celebrate'
+import { setMascot } from '../lib/mascot'
+import { wordsOf } from '../data/hsk'
+import { shuffle } from '../lib/pinyin'
+import { speak } from '../lib/speak'
+
+// Thành ngữ quen thuộc về việc học (pinyin có biến điệu)
+const IDIOMS = [
+  ['熟能生巧', 'shú néng shēng qiǎo', 'Quen tay hay việc: làm nhiều thì thành thạo.'],
+  ['温故知新', 'wēn gù zhī xīn', 'Ôn cũ để biết mới.'],
+  ['滴水穿石', 'dī shuǐ chuān shí', 'Nước chảy đá mòn: kiên trì thì việc khó cũng thành.'],
+  ['循序渐进', 'xún xù jiàn jìn', 'Tiến bộ từng bước theo đúng trình tự.'],
+  ['学无止境', 'xué wú zhǐ jìng', 'Việc học không có điểm dừng.'],
+  ['半途而废', 'bàn tú ér fèi', 'Bỏ dở giữa chừng (điều nên tránh).'],
+  ['一举两得', 'yì jǔ liǎng dé', 'Một việc làm mà được hai lợi ích.'],
+  ['画蛇添足', 'huà shé tiān zú', 'Vẽ rắn thêm chân: làm thừa nên hỏng việc.'],
+  ['守株待兔', 'shǒu zhū dài tù', 'Ôm cây đợi thỏ: trông chờ may mắn, không chịu cố gắng.'],
+  ['亡羊补牢', 'wáng yáng bǔ láo', 'Mất dê rồi sửa chuồng: sửa sai kịp thời vẫn chưa muộn.'],
+  ['井底之蛙', 'jǐng dǐ zhī wā', 'Ếch ngồi đáy giếng: hiểu biết hạn hẹp.'],
+  ['对牛弹琴', 'duì niú tán qín', 'Đàn gảy tai trâu: nói với người không hiểu.'],
+]
 
 // Lời gấu trúc nói theo từng tư thế
 const LINES = {
@@ -84,9 +106,38 @@ export function Mascot() {
     }
   }, [])
 
+  // Được cộng nét mực: hiện "+N", chúc mừng khi lên bậc / đạt mục tiêu / giữ chuỗi ngày
+  const [gain, setGain] = useState(null)
+  const gainTimer = useRef()
+  useEffect(() => {
+    const onInk = (e) => {
+      const d = e.detail
+      clearTimeout(gainTimer.current)
+      setGain({ n: d.n, k: Date.now() })
+      gainTimer.current = setTimeout(() => setGain(null), 1100)
+      if (d.rankUp) {
+        say(`Lên bậc ${d.rankUp.zh} ${d.rankUp.vi}! Chúc mừng bạn!`, 4200)
+        setMascot('cheer', 3000)
+        celebrate('coins')
+      } else if (d.goalReached) {
+        say(`Đạt mục tiêu ${DAILY_GOAL} nét mực hôm nay! 太棒了！`, 4000)
+        setMascot('cheer', 2600)
+        celebrate('petals')
+      } else if (d.newDay && d.streak > 1) {
+        say(`Chuỗi ${d.streak} ngày học liên tiếp! Giữ lửa nhé!`, 3600)
+      }
+    }
+    window.addEventListener('lthn-ink', onInk)
+    return () => window.removeEventListener('lthn-ink', onInk)
+  }, [])
+
+  const [panel, setPanel] = useState(null) // null | 'menu' | 'idiom' | 'quiz'
+  const progress = useProgress()
+
   useEffect(() => () => {
     clearTimeout(tempTimer.current)
     clearTimeout(lineTimer.current)
+    clearTimeout(gainTimer.current)
   }, [])
 
   if (off) {
@@ -102,16 +153,131 @@ export function Mascot() {
     clearTimeout(tempTimer.current)
     setTemp('wave')
     tempTimer.current = setTimeout(() => setTemp(null), 1600)
-    say(pick(LINES.wave))
+    setLine(null)
+    setPanel((p) => (p ? null : 'menu'))
   }
 
   return (
     <div className={`mascot mood-${mood}`} aria-live="polite">
-      {line && <p className="mascot-bubble">{line}</p>}
-      <button type="button" className="mascot-btn" onClick={poke} aria-label="Gấu trúc Tiểu Trúc, bấm để chào">
+      {line && !panel && <p className="mascot-bubble">{line}</p>}
+      {gain && <span key={gain.k} className="mascot-gain">+{gain.n} 墨</span>}
+      {panel && (
+        <div className="mascot-panel" role="dialog" aria-label="Tiểu Trúc">
+          <button type="button" className="mp-close" onClick={() => setPanel(null)} aria-label="Đóng">×</button>
+          {panel === 'menu' && (
+            <>
+              <p className="mp-title">你好！Mình là Tiểu Trúc 小竹.</p>
+              <p className="mp-goal">
+                Hôm nay: <b className="tabular">{Math.min(progress.today, DAILY_GOAL)}/{DAILY_GOAL}</b> nét mực
+                {progress.today >= DAILY_GOAL ? ' · đã đạt mục tiêu!' : ''}
+              </p>
+              <div className="mp-actions">
+                <button type="button" className="btn btn-sm" onClick={() => setPanel('idiom')}>Thành ngữ hôm nay</button>
+                <button type="button" className="btn btn-sm primary" onClick={() => setPanel('quiz')}>Đố nhanh 15 giây</button>
+              </div>
+            </>
+          )}
+          {panel === 'idiom' && <Idiom onBack={() => setPanel('menu')} />}
+          {panel === 'quiz' && <QuickQuiz onBack={() => setPanel('menu')} />}
+        </div>
+      )}
+      <button type="button" className="mascot-btn" onClick={poke} aria-label="Gấu trúc Tiểu Trúc, bấm để mở thành ngữ và câu đố" aria-expanded={!!panel}>
         <Panda />
       </button>
       <button type="button" className="mascot-close" onClick={() => setOff(true)} aria-label="Ẩn gấu trúc" title="Ẩn gấu trúc">×</button>
+    </div>
+  )
+}
+
+function Idiom({ onBack }) {
+  const [k, setK] = useState(() => Math.floor(Math.random() * IDIOMS.length))
+  const [zh, py, vi] = IDIOMS[k]
+  return (
+    <div className="mp-idiom">
+      <p className="hz mp-idiom-zh" lang="zh">{zh}</p>
+      <p className="ex-py">{py}</p>
+      <p className="small">{vi}</p>
+      <div className="mp-actions">
+        <button type="button" className="btn btn-sm" onClick={() => speak(zh)}>Nghe</button>
+        <button type="button" className="btn btn-sm" onClick={() => setK((x) => (x + 1) % IDIOMS.length)}>Câu khác</button>
+        <button type="button" className="linkish small" onClick={onBack}>Quay lại</button>
+      </div>
+    </div>
+  )
+}
+
+// Đố nhanh: chọn nghĩa đúng của một từ HSK 1–2 trong 15 giây
+function makeQuestion() {
+  const pool = [...wordsOf(1), ...wordsOf(2)]
+  const [w, ...rest] = shuffle(pool)
+  const others = rest.filter((o) => o.vi !== w.vi).slice(0, 2)
+  return { w, options: shuffle([w, ...others]) }
+}
+
+function QuickQuiz({ onBack }) {
+  const [q, setQ] = useState(makeQuestion)
+  const [left, setLeft] = useState(15)
+  const [picked, setPicked] = useState(null)
+  const [streak, setStreak] = useState(0)
+
+  useEffect(() => {
+    if (picked) return undefined
+    if (left <= 0) {
+      setPicked('timeout')
+      setStreak(0)
+      setMascot('sad', 1500)
+      return undefined
+    }
+    const t = setTimeout(() => setLeft((s) => s - 1), 1000)
+    return () => clearTimeout(t)
+  }, [left, picked])
+
+  const choose = (o) => {
+    if (picked) return
+    const ok = o.hz === q.w.hz
+    setPicked(o.hz)
+    setMascot(ok ? 'cheer' : 'sad', 1500)
+    if (ok) {
+      addInk(1, 'mascot-quiz')
+      setStreak((s) => s + 1)
+    } else setStreak(0)
+  }
+  const next = () => {
+    setQ(makeQuestion())
+    setLeft(15)
+    setPicked(null)
+  }
+
+  return (
+    <div className="mp-quiz">
+      <div className="mp-quiz-top">
+        <span className={`mp-timer ${left <= 5 && !picked ? 'hurry' : ''}`} style={{ '--p': left / 15 }}>{left}s</span>
+        {streak > 1 && <span className="small">Đúng liền {streak} câu!</span>}
+      </div>
+      <p className="hz mp-quiz-hz" lang="zh">{q.w.hz}</p>
+      <div className="mp-quiz-opts">
+        {q.options.map((o) => (
+          <button
+            key={o.hz}
+            type="button"
+            className={`choice ${picked ? (o.hz === q.w.hz ? 'right' : o.hz === picked ? 'wrong' : '') : ''}`}
+            disabled={!!picked}
+            onClick={() => choose(o)}
+          >
+            {o.vi}
+          </button>
+        ))}
+      </div>
+      {picked && (
+        <p className="small">
+          {picked === 'timeout' ? 'Hết giờ! ' : ''}
+          <span className="hz" lang="zh">{q.w.hz}</span> · {q.w.py} · {q.w.vi}
+        </p>
+      )}
+      <div className="mp-actions">
+        {picked && <button type="button" className="btn btn-sm primary" onClick={next} autoFocus>Câu tiếp</button>}
+        <button type="button" className="linkish small" onClick={onBack}>Quay lại</button>
+      </div>
     </div>
   )
 }

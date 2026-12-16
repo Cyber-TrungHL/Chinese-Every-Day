@@ -3,6 +3,8 @@ import { exercises } from '../data/grammarExercises'
 import { shuffle } from '../lib/pinyin'
 import { useStored } from '../lib/storage'
 import { setMascot, setMascotBase } from '../lib/mascot'
+import { addInk } from '../lib/progress'
+import { celebrate } from '../lib/celebrate'
 import { SpeakBtn } from './ui'
 
 const TYPE_LABEL = { fill: 'Điền vào chỗ trống', order: 'Sắp xếp thành câu', pick: 'Chọn câu đúng' }
@@ -49,7 +51,12 @@ export function GrammarPractice({ level }) {
     const final = score + (ok ? 1 : 0)
     if (ok) setScore(final)
     else setWrong((w) => [...w, ex])
-    if (i === total - 1) setBest((b) => ({ ...b, [level]: Math.max(b[level] ?? 0, final) }))
+    if (ok) addInk(2, 'grammar')
+    if (i === total - 1) {
+      setBest((b) => ({ ...b, [level]: Math.max(b[level] ?? 0, final) }))
+      addInk(5, 'grammar-done')
+      if (final / total >= 0.6) setTimeout(() => celebrate(final === total ? 'coins' : 'petals'), 300)
+    }
   }
   const next = () => {
     setResult(null)

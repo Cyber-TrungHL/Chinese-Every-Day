@@ -3,6 +3,7 @@ import { initials, finals, tones, sandhi, spellingRules, toneDrill } from '../da
 import { Py, SpeakBtn, ToneContour, Tabs, VoiceNotice } from '../components/ui'
 import { speak } from '../lib/speak'
 import { setMascot } from '../lib/mascot'
+import { addInk } from '../lib/progress'
 import { toneOf, sample } from '../lib/pinyin'
 
 const tabs = [
@@ -168,6 +169,7 @@ function Drill() {
     if (picked) return
     setPicked(t)
     setMascot(t === answer ? 'cheer' : 'sad', 1600)
+    if (t === answer) addInk(1, 'tone')
     if (t === answer) setScore((s) => s + 1)
   }
   const nextQ = () => {

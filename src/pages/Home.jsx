@@ -1,9 +1,12 @@
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStored } from '../lib/storage'
 import { levelInfo, wordsOf, allWords, newWordCount } from '../data/hsk'
 import { InkScene, Seal } from '../components/InkScene'
 import { Py, SpeakBtn } from '../components/ui'
-import { BrushWriter } from '../components/BrushWriter'
+import { BrushWriter, TraceWriter } from '../components/BrushWriter'
+import { grammar } from '../data/grammar'
+import { JourneyCard } from '../components/Journey'
 
 // Chọn một từ HSK 1–3 cố định cho mỗi ngày
 function wordOfToday() {
@@ -13,11 +16,47 @@ function wordOfToday() {
   return pool[(day * 7919) % pool.length]
 }
 
+// Câu ví dụ đã kiểm duyệt (lấy từ phần ngữ pháp) có chứa từ này; chọn câu ngắn nhất
+let sentences
+function exampleFor(hz) {
+  sentences ||= Object.values(grammar).flatMap((pts) => pts.flatMap((g) => g.ex))
+  return sentences.filter(([zh]) => zh.includes(hz)).sort((a, b) => a[0].length - b[0].length)[0] || null
+}
+
 function DailyWord() {
   const w = wordOfToday()
+  const [flipped, setFlipped] = useState(false)
+  const ex = exampleFor(w.hz)
+  return (
+    <section className="daily-flip" aria-label="Chữ hôm nay">
+      <div className={`daily-inner ${flipped ? 'flipped' : ''}`}>
+        <DailyFront w={w} onFlip={() => setFlipped(true)} hidden={flipped} />
+        <div className="daily daily-back" aria-hidden={!flipped} inert={!flipped}>
+          {flipped && <TraceWriter text={w.hz} />}
+          <div className="daily-body">
+            <p className="eyebrow">Tô theo nét · <span className="hz" lang="zh">{w.hz}</span> {w.hv}</p>
+            <p className="small muted">Dùng chuột hoặc ngón tay tô lần lượt từng nét theo đúng thứ tự. Sai nét sẽ được gợi ý.</p>
+            {ex ? (
+              <div className="daily-ex">
+                <div className="ex-main"><span className="hz ex-zh" lang="zh">{ex[0]}</span><SpeakBtn text={ex[0]} small /></div>
+                <span className="ex-py">{ex[1]}</span>
+                <span className="ex-vi">{ex[2]}</span>
+              </div>
+            ) : (
+              <p className="small muted">Từ này chưa có câu ví dụ trong phần ngữ pháp.</p>
+            )}
+          </div>
+          <button type="button" className="btn ghost btn-sm daily-turn" onClick={() => setFlipped(false)}>↺ Lật lại</button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function DailyFront({ w, onFlip, hidden }) {
   const date = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
   return (
-    <section className="daily" aria-label="Chữ hôm nay">
+    <div className="daily daily-front" aria-hidden={hidden} inert={hidden}>
       <BrushWriter text={w.hz} />
       <div className="daily-body">
         <p className="eyebrow">Chữ hôm nay · {date}</p>
@@ -31,9 +70,41 @@ function DailyWord() {
           <span>HSK {w.level} · {w.topic}</span>
         </p>
       </div>
-      <Link to={`/hsk/${w.level}`} className="daily-link">Xem từ vựng HSK {w.level} →</Link>
-    </section>
+      <div className="daily-side">
+        <button type="button" className="btn primary btn-sm" onClick={onFlip}>Lật thẻ · tập tô ✍</button>
+        <Link to={`/hsk/${w.level}`} className="daily-link">Xem từ vựng HSK {w.level} →</Link>
+      </div>
+    </div>
   )
+}
+
+// Hai câu thơ, rê chuột vào từng chữ để xem âm Hán Việt và nghĩa
+const POEM = [
+  [['书', 'thư', 'sách'], ['山', 'sơn', 'núi'], ['有', 'hữu', 'có'], ['路', 'lộ', 'đường'], ['勤', 'cần', 'chăm'], ['为', 'vi', 'làm'], ['径', 'kính', 'lối nhỏ']],
+  [['学', 'học', 'học'], ['海', 'hải', 'biển'], ['无', 'vô', 'không'], ['涯', 'nhai', 'bờ'], ['苦', 'khổ', 'khổ, chịu khó'], ['作', 'tác', 'làm'], ['舟', 'chu', 'thuyền']],
+]
+
+// Rê chuột trên tranh: các lớp núi, mặt trời, chim, thuyền lệch nhau tạo chiều sâu
+function useParallax() {
+  const ref = useRef(null)
+  const frame = useRef(0)
+  const onPointerMove = (e) => {
+    if (e.pointerType !== 'mouse') return
+    const el = ref.current
+    const r = el.getBoundingClientRect()
+    const x = ((e.clientX - r.left) / r.width - 0.5) * 2
+    const y = ((e.clientY - r.top) / r.height - 0.5) * 2
+    cancelAnimationFrame(frame.current)
+    frame.current = requestAnimationFrame(() => {
+      el.style.setProperty('--mx', x.toFixed(3))
+      el.style.setProperty('--my', y.toFixed(3))
+    })
+  }
+  const onPointerLeave = () => {
+    ref.current?.style.setProperty('--mx', 0)
+    ref.current?.style.setProperty('--my', 0)
+  }
+  return { ref, onPointerMove, onPointerLeave }
 }
 
 const stages = [
@@ -62,10 +133,11 @@ export default function Home() {
   const knownAll = known(allWords().map((w) => w.id))
   const doneCount = stages.filter((s) => done[s.id]).length
   const next = stages.find((s) => !done[s.id])
+  const parallax = useParallax()
 
   return (
     <div className="page">
-      <section className="hero">
+      <section className="hero" {...parallax}>
         <InkScene />
         <div className="hero-text">
           <p className="eyebrow">Học tiếng Trung mỗi ngày</p>
@@ -88,14 +160,21 @@ export default function Home() {
           </div>
         </div>
         <figure className="hero-poem">
-          <p className="hz-brush" lang="zh">书山有路勤为径</p>
-          <p className="hz-brush" lang="zh">学海无涯苦作舟</p>
+          {POEM.map((line, li) => (
+            <p key={li} className="hz-brush" lang="zh" aria-label={line.map((c) => c[0]).join('')}>
+              {line.map(([c, hv, vi]) => (
+                <span key={c} className="poem-ch" tabIndex={0} data-tip={`${hv} · ${vi}`}>{c}</span>
+              ))}
+            </p>
+          ))}
           <Seal text="每日" />
           <figcaption>Núi sách có đường, chăm chỉ là lối; biển học không bờ, khổ luyện làm thuyền.</figcaption>
         </figure>
       </section>
 
       <DailyWord />
+
+      <JourneyCard />
 
       <section className="stats" aria-label="Tiến độ">
         <div className="stat">
@@ -120,7 +199,8 @@ export default function Home() {
             const ids = s.level ? wordsOf(s.level).map((w) => w.id) : null
             const pct = ids ? Math.round((known(ids) / ids.length) * 100) : null
             return (
-              <li key={s.id} className={done[s.id] ? 'stage done' : 'stage'}>
+              <li key={s.id} className={`stage ${done[s.id] ? 'done' : ''} ${s === next ? 'current' : ''}`}>
+                {s === next && <span className="stage-here">Đang leo</span>}
                 <span className="stage-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="stage-hz hz" aria-hidden="true">{s.hz}</span>
                 <div className="stage-body">

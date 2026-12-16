@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { speak, canSpeak, hasChineseVoice } from '../lib/speak'
 import { syllables, toneOf } from '../lib/pinyin'
 import { useTheme } from '../lib/theme'
+import { UNLOCKS, useProgress } from '../lib/progress'
 import { CONTACT_URL, CONTACT_LABEL } from '../config'
 
 // Pinyin tô màu theo thanh điệu
@@ -245,8 +246,14 @@ const THEMES = [
   { value: 'system', label: 'Theo hệ thống', icon: <><rect x="3" y="4.5" width="18" height="12" rx="1.5" /><path d="M8.5 20h7M12 16.5V20" /></> },
 ]
 
+const SPECIAL_THEMES = [
+  { value: 'thanhhoa', label: 'Thanh Hoa', mark: '青' },
+  { value: 'lantern', label: 'Đèn Lồng', mark: '灯' },
+]
+
 export function ThemeToggle() {
   const [mode, setMode] = useTheme()
+  const { total } = useProgress()
   return (
     <div className="theme-toggle" role="radiogroup" aria-label="Giao diện">
       {THEMES.map((t) => (
@@ -266,6 +273,26 @@ export function ThemeToggle() {
           <span className="theme-label">{t.label}</span>
         </button>
       ))}
+      {SPECIAL_THEMES.map((t) => {
+        const locked = total < UNLOCKS[t.value]
+        const label = locked ? `${t.label} · mở khóa khi đạt ${UNLOCKS[t.value]} nét mực` : t.label
+        return (
+          <button
+            key={t.value}
+            type="button"
+            role="radio"
+            aria-checked={mode === t.value}
+            aria-disabled={locked}
+            aria-label={label}
+            title={label}
+            className={`special ${t.value} ${mode === t.value ? 'active' : ''} ${locked ? 'locked' : ''}`}
+            onClick={() => !locked && setMode(t.value)}
+          >
+            <span className="theme-swatch" aria-hidden="true">{locked ? '🔒' : t.mark}</span>
+            <span className="theme-label">{locked ? `${UNLOCKS[t.value]} 墨` : t.label}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }

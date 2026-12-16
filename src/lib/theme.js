@@ -7,9 +7,12 @@ const root = typeof document !== 'undefined' ? document.documentElement : null
 // Nếu trang được nhúng trong khung có sẵn data-theme (ví dụ trình xem artifact), giữ lại để khôi phục khi chọn "Hệ thống"
 const hostTheme = root?.getAttribute('data-theme') ?? null
 
+// Theme đặc biệt mở khóa bằng nét mực: 'thanhhoa' (Thanh Hoa Sứ), 'lantern' (Đêm Đèn Lồng)
+export const SPECIAL = ['thanhhoa', 'lantern']
+
 export function applyTheme(mode) {
   if (!root) return
-  if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode)
+  if (SPECIAL.includes(mode) || mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode)
   else if (hostTheme) root.setAttribute('data-theme', hostTheme)
   else root.removeAttribute('data-theme')
 }

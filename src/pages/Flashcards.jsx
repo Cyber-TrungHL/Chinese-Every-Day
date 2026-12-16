@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { setMascot } from '../lib/mascot'
+import { addInk } from '../lib/progress'
+import { celebrate } from '../lib/celebrate'
 import { wordsOf, levelInfo } from '../data/hsk'
 import { useStored } from '../lib/storage'
 import { Py, SpeakBtn, VoiceNotice } from '../components/ui'
@@ -55,6 +57,12 @@ function Deck({ level, setParams }) {
   const grade = (ok) => {
     setMascot(ok ? 'cheer' : 'sad', 1400)
     if (!card) return
+    if (ok) addInk(1, 'flashcard')
+    // Thẻ cuối cùng được nhớ: hết phiên, rắc hoa đào
+    if (ok && queue.length === 1) {
+      addInk(5, 'session')
+      setTimeout(() => celebrate('petals'), 200)
+    }
     setSrs((prev) => {
       const box = ok ? Math.min(5, (prev[card.id]?.box ?? 0) + 1) : 1
       return { ...prev, [card.id]: { box, due: Date.now() + (ok ? INTERVAL[box] * DAY : 0) } }

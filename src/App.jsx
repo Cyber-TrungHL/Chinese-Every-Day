@@ -11,6 +11,7 @@ import Progress from './pages/Progress'
 const Translate = lazy(() => import('./pages/Translate'))
 import { ThemeToggle, ContactButton } from './components/ui'
 import { Mascot } from './components/Mascot'
+import { JourneyBadge } from './components/Journey'
 
 const nav = [
   { to: '/', label: 'Lộ trình', hz: '路', end: true },
@@ -76,6 +77,7 @@ function Rail() {
   return (
     <aside className="rail">
       <Brand />
+      <JourneyBadge />
       <NavContent />
       <div className="rail-foot">
         <p className="nav-head">Giao diện</p>
@@ -127,6 +129,7 @@ function MobileNav() {
           <span className="mbar-app">Hán Ngữ Mỗi Ngày</span>
           <span className="mbar-page">{pageTitle(pathname)}</span>
         </div>
+        <JourneyBadge compact />
         <button
           ref={menuBtnRef}
           type="button"
