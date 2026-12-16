@@ -43,7 +43,7 @@ export function speak(text, rate = 0.8) {
     u.rate = rate
     const v = pickVoice()
     if (v) u.voice = v
-    // Gấu trúc đeo tai nghe trong lúc đọc (ước lượng theo độ dài câu, dừng khi đọc xong)
+    // Hạc giấy đeo tai nghe trong lúc đọc (ước lượng theo độ dài câu, dừng khi đọc xong)
     setMascot('listen', 900 + [...text].length * 380)
     u.onend = () => setMascot('listen', 350)
     window.speechSynthesis.speak(u)

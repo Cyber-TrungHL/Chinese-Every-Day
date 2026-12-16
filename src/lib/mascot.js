@@ -1,4 +1,4 @@
-// Báo cho gấu trúc linh vật biết người học đang làm gì.
+// Báo cho hạc giấy linh vật biết người học đang làm gì.
 // mood: 'listen' | 'cheer' | 'sad' | 'write' | 'read' | 'idle' | 'wave'
 // ms: giữ tư thế trong bao lâu rồi quay về tư thế nền.
 export function setMascot(mood, ms = 1800) {

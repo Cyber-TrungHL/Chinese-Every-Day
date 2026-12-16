@@ -34,7 +34,7 @@ export function GrammarPractice({ level }) {
   const [wrong, setWrong] = useState([])
   const [best, setBest] = useStored('grammarBest', {})
 
-  // Gấu trúc cầm bút trong lúc làm bài
+  // Hạc giấy ngậm bút trong lúc làm bài
   useEffect(() => {
     setMascotBase('write')
     return () => setMascotBase(null)
