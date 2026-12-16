@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { initials, finals, tones, sandhi, spellingRules, toneDrill } from '../data/pinyin'
 import { Py, SpeakBtn, ToneContour, Tabs, VoiceNotice } from '../components/ui'
 import { speak } from '../lib/speak'
+import { setMascot } from '../lib/mascot'
 import { toneOf, sample } from '../lib/pinyin'
 
 const tabs = [
@@ -166,6 +167,7 @@ function Drill() {
   const pick = (t) => {
     if (picked) return
     setPicked(t)
+    setMascot(t === answer ? 'cheer' : 'sad', 1600)
     if (t === answer) setScore((s) => s + 1)
   }
   const nextQ = () => {

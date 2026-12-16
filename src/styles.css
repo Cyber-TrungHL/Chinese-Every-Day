@@ -958,3 +958,207 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
     @keyframes rise-in { from { opacity: 0; transform: translateY(26px) scale(.985); } to { opacity: 1; transform: none; } }
   }
 }
+
+/* ====== Bài tập ngữ pháp ====== */
+.gp { gap: 18px; }
+.gp-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.gp-type {
+  font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--seal);
+  padding: 4px 10px; border-radius: 999px; background: var(--seal-soft);
+}
+.gp-body { display: flex; flex-direction: column; gap: 16px; }
+.gp-q { font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.6; text-align: center; padding: 8px 0; }
+.gp-blank {
+  display: inline-block; min-width: 2.4em; margin: 0 .15em; padding: 0 .2em; text-align: center;
+  border-bottom: 3px solid var(--seal); color: var(--seal); transition: color .2s;
+}
+.gp-blank.ok { color: var(--good); border-color: var(--good); }
+.gp-blank.no { color: var(--bad); border-color: var(--bad); text-decoration: line-through; }
+.gp-options { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.gp-ask { font-weight: 600; }
+.gp-picks { display: flex; flex-direction: column; gap: 10px; }
+.gp-pick { text-align: left; font-size: 1.25rem; font-weight: 400; padding: 14px 18px; }
+.gp-line {
+  min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px;
+  border: 2px dashed var(--line); border-radius: 14px; background: var(--paper);
+}
+.gp-line.ok { border-color: var(--good); border-style: solid; background: var(--good-soft); }
+.gp-line.no { border-color: var(--bad); border-style: solid; background: var(--bad-soft); }
+.gp-bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.gp-tile {
+  font-family: var(--f-hz); font-size: 1.3rem; padding: 8px 14px; border-radius: 10px; cursor: pointer;
+  background: var(--sheet); border: 1.5px solid var(--line); box-shadow: 0 3px 0 var(--line); transition: transform .12s, opacity .2s;
+}
+.gp-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--seal); }
+.gp-tile:disabled { opacity: .25; cursor: default; box-shadow: none; }
+.gp-tile.in { background: var(--sheet); border-color: var(--ink); }
+.gp-tile.in:disabled { opacity: 1; }
+.gp-end-mark { font-size: 1.3rem; }
+.gp-feedback {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 14px;
+  border-left: 5px solid var(--good); background: var(--good-soft);
+}
+.gp-feedback.no { border-left-color: var(--bad); background: var(--bad-soft); }
+.gp-verdict { font-weight: 800; color: var(--good); }
+.gp-feedback.no .gp-verdict { color: var(--bad); }
+.gp-sol { font-size: 1.5rem; }
+.gp-explain { margin: 6px 0 10px; }
+.gp-feedback .btn { align-self: flex-start; }
+.gp-review { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; max-width: 620px; }
+.gp-review li { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-left: 3px solid var(--bad); background: var(--paper); border-radius: 8px; }
+.gp-review .hz { font-size: 1.2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .gp-line .gp-tile.in { animation: tile-in .22s cubic-bezier(.3,1.5,.5,1); }
+  .gp-feedback { animation: rise .35s ease both; }
+  @keyframes tile-in { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* ====== Gấu trúc linh vật Tiểu Trúc ====== */
+.mascot {
+  position: fixed; z-index: 45; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  width: 118px; pointer-events: none;
+}
+/* Máy tính: gấu ngồi ở chân cột menu, không che nội dung bài học */
+@media (min-width: 861px) {
+  .mascot { left: 34px; bottom: 6px; width: 104px; }
+  .rail { padding-bottom: 150px; overflow: hidden; }
+  .rail .nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: thin; margin-inline: -6px; padding-inline: 6px; }
+  .rail-foot { flex: none; }
+  .mascot-bubble { left: 92%; bottom: 52%; margin-bottom: 0; }
+}
+.mascot-btn { pointer-events: auto; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.mascot-close {
+  pointer-events: auto; position: absolute; top: 18px; left: -4px; width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--sheet); color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer;
+  opacity: 0; transition: opacity .2s;
+}
+.mascot:hover .mascot-close, .mascot-close:focus-visible { opacity: 1; }
+.mascot-bubble {
+  position: absolute; left: 70%; bottom: 100%; margin-bottom: -10px; width: max-content; max-width: 220px;
+  padding: 8px 12px; border-radius: 14px 14px 14px 4px; background: var(--sheet); border: 1px solid var(--line);
+  box-shadow: var(--shadow-m); font-size: .84rem; font-weight: 600; color: var(--ink);
+}
+.mascot-return {
+  position: fixed; z-index: 45; left: calc(16px + env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); background: var(--sheet); color: var(--ink); box-shadow: var(--shadow-s);
+}
+@media (min-width: 861px) { .mascot-return { left: 24px; } }
+@media (max-width: 600px) {
+  .mascot { width: 66px; left: 6px; bottom: 4px; }
+  .main { padding-bottom: 90px; }
+  .mascot-return { left: 10px; bottom: 12px; }
+  .mascot-bubble { font-size: .76rem; max-width: 170px; }
+  .mascot-close { opacity: 1; top: 8px; }
+}
+
+.panda { display: block; width: 100%; height: auto; overflow: visible; }
+.panda .p-white { fill: #fdfbf6; stroke: #23201c; stroke-width: 2.4; }
+.panda .p-black, .panda .p-leg { fill: #23201c; }
+.panda .p-eye { fill: #fdfbf6; }
+.panda .p-glint { fill: #23201c; }
+.panda .p-closed { fill: none; stroke: #fdfbf6; stroke-width: 2.4; stroke-linecap: round; opacity: 0; }
+.panda .p-cheek { fill: #f2a08f; opacity: .7; }
+.panda .p-mouth { fill: none; stroke: #23201c; stroke-width: 2.4; stroke-linecap: round; }
+.panda .p-open { fill: #b83a26; stroke-width: 2; }
+.panda .p-shadow { fill: #000; opacity: .12; }
+.panda .prop { opacity: 0; transition: opacity .25s; }
+.panda .p-paper rect { fill: #fffdf6; stroke: #d9cdb6; stroke-width: 1.5; }
+.panda .p-ink { fill: none; stroke: #23201c; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 60; stroke-dashoffset: 60; }
+.panda .p-brush-stick { fill: #a7743a; }
+.panda .p-brush-tip { fill: #23201c; }
+.panda .p-book-cover { fill: #b83a26; }
+.panda .p-book-page { fill: #fffdf6; }
+.panda .p-book-line { stroke: #c9bda7; stroke-width: 1.4; }
+.panda .p-phones-band { fill: none; stroke: #b83a26; stroke-width: 5; stroke-linecap: round; }
+.panda .p-phones-cup { fill: #b83a26; stroke: #7e2414; stroke-width: 1.5; }
+.panda .p-notes text { fill: var(--seal); font-size: 18px; font-weight: 700; }
+.panda .p-stars path { fill: #e2b04a; }
+.panda .p-sweat { fill: #8cc4ec; }
+.panda .p-zzz text { fill: var(--muted); font: 700 14px var(--f-body); }
+.panda .p-smile, .panda .p-open, .panda .p-frown { opacity: 0; }
+.panda .p-arm, .panda .p-head, .panda .p-bob { transform-box: view-box; }
+.panda .p-arm-l { transform-origin: 42px 92px; }
+.panda .p-arm-r { transform-origin: 98px 92px; }
+.panda .p-head { transform-origin: 70px 86px; }
+.panda .p-bob { transform-origin: 70px 140px; }
+
+/* Biểu cảm theo tư thế */
+.mood-idle .p-smile, .mood-read .p-smile, .mood-write .p-smile, .mood-listen .p-smile { opacity: 1; }
+.mood-cheer .p-open, .mood-wave .p-open { opacity: 1; }
+.mood-sad .p-frown { opacity: 1; }
+.mood-sleep .p-eyes { opacity: 0; }
+.mood-sleep .p-closed { opacity: 1; }
+.mood-sleep .p-smile { opacity: 1; }
+.mood-write .p-paper, .mood-write .p-brush { opacity: 1; }
+.mood-read .p-book { opacity: 1; }
+.mood-listen .p-phones, .mood-listen .p-notes { opacity: 1; }
+.mood-cheer .p-stars { opacity: 1; }
+.mood-sad .p-sweat { opacity: 1; }
+.mood-sleep .p-zzz { opacity: 1; }
+.mood-read .p-arm-l { transform: rotate(-38deg) translate(6px, 4px); }
+.mood-read .p-arm-r { transform: rotate(38deg) translate(-6px, 4px); }
+.mood-write .p-arm-r { transform: rotate(-12deg); }
+.mood-cheer .p-arm-l { transform: rotate(150deg); }
+.mood-cheer .p-arm-r { transform: rotate(-150deg); }
+.mood-wave .p-arm-r { transform: rotate(-140deg); }
+.mood-sad .p-head { transform: rotate(8deg) translateY(3px); }
+.mood-listen .p-head { transform: rotate(-6deg); }
+.panda .p-arm, .panda .p-head { transition: transform .35s cubic-bezier(.3,1.4,.5,1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { animation: mascot-in .6s cubic-bezier(.3,1.5,.5,1) both; }
+  .mascot-bubble { animation: bubble-in .3s cubic-bezier(.3,1.5,.5,1) both; }
+  @keyframes mascot-in { from { transform: translateY(120%); } to { transform: none; } }
+  @keyframes bubble-in { from { opacity: 0; transform: translateY(8px) scale(.9); } to { opacity: 1; transform: none; } }
+
+  /* Thở và chớp mắt */
+  .mood-idle .p-bob, .mood-read .p-bob, .mood-listen .p-bob { animation: breathe 3.2s ease-in-out infinite; }
+  .p-eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+  @keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.025); } }
+  @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+
+  /* Viết: tay đưa bút, nét mực hiện dần */
+  .mood-write .p-arm-r { animation: write 1.1s ease-in-out infinite; }
+  .mood-write .p-ink { animation: ink 3.2s ease-in-out infinite; }
+  .mood-write .p-ink2 { animation-delay: 1.4s; }
+  .mood-write .p-head { animation: nod 2.2s ease-in-out infinite; }
+  @keyframes write { 0%, 100% { transform: rotate(-14deg); } 25% { transform: rotate(-4deg) translate(3px, 2px); } 50% { transform: rotate(-12deg) translate(5px, 0); } 75% { transform: rotate(-2deg) translate(7px, 2px); } }
+  @keyframes ink { 0% { stroke-dashoffset: 60; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes nod { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(5deg) translateY(2px); } }
+
+  /* Đọc sách: đầu lắc nhẹ theo dòng chữ */
+  .mood-read .p-head { animation: read 4s ease-in-out infinite; }
+  @keyframes read { 0%, 100% { transform: rotate(-3deg) translateY(2px); } 50% { transform: rotate(3deg) translateY(2px); } }
+
+  /* Nghe: lắc lư theo nhịp, nốt nhạc bay lên */
+  .mood-listen .p-head { animation: groove .8s ease-in-out infinite alternate; }
+  .mood-listen .p-notes text { animation: note 1.6s ease-out infinite; }
+  .mood-listen .p-notes text:nth-child(2) { animation-delay: .5s; }
+  .mood-listen .p-notes text:nth-child(3) { animation-delay: 1s; }
+  @keyframes groove { from { transform: rotate(-8deg); } to { transform: rotate(6deg); } }
+  @keyframes note { from { transform: translateY(10px); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-16px); opacity: 0; } }
+
+  /* Đúng: nhảy cẫng, sao lấp lánh */
+  .mood-cheer .p-bob { animation: jump .55s cubic-bezier(.3,1.5,.5,1) infinite alternate; }
+  .mood-cheer .p-stars path { transform-box: fill-box; transform-origin: center; animation: twinkle .7s ease-in-out infinite alternate; }
+  .mood-cheer .p-stars path:nth-child(2) { animation-delay: .25s; }
+  @keyframes jump { from { transform: translateY(0); } to { transform: translateY(-14px); } }
+  @keyframes twinkle { from { transform: scale(.6) rotate(0); } to { transform: scale(1.15) rotate(30deg); } }
+
+  /* Sai: lắc đầu, mồ hôi rơi */
+  .mood-sad .p-head { animation: no .45s ease-in-out 3; }
+  .mood-sad .p-sweat { animation: sweat 1.2s ease-in infinite; }
+  @keyframes no { 0%, 100% { transform: rotate(8deg) translateY(3px); } 50% { transform: rotate(-6deg) translateY(3px); } }
+  @keyframes sweat { from { transform: translateY(0); opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
+
+  /* Vẫy tay chào */
+  .mood-wave .p-arm-r { animation: wave .35s ease-in-out infinite alternate; }
+  @keyframes wave { from { transform: rotate(-150deg); } to { transform: rotate(-115deg); } }
+
+  /* Ngủ gật */
+  .mood-sleep .p-head { animation: doze 3s ease-in-out infinite; }
+  .mood-sleep .p-zzz text { animation: note 2.4s ease-out infinite; }
+  .mood-sleep .p-zzz text:nth-child(2) { animation-delay: 1.2s; }
+  @keyframes doze { 0%, 100% { transform: rotate(4deg) translateY(2px); } 50% { transform: rotate(10deg) translateY(5px); } }
+}

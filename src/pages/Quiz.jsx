@@ -5,6 +5,7 @@ import { useStored } from '../lib/storage'
 import { Py, VoiceNotice } from '../components/ui'
 import { joinPinyin, sample, shuffle } from '../lib/pinyin'
 import { speak } from '../lib/speak'
+import { setMascot } from '../lib/mascot'
 
 const TYPES = {
   meaning: 'Chọn nghĩa đúng',
@@ -57,6 +58,7 @@ export default function Quiz() {
     if (picked) return
     setPicked(opt.id)
     const ok = opt.id === q.word.id
+    setMascot(ok ? 'cheer' : 'sad', 1800)
     if (ok) setScore((s) => s + 1)
     else setWrong((w) => [...w, q.word])
     if (i === N - 1) {

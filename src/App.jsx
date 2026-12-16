@@ -10,6 +10,7 @@ import Progress from './pages/Progress'
 // Trang Dịch kèm từ điển pinyin khá nặng nên chỉ tải khi mở trang
 const Translate = lazy(() => import('./pages/Translate'))
 import { ThemeToggle, ContactButton } from './components/ui'
+import { Mascot } from './components/Mascot'
 
 const nav = [
   { to: '/', label: 'Lộ trình', hz: '路', end: true },
@@ -188,6 +189,7 @@ export default function App() {
           </footer>
         </main>
         <ContactButton />
+        <Mascot />
       </div>
     </HashRouter>
   )

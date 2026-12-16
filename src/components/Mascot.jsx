@@ -1,0 +1,215 @@
+import { useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import { useStored } from '../lib/storage'
+
+// Lời gấu trúc nói theo từng tư thế
+const LINES = {
+  write: ['Cùng làm bài nào!', 'Viết chậm mà chắc nhé.', '一笔一画，慢慢来。'],
+  listen: ['Nghe kỹ thanh điệu nhé!', 'Đọc theo cùng mình nào.'],
+  cheer: ['Giỏi quá! 太棒了！', 'Chính xác! 对了！', 'Tuyệt vời!'],
+  sad: ['Không sao, thử lại nhé!', 'Sai là để nhớ lâu hơn.', '加油！'],
+  read: ['Đọc to thành tiếng sẽ nhớ lâu hơn.', 'Mỗi ngày một chút thôi.'],
+  idle: ['Chào bạn! 你好！', 'Hôm nay học gì nhỉ?'],
+  wave: ['你好！Mình là Tiểu Trúc.', '加油！Cố lên nào!', 'Bấm nghe phát âm, mình sẽ nghe cùng.'],
+  sleep: ['Zzz… bấm để gọi mình dậy.'],
+}
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
+
+function routeMood(path) {
+  if (path.startsWith('/kiem-tra')) return 'write'
+  if (path.startsWith('/chu-han')) return 'write'
+  if (path.startsWith('/hsk') || path.startsWith('/pinyin') || path.startsWith('/flashcard') || path.startsWith('/dich')) return 'read'
+  return 'idle'
+}
+
+// Gấu trúc linh vật ở góc màn hình, đổi tư thế theo việc người học đang làm
+export function Mascot() {
+  const { pathname } = useLocation()
+  const [off, setOff] = useStored('mascotOff', false)
+  const [base, setBase] = useState(null)
+  const [temp, setTemp] = useState(null)
+  const [sleeping, setSleeping] = useState(false)
+  const [line, setLine] = useState(null)
+  const tempTimer = useRef()
+  const lineTimer = useRef()
+  const idleTimer = useRef()
+
+  const mood = sleeping ? 'sleep' : temp || base || routeMood(pathname)
+
+  const say = (text, ms = 2600) => {
+    clearTimeout(lineTimer.current)
+    setLine(text)
+    lineTimer.current = setTimeout(() => setLine(null), ms)
+  }
+
+  // Nhận lệnh từ các trang
+  useEffect(() => {
+    const onMood = (e) => {
+      const d = e.detail || {}
+      setSleeping(false)
+      if ('base' in d) {
+        setBase(d.base)
+        return
+      }
+      clearTimeout(tempTimer.current)
+      setTemp(d.mood)
+      tempTimer.current = setTimeout(() => setTemp(null), d.ms ?? 1800)
+      if (d.mood === 'cheer' || d.mood === 'sad') say(pick(LINES[d.mood]), 1800)
+    }
+    window.addEventListener('lthn-mascot', onMood)
+    return () => window.removeEventListener('lthn-mascot', onMood)
+  }, [])
+
+  // Đổi trang thì chào câu hợp ngữ cảnh
+  useEffect(() => {
+    setTemp(null)
+    const m = routeMood(pathname)
+    const t = setTimeout(() => say(pick(LINES[m])), 600)
+    return () => clearTimeout(t)
+  }, [pathname])
+
+  // Để yên 45 giây thì ngủ gật
+  useEffect(() => {
+    const wake = () => {
+      setSleeping(false)
+      clearTimeout(idleTimer.current)
+      idleTimer.current = setTimeout(() => setSleeping(true), 45000)
+    }
+    wake()
+    const evs = ['pointerdown', 'keydown', 'scroll', 'mousemove']
+    evs.forEach((ev) => window.addEventListener(ev, wake, { passive: true }))
+    return () => {
+      clearTimeout(idleTimer.current)
+      evs.forEach((ev) => window.removeEventListener(ev, wake))
+    }
+  }, [])
+
+  useEffect(() => () => {
+    clearTimeout(tempTimer.current)
+    clearTimeout(lineTimer.current)
+  }, [])
+
+  if (off) {
+    return (
+      <button type="button" className="mascot-return" onClick={() => setOff(false)} aria-label="Gọi gấu trúc trở lại" title="Gọi gấu trúc trở lại">
+        <PawIcon />
+      </button>
+    )
+  }
+
+  const poke = () => {
+    setSleeping(false)
+    clearTimeout(tempTimer.current)
+    setTemp('wave')
+    tempTimer.current = setTimeout(() => setTemp(null), 1600)
+    say(pick(LINES.wave))
+  }
+
+  return (
+    <div className={`mascot mood-${mood}`} aria-live="polite">
+      {line && <p className="mascot-bubble">{line}</p>}
+      <button type="button" className="mascot-btn" onClick={poke} aria-label="Gấu trúc Tiểu Trúc, bấm để chào">
+        <Panda />
+      </button>
+      <button type="button" className="mascot-close" onClick={() => setOff(true)} aria-label="Ẩn gấu trúc" title="Ẩn gấu trúc">×</button>
+    </div>
+  )
+}
+
+function PawIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+      <ellipse cx="12" cy="15.5" rx="5" ry="4.2" />
+      <circle cx="6" cy="10" r="2.2" /><circle cx="9.5" cy="6.5" r="2.2" /><circle cx="14.5" cy="6.5" r="2.2" /><circle cx="18" cy="10" r="2.2" />
+    </svg>
+  )
+}
+
+function Panda() {
+  return (
+    <svg className="panda" viewBox="0 0 140 150" aria-hidden="true">
+      <ellipse className="p-shadow" cx="70" cy="142" rx="40" ry="6" />
+
+      {/* Giấy viết (khi làm bài) */}
+      <g className="prop p-paper">
+        <rect x="74" y="112" width="58" height="30" rx="3" />
+        <path className="p-ink" d="M82 128 q6 -8 12 0 t12 0 t12 0" />
+        <path className="p-ink p-ink2" d="M84 135 h30" />
+      </g>
+
+      <g className="p-bob">
+        {/* Thân */}
+        <ellipse className="p-leg" cx="50" cy="132" rx="13" ry="9" />
+        <ellipse className="p-leg" cx="90" cy="132" rx="13" ry="9" />
+        <ellipse className="p-white" cx="70" cy="106" rx="35" ry="30" />
+        <path className="p-black" d="M38 98 q32 -16 64 0 l-2 10 q-30 -12 -60 0z" />
+
+        {/* Sách (khi đọc) */}
+        <g className="prop p-book">
+          <path d="M44 104 l26 6 l26 -6 v24 l-26 6 l-26 -6z" className="p-book-cover" />
+          <path d="M47 106 l23 5 v20 l-23 -5z M93 106 l-23 5 v20 l23 -5z" className="p-book-page" />
+          <path d="M51 112 l14 3 M51 117 l14 3 M89 112 l-14 3 M89 117 l-14 3" className="p-book-line" />
+        </g>
+
+        {/* Tay trái */}
+        <g className="p-arm p-arm-l">
+          <ellipse className="p-black" cx="40" cy="106" rx="10" ry="16" transform="rotate(20 40 106)" />
+        </g>
+        {/* Tay phải, cầm bút lông */}
+        <g className="p-arm p-arm-r">
+          <ellipse className="p-black" cx="100" cy="106" rx="10" ry="16" transform="rotate(-20 100 106)" />
+          <g className="prop p-brush">
+            <rect x="103" y="92" width="4" height="26" rx="2" transform="rotate(25 105 105)" className="p-brush-stick" />
+            <path d="M110 117 q4 6 1 11 q-5 -3 -4 -10z" className="p-brush-tip" />
+          </g>
+        </g>
+
+        {/* Đầu */}
+        <g className="p-head">
+          <circle className="p-black" cx="40" cy="30" r="13" />
+          <circle className="p-black" cx="100" cy="30" r="13" />
+          <ellipse className="p-white" cx="70" cy="56" rx="38" ry="34" />
+          <ellipse className="p-black" cx="55" cy="57" rx="10" ry="12.5" transform="rotate(-25 55 57)" />
+          <ellipse className="p-black" cx="85" cy="57" rx="10" ry="12.5" transform="rotate(25 85 57)" />
+          <g className="p-eyes">
+            <circle className="p-eye" cx="56" cy="55" r="4" />
+            <circle className="p-eye" cx="84" cy="55" r="4" />
+            <circle className="p-glint" cx="57.5" cy="53.5" r="1.4" />
+            <circle className="p-glint" cx="85.5" cy="53.5" r="1.4" />
+          </g>
+          <path className="p-closed" d="M50 57 q6 4 12 0 M78 57 q6 4 12 0" />
+          <circle className="p-cheek" cx="46" cy="72" r="5" />
+          <circle className="p-cheek" cx="94" cy="72" r="5" />
+          <ellipse className="p-black" cx="70" cy="68" rx="5" ry="3.6" />
+          <path className="p-mouth p-smile" d="M63 74 q7 7 14 0" />
+          <ellipse className="p-mouth p-open" cx="70" cy="77" rx="5" ry="4.5" />
+          <path className="p-mouth p-frown" d="M63 79 q7 -6 14 0" />
+
+          {/* Tai nghe (khi nghe) */}
+          <g className="prop p-phones">
+            <path d="M34 50 q36 -52 72 0" className="p-phones-band" />
+            <rect x="26" y="44" width="14" height="22" rx="6" className="p-phones-cup" />
+            <rect x="100" y="44" width="14" height="22" rx="6" className="p-phones-cup" />
+          </g>
+        </g>
+      </g>
+
+      {/* Hiệu ứng quanh gấu */}
+      <g className="prop p-notes">
+        <text x="112" y="40">♪</text>
+        <text x="122" y="22">♫</text>
+        <text x="14" y="30">♪</text>
+      </g>
+      <g className="prop p-stars">
+        <path d="M18 40 l3 7 l7 1 l-5 5 l1 7 l-6 -4 l-6 4 l1 -7 l-5 -5 l7 -1z" />
+        <path d="M118 30 l2.4 5 l5.6 .8 l-4 4 l1 5.6 l-5 -2.8 l-5 2.8 l1 -5.6 l-4 -4 l5.6 -.8z" />
+        <path d="M124 80 l2 4 l4 .6 l-3 3 l.8 4 l-3.8 -2 l-3.8 2 l.8 -4 l-3 -3 l4 -.6z" />
+      </g>
+      <path className="prop p-sweat" d="M112 34 q6 9 0 13 q-6 -4 0 -13z" />
+      <g className="prop p-zzz">
+        <text x="104" y="30">z</text>
+        <text x="114" y="18">Z</text>
+      </g>
+    </svg>
+  )
+}

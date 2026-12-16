@@ -1,5 +1,7 @@
 // Phát âm bằng Web Speech API của trình duyệt (giọng zh-CN nếu máy có).
 // Đây là giọng tổng hợp của thiết bị, chưa phải bản ghi âm chuẩn đã kiểm định.
+import { setMascot } from './mascot'
+
 let cachedVoice = null
 
 function pickVoice() {
@@ -41,6 +43,9 @@ export function speak(text, rate = 0.8) {
     u.rate = rate
     const v = pickVoice()
     if (v) u.voice = v
+    // Gấu trúc đeo tai nghe trong lúc đọc (ước lượng theo độ dài câu, dừng khi đọc xong)
+    setMascot('listen', 900 + [...text].length * 380)
+    u.onend = () => setMascot('listen', 350)
     window.speechSynthesis.speak(u)
     return true
   } catch {

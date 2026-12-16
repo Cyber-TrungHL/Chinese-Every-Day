@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
+import { setMascot } from '../lib/mascot'
 import { wordsOf, levelInfo } from '../data/hsk'
 import { useStored } from '../lib/storage'
 import { Py, SpeakBtn, VoiceNotice } from '../components/ui'
@@ -52,6 +53,7 @@ function Deck({ level, setParams }) {
   const card = queue?.[0]
 
   const grade = (ok) => {
+    setMascot(ok ? 'cheer' : 'sad', 1400)
     if (!card) return
     setSrs((prev) => {
       const box = ok ? Math.min(5, (prev[card.id]?.box ?? 0) + 1) : 1
