@@ -1080,14 +1080,15 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
 }
 
 .panda { display: block; width: 100%; height: auto; overflow: visible; }
-.panda .p-white { fill: #fdfbf6; stroke: #23201c; stroke-width: 2.4; }
+.panda .p-white { fill: url(#panda-fur); stroke: #23201c; stroke-width: 2.4; }
 .panda .p-black, .panda .p-leg { fill: #23201c; }
 .panda .p-eye { fill: #fdfbf6; }
-.panda .p-glint { fill: #23201c; }
+.panda .p-pupil { fill: #1b1815; }
+.panda .p-shine { fill: #fff; }
 .panda .p-closed { fill: none; stroke: #fdfbf6; stroke-width: 2.4; stroke-linecap: round; opacity: 0; }
 .panda .p-cheek { fill: #f2a08f; opacity: .7; }
 .panda .p-mouth { fill: none; stroke: #23201c; stroke-width: 2.4; stroke-linecap: round; }
-.panda .p-open { fill: #b83a26; stroke-width: 2; }
+.panda .p-open { fill: #b83a26; stroke-width: 2; stroke-linejoin: round; }
 .panda .p-shadow { fill: #000; opacity: .12; }
 .panda .prop { opacity: 0; transition: opacity .25s; }
 .panda .p-paper rect { fill: #fffdf6; stroke: #d9cdb6; stroke-width: 1.5; }
@@ -1126,8 +1127,8 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
 .mood-read .p-arm-l { transform: rotate(-38deg) translate(6px, 4px); }
 .mood-read .p-arm-r { transform: rotate(38deg) translate(-6px, 4px); }
 .mood-write .p-arm-r { transform: rotate(-12deg); }
-.mood-cheer .p-arm-l { transform: rotate(150deg); }
-.mood-cheer .p-arm-r { transform: rotate(-150deg); }
+.mood-cheer .p-arm-l { transform: rotate(122deg); }
+.mood-cheer .p-arm-r { transform: rotate(-122deg); }
 .mood-wave .p-arm-r { transform: rotate(-140deg); }
 .mood-sad .p-head { transform: rotate(8deg) translateY(3px); }
 .mood-listen .p-head { transform: rotate(-6deg); }
@@ -1366,3 +1367,26 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
 .theme-toggle button.locked .theme-swatch { font-size: 15px; filter: grayscale(1); }
 .theme-toggle .theme-need { font-size: .62rem; font-weight: 500; color: var(--muted); line-height: 1.2; }
 .theme-toggle .theme-hint { grid-column: 1 / -1; margin: 2px 4px 2px; font-size: .66rem; line-height: 1.35; color: var(--muted); text-align: center; }
+
+/* Tiểu Trúc phong cách chibi: mũ thư sinh, khăn đỏ, túi đeo chéo */
+.panda .p-belly { fill: #f4ecdf; }
+.panda .p-pad { fill: #f3a99a; }
+.panda .p-ear-in { fill: #3e3832; }
+.panda .p-nose-shine { fill: #fff; opacity: .7; }
+.panda .p-strap { fill: none; stroke: #8a5a2b; stroke-width: 4; stroke-linecap: round; }
+.panda .p-bag-body { fill: #c28a4e; stroke: #7a5025; stroke-width: 1.5; }
+.panda .p-bag-flap { fill: #a06934; stroke: #7a5025; stroke-width: 1.2; }
+.panda .p-clasp { fill: #e8bb4f; stroke: #9c7424; stroke-width: .8; }
+.panda .p-scarf path, .panda .p-scarf circle { fill: #c8412b; stroke: #8f2a1a; stroke-width: 1.2; stroke-linejoin: round; }
+.panda .p-scarf .p-scarf-line { fill: none; stroke: #e7765f; stroke-width: 1.3; }
+.panda .p-hat-top { fill: #33405f; stroke: #1d2539; stroke-width: 1.6; stroke-linejoin: round; }
+.panda .p-hat-band { fill: #26304a; stroke: #1d2539; stroke-width: 1.4; }
+.panda .p-tassel { fill: none; stroke: #e2b04a; stroke-width: 1.8; stroke-linecap: round; }
+.panda .p-tassel-knot { fill: #e2b04a; }
+.panda .p-hat { transition: opacity .25s; }
+.mood-listen .p-hat { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .panda .p-tassel, .panda .p-tassel + .p-tassel-knot { transform-box: view-box; transform-origin: 103px 22px; }
+  .mood-cheer .p-tassel, .mood-cheer .p-tassel + .p-tassel-knot, .mood-wave .p-tassel, .mood-wave .p-tassel + .p-tassel-knot { animation: tassel .5s ease-in-out infinite alternate; }
+  @keyframes tassel { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+}
