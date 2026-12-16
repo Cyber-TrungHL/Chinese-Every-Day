@@ -1401,9 +1401,11 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
 }
 
 /* ====== Gợn mực khi bấm ====== */
-.has-ripple { position: relative; overflow: hidden; isolation: isolate; }
+.ink-ripple-layer { position: fixed; z-index: 60; overflow: hidden; pointer-events: none; mix-blend-mode: multiply; }
+:root[data-theme='dark'] .ink-ripple-layer, :root[data-theme='lantern'] .ink-ripple-layer { mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) .ink-ripple-layer { mix-blend-mode: screen; } }
 .ink-ripple {
-  position: absolute; border-radius: 50%; pointer-events: none; z-index: -1;
+  position: absolute; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle, color-mix(in srgb, var(--seal) 32%, transparent) 0 35%, color-mix(in srgb, var(--gold) 18%, transparent) 60%, transparent 70%);
   transform: scale(0); animation: ink-ripple .65s cubic-bezier(.2,.7,.3,1) forwards;
 }
