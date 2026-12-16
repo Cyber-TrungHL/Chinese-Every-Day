@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useStored } from '../lib/storage'
 import { levelInfo, wordsOf, allWords, newWordCount } from '../data/hsk'
 import { InkScene, Seal } from '../components/InkScene'
+import { SEASONS, useSeason } from '../lib/season'
 import { Py, SpeakBtn } from '../components/ui'
 import { BrushWriter, TraceWriter } from '../components/BrushWriter'
 import { grammar } from '../data/grammar'
@@ -134,11 +135,29 @@ export default function Home() {
   const doneCount = stages.filter((s) => done[s.id]).length
   const next = stages.find((s) => !done[s.id])
   const parallax = useParallax()
+  const nowSeason = useSeason()
+  const [preview, setPreview] = useState(null) // xem thử mùa khác, null = theo giờ thật
+  const season = preview ? SEASONS.find((x) => x.id === preview) : nowSeason
+  const nextSeason = () => {
+    const i = SEASONS.findIndex((x) => x.id === season.id)
+    const n = SEASONS[(i + 1) % SEASONS.length]
+    setPreview(n.id === nowSeason.id ? null : n.id)
+  }
 
   return (
     <div className="page">
       <section className="hero" {...parallax}>
-        <InkScene />
+        <InkScene season={season.id} />
+        <button
+          type="button"
+          className="season-tag"
+          data-season={season.id}
+          onClick={nextSeason}
+          title="Cảnh đổi theo giờ trong ngày. Bấm để xem thử mùa khác."
+        >
+          <span className="season-hz" lang="zh">{season.hz}</span>
+          <span>Mùa {season.name}{' '}<small>{preview ? '· xem thử' : `· ${season.time}`}</small></span>
+        </button>
         <div className="hero-text">
           <p className="eyebrow">Học tiếng Trung mỗi ngày</p>
           <h1>

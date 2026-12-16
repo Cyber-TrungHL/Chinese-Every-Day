@@ -1687,3 +1687,75 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
   .dict-list li { grid-template-columns: 22px auto 1fr; }
   .dict-list-vi { grid-column: 2 / -1; text-align: left; }
 }
+
+/* ====== Bốn mùa theo giờ trong ngày (bảng màu cho giao diện sáng) ====== */
+:root[data-theme='light'] .wc.season-spring {
+  --wc-glow: #fbdde3; --wc-sun-core: #fff3e6; --wc-sun: #f29a9c; --wc-far: #c8dcc9; --wc-mid: #a3c8a0; --wc-mid2: #6c9f73; --wc-near: #588d62; --wc-water: #cfe6dd; --wc-water-deep: #a1cabd; --wc-pine: #3e6a48; --wc-pine-hi: #a2c97f; --wc-trunk: #6b4a3a; --wc-maple: #f4a9bb; --wc-maple2: #e57a9a; --wc-mist: #fbf3ef; --wc-bird: #5b5048; --wc-sail: #e8cfa0; --wc-hull: #4a3a2c;
+}
+:root[data-theme='light'] .wc.season-summer {
+  --wc-glow: #fff0b5; --wc-sun-core: #fffbe8; --wc-sun: #f5b03c; --wc-far: #a9d0d4; --wc-mid: #78b79b; --wc-mid2: #3f8f6e; --wc-near: #2f7a5c; --wc-water: #a8dbe0; --wc-water-deep: #6db6c0; --wc-pine: #2a5a3c; --wc-pine-hi: #72b15a; --wc-trunk: #5a4434; --wc-maple: #62a855; --wc-maple2: #3e8a48; --wc-mist: #f4fbf6; --wc-bird: #4d5a52; --wc-sail: #f0d58e; --wc-hull: #4a3a2c;
+}
+:root[data-theme='light'] .wc.season-winter {
+  --wc-glow: #dfe4f3; --wc-sun-core: #ffffff; --wc-sun: #d9e0ee; --wc-far: #d3dbe8; --wc-mid: #afbdd0; --wc-mid2: #7f92ab; --wc-near: #6b7e98; --wc-water: #dae3ee; --wc-water-deep: #b3c3d7; --wc-pine: #3b4f5e; --wc-pine-hi: #f1f5fa; --wc-trunk: #4d3e38; --wc-maple: #d6455a; --wc-maple2: #b02e45; --wc-mist: #f5f7fb; --wc-bird: #4e5566; --wc-sail: #d9d2c4; --wc-hull: #3d3a3a;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']):not([data-theme='thanhhoa']):not([data-theme='lantern']) .wc.season-spring {
+    --wc-glow: #fbdde3; --wc-sun-core: #fff3e6; --wc-sun: #f29a9c; --wc-far: #c8dcc9; --wc-mid: #a3c8a0; --wc-mid2: #6c9f73; --wc-near: #588d62; --wc-water: #cfe6dd; --wc-water-deep: #a1cabd; --wc-pine: #3e6a48; --wc-pine-hi: #a2c97f; --wc-trunk: #6b4a3a; --wc-maple: #f4a9bb; --wc-maple2: #e57a9a; --wc-mist: #fbf3ef; --wc-bird: #5b5048; --wc-sail: #e8cfa0; --wc-hull: #4a3a2c;
+  }
+  :root:not([data-theme='dark']):not([data-theme='thanhhoa']):not([data-theme='lantern']) .wc.season-summer {
+    --wc-glow: #fff0b5; --wc-sun-core: #fffbe8; --wc-sun: #f5b03c; --wc-far: #a9d0d4; --wc-mid: #78b79b; --wc-mid2: #3f8f6e; --wc-near: #2f7a5c; --wc-water: #a8dbe0; --wc-water-deep: #6db6c0; --wc-pine: #2a5a3c; --wc-pine-hi: #72b15a; --wc-trunk: #5a4434; --wc-maple: #62a855; --wc-maple2: #3e8a48; --wc-mist: #f4fbf6; --wc-bird: #4d5a52; --wc-sail: #f0d58e; --wc-hull: #4a3a2c;
+  }
+  :root:not([data-theme='dark']):not([data-theme='thanhhoa']):not([data-theme='lantern']) .wc.season-winter {
+    --wc-glow: #dfe4f3; --wc-sun-core: #ffffff; --wc-sun: #d9e0ee; --wc-far: #d3dbe8; --wc-mid: #afbdd0; --wc-mid2: #7f92ab; --wc-near: #6b7e98; --wc-water: #dae3ee; --wc-water-deep: #b3c3d7; --wc-pine: #3b4f5e; --wc-pine-hi: #f1f5fa; --wc-trunk: #4d3e38; --wc-maple: #d6455a; --wc-maple2: #b02e45; --wc-mist: #f5f7fb; --wc-bird: #4e5566; --wc-sail: #d9d2c4; --wc-hull: #3d3a3a;
+  }
+}
+.wc { --wc-snow: #fbfdff; --wc-pad: #5f9e5c; --wc-lotus: #f093ac; --wc-lotus2: #f7c1cf; }
+:root[data-theme='dark'] .wc, :root[data-theme='lantern'] .wc { --wc-snow: #c9d3e3; --wc-pad: #2f5a3c; --wc-lotus: #d77891; --wc-lotus2: #a85a70; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']):not([data-theme='thanhhoa']):not([data-theme='lantern']) .wc { --wc-snow: #c9d3e3; --wc-pad: #2f5a3c; --wc-lotus: #d77891; --wc-lotus2: #a85a70; }
+}
+:root[data-theme='thanhhoa'] .wc { --wc-snow: #ffffff; --wc-pad: #5576bf; --wc-lotus: #9fb8e8; --wc-lotus2: #d6e2f7; }
+.wc .ss { display: none; }
+.wc.season-spring .ss-spring, .wc.season-summer .ss-summer, .wc.season-winter .ss-winter { display: inline; }
+.wc .wc-snowcap path { fill: var(--wc-snow); opacity: .92; }
+.wc .wc-snowline { fill: none; stroke: var(--wc-snow); stroke-width: 5; stroke-linecap: round; opacity: .9; filter: url(#wc-blob); }
+.wc .wc-pad { fill: var(--wc-pad); opacity: .85; }
+.wc .wc-pad-vein { stroke: var(--wc-water); stroke-width: 1; opacity: .7; }
+.wc .wc-lotus-petal { fill: var(--wc-lotus); }
+.wc .wc-lotus-petal2 { fill: var(--wc-lotus2); opacity: .95; }
+.wc .wc-flake { fill: var(--wc-snow); opacity: 0; }
+.wc.season-winter .wc-birds { display: none; }
+.wc.season-winter .wc-halo { opacity: .5; }
+@media (prefers-reduced-motion: no-preference) {
+  .wc .wc-lotus-flower { transform-box: fill-box; transform-origin: 50% 100%; animation: lotus-sway 5s ease-in-out infinite alternate; }
+  @keyframes lotus-sway { from { rotate: -5deg; } to { rotate: 5deg; } }
+  .wc .wc-flake { animation: snow-fall 11s linear infinite; }
+  @keyframes snow-fall {
+    0% { opacity: 0; transform: translate(0, 0); }
+    10% { opacity: .95; }
+    50% { transform: translate(-18px, 210px); }
+    90% { opacity: .85; }
+    100% { opacity: 0; transform: translate(6px, 420px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .wc .wc-flake { opacity: .8; transform: translateY(190px); } }
+
+/* Nhãn mùa ở góc tranh, bấm để xem thử mùa khác */
+.season-tag {
+  position: absolute; right: 16px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 12px 5px 5px; border-radius: 999px; border: 1px solid var(--line); cursor: pointer;
+  background: color-mix(in srgb, var(--sheet) 78%, transparent); backdrop-filter: blur(6px); color: var(--ink);
+  font-size: .8rem; font-family: inherit; transition: transform .3s cubic-bezier(.3,1.7,.5,1), box-shadow .2s;
+}
+.season-tag:hover { transform: translateY(-1px); box-shadow: 0 6px 18px -10px rgba(0,0,0,.4); }
+.season-tag .season-hz {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  font-family: var(--f-hz); font-size: .95rem; color: #fff; background: var(--season-c, var(--seal));
+}
+.season-tag small { color: var(--muted); }
+.season-tag[data-season='spring'] { --season-c: #e5799a; }
+.season-tag[data-season='summer'] { --season-c: #3f9a6a; }
+.season-tag[data-season='autumn'] { --season-c: #d2602f; }
+.season-tag[data-season='winter'] { --season-c: #5e7aa8; }
+.ink-scene.wc .px-far, .ink-scene.wc .px-mid, .ink-scene.wc rect, .ink-scene.wc circle, .ink-scene.wc ellipse { transition: fill .8s; }
+.wc .wc-snow { filter: drop-shadow(0 0 1.2px rgba(70, 90, 130, .55)); }
