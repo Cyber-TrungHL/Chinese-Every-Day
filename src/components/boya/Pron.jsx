@@ -9,6 +9,7 @@ import { playWord, playSyl, playFourTones, stopAudio } from '../../lib/boyaAudio
 import { Play } from './Play'
 import { Quiz } from './Quiz'
 import { PRON_ACTS, useBoyaProgress } from '../../lib/boyaProgress'
+import LessonJump from './LessonJump'
 
 const TABS = [
   { value: 'intro', label: 'Giới thiệu chung' },
@@ -29,6 +30,7 @@ export default function Pron({ P }) {
   useEffect(() => () => stopAudio(), [])
   return (
     <div className="page by-lesson">
+      <LessonJump cur="pron" />
       <header className="page-head level-head">
         <HeadArt hz="音" />
         <div>

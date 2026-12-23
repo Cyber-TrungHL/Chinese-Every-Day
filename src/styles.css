@@ -96,7 +96,7 @@ button { font: inherit; color: inherit; }
 .hz { font-family: var(--f-hz); font-weight: 400; }
 .hz-brush { font-family: var(--f-brush); }
 .py { font-family: var(--f-hz); font-weight: 600; letter-spacing: 0.01em; }
-.py > span + span { margin-left: 0.18em; }
+.py > span ~ span { margin-left: 0.18em; }
 .py.lg { font-size: 1.25rem; }
 .t1 { color: var(--t1); } .t2 { color: var(--t2); } .t3 { color: var(--t3); } .t4 { color: var(--t4); } .t5 { color: var(--t5); }
 .muted { color: var(--muted); }
@@ -659,7 +659,7 @@ img.brand-seal { display: block; background: none; box-shadow: 0 4px 12px -6px v
   background: var(--sheet); border: 1px solid var(--line); border-radius: var(--r);
 }
 .py-words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; line-height: 1.6; }
-.py-word .py > span + span { margin-left: 0.04em; }
+.py-word .py > span ~ span { margin-left: 0.04em; }
 .py-punct { color: var(--muted); font-family: var(--f-hz); margin-left: -8px; }
 .seg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
 .seg {
@@ -2155,3 +2155,28 @@ span.by-syl { cursor: default; display: inline-block; }
 .by-passage-line.cur { background: var(--seal-soft); }
 .by-passage-body.lines { display: flex; flex-direction: column; gap: 8px; font-size: 1.1rem; line-height: 1.5; }
 .by-passage-body.lines .by-passage-line { display: flex; flex-direction: column; gap: 1px; }
+
+/* Thanh chọn bài nhanh ở đầu trang giáo trình Boya */
+.by-jump {
+  position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0;
+  margin: 0 0 14px; padding: 5px 6px;
+  background: var(--sheet); border: 1px solid var(--line); border-radius: 14px;
+  font-size: 0.82rem; line-height: 1;
+}
+.by-jump-link {
+  padding: 7px 8px; border-radius: 999px; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.by-jump-unit { display: inline-flex; gap: 1px; padding: 0 3px; border-left: 1px solid var(--line); }
+.by-jump-n {
+  min-width: 23px; height: 26px; display: inline-grid; place-items: center; padding: 0 2px;
+  border-radius: 8px; color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.by-jump-n.soon { color: var(--muted); opacity: 0.5; }
+.by-jump-n:hover, .by-jump-link:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); opacity: 1; }
+.by-jump [aria-current='page'] { background: var(--ink); color: var(--sheet); opacity: 1; font-weight: 600; }
+.by-jump a:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 760px) {
+  .by-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .by-jump::-webkit-scrollbar { display: none; }
+  .by-jump-n { min-width: 30px; height: 30px; }
+}

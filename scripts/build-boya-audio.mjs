@@ -46,6 +46,8 @@ const sayNumbers = (s) =>
   s
     .replace(/(\d+)(?:\.(\d)(\d)?)?元/g, (_, y, j, f) => cardinal(y) + '元' + (j && j !== '0' ? DIG[j] + '角' : '') + (f && f !== '0' ? DIG[f] + '分' : ''))
     .replace(/(\d{1,2})[：:](\d\d)/g, (_, h, m) => cardinal(h) + '点' + (m === '00' ? '' : m[0] === '0' ? '零' + DIG[m[1]] : cardinal(m)))
+    // Năm đọc từng chữ số nhưng 1 = 一 (一九一九年); số dài khác (số phòng, điện thoại) đọc 1 = 幺
+    .replace(/(\d{4})年/g, (_, d) => d.split('').map((c) => DIG[c]).join('') + '年')
     .replace(/\d{3,}/g, (d) => d.split('').map((c) => (c === '1' ? '幺' : DIG[c])).join(''))
     .replace(/\d{1,2}/g, cardinal)
 

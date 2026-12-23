@@ -11,6 +11,7 @@ import { playText, playWord, playSyl, playFourTones, playSequence, stopAudio, se
 import { Play } from './Play'
 import { Quiz } from './Quiz'
 import { MatchGame, DialogOrder, QuickEar } from './Games'
+import LessonJump from './LessonJump'
 
 // Các tab theo thứ tự một bài trong sách: 课文 → 生词 → 注释/语言点 → 课堂练习, cộng phần mở rộng của trang web
 const TABS = [
@@ -42,6 +43,7 @@ export default function Lesson({ L, meta, prev, next }) {
 
   return (
     <div className="page by-lesson">
+      <LessonJump cur={L.n} />
       <header className="page-head level-head">
         <HeadArt hz={meta.zh[0]} />
         <div>

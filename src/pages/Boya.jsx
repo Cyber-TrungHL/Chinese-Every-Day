@@ -3,6 +3,7 @@ import { BOOK, UNITS, TOC_LESSONS, LESSONS, pron } from '../data/boya'
 import { HeadArt } from '../components/HeadArt'
 import Lesson from '../components/boya/Lesson'
 import Pron from '../components/boya/Pron'
+import LessonJump from '../components/boya/LessonJump'
 import { bookProgress, PRON_ACTS, useBoyaProgress } from '../lib/boyaProgress'
 
 export default function Boya() {
@@ -27,16 +28,29 @@ function LessonRoute() {
   return <Lesson key={n} L={L} meta={meta} prev={prev} next={next} />
 }
 
+// "1–17, 19": the lessons that are ready, as ranges (they may not be finished in order).
+function readyRanges() {
+  const ns = Object.keys(LESSONS).map(Number).sort((a, b) => a - b)
+  const out = []
+  for (const n of ns) {
+    const last = out[out.length - 1]
+    if (last && n === last[1] + 1) last[1] = n
+    else out.push([n, n])
+  }
+  return out.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ')
+}
+
 function ComingSoon({ meta }) {
   return (
     <div className="page">
+      <LessonJump cur={meta.n} />
       <header className="page-head">
         <p className="eyebrow"><Link to="/giao-trinh" className="linkish">Giáo trình Boya</Link> · Bài {meta.n}</p>
         <h1 className="hz by-title" lang="zh">{meta.zh}</h1>
         <p className="lede">{meta.vi}</p>
       </header>
       <div className="panel">
-        <p><strong>Bài này đang được soạn.</strong> Hiện đã có Ngữ âm và Bài 1–10 (đơn nguyên 1–2).</p>
+        <p><strong>Bài này đang được soạn.</strong> Hiện đã có Ngữ âm và Bài {readyRanges()}.</p>
         <p>Điểm ngữ pháp của bài: <span lang="zh">{meta.points.join(' · ')}</span></p>
         <Link to="/giao-trinh" className="btn primary">← Về mục lục</Link>
       </div>

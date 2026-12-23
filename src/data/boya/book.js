@@ -61,6 +61,7 @@ export const VOICES = {
   中村: 'zh-CN-XiaoxiaoNeural',
   张红: 'zh-CN-XiaoxiaoNeural',
   售货员: 'zh-CN-XiaoxiaoNeural',
+  同学: 'zh-CN-YunjianNeural',
   学生: 'zh-CN-YunxiaNeural',
   学生A: 'zh-CN-XiaoxiaoNeural',
   学生B: 'zh-CN-YunjianNeural',

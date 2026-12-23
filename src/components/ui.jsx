@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { speak, canSpeak, hasChineseVoice } from '../lib/speak'
 import { syllables, toneOf } from '../lib/pinyin'
 import { useTheme } from '../lib/theme'
@@ -9,8 +9,12 @@ import { CONTACT_URL, CONTACT_LABEL } from '../config'
 export function Py({ text, className = '' }) {
   return (
     <span className={`py ${className}`}>
+      {/* <wbr> giữa các từ để câu phiên âm dài được xuống dòng (các span liền nhau không có chỗ ngắt) */}
       {syllables(text).map((s, i) => (
-        <span key={i} className={`t${toneOf(s)}`}>{s}</span>
+        <Fragment key={i}>
+          {i > 0 && <wbr />}
+          <span className={`t${toneOf(s)}`}>{s}</span>
+        </Fragment>
       ))}
     </span>
   )
