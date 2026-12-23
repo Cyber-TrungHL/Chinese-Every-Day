@@ -142,6 +142,7 @@ export function Quiz({ items, onFinish, aside, keepOrder = false, label = '' }) 
           {it.type === 'listen' && it.reveal?.py && <span className="ex-py">{it.reveal.py}</span>}
           {(it.vi || it.reveal?.vi) && <span className="ex-vi">{it.vi || it.reveal.vi}</span>}
           {it.explain && <p className="gp-explain">{it.explain}</p>}
+          {it.also && <p className="gp-explain">Dùng “{[it.answer, ...it.also].join('” hay “')}” đều được.</p>}
           <button type="button" className="btn primary" onClick={next} autoFocus>
             {i === total - 1 ? 'Xem kết quả' : 'Câu tiếp theo →'}
           </button>
@@ -162,9 +163,11 @@ function Fill({ it, result, onAnswer }) {
       </p>
       <div className="options gp-options">
         {it.shown.map((o) => {
-          const state = result ? (o === it.answer ? 'right' : o === result.chosen ? 'wrong' : '') : ''
+          // also: các từ khác cũng đúng (ví dụ 这 / 那)
+          const good = o === it.answer || it.also?.includes(o)
+          const state = result ? (o === it.answer || (good && o === result.chosen) ? 'right' : o === result.chosen ? 'wrong' : '') : ''
           return (
-            <button key={o} type="button" className={`choice ${state}`} disabled={!!result} onClick={() => onAnswer(o === it.answer, o)}>
+            <button key={o} type="button" className={`choice ${state}`} disabled={!!result} onClick={() => onAnswer(good, o)}>
               <span className="hz opt-hz" lang="zh">{o}</span>
             </button>
           )

@@ -95,6 +95,22 @@ export default {
     ],
   },
   subs: [],
+  // 课堂练习 · Bài tập trong sách: đúng thứ tự, cách đánh số và trang của sách.
+  // sets: bài làm trực tuyến lấy từ `sets` bên dưới. Bộ nào trong `sets` không được nhắc ở đây là bài tập mở rộng.
+  book: [
+    {
+      n: '一', zh: '语音练习', vi: 'Luyện tập ngữ âm', page: 63,
+      parts: [
+        { zh: '朗读', vi: 'Đọc thành tiếng', kind: 'read' },
+      ],
+    },
+    { n: '二', zh: '选词填空', vi: 'Chọn từ điền vào chỗ trống', page: 63, sets: ['fill1', 'fill2'] },
+    { n: '三', zh: '把括号中的词语放在句中合适的位置', vi: 'Đặt từ ngữ trong ngoặc vào vị trí thích hợp trong câu', page: 64, sets: ['place'] },
+    { n: '四', zh: '仿照例句改写句子', vi: 'Viết lại câu theo mẫu', page: 64, sets: ['rewrite'], example: '例：她是老师。→ 她不是老师。→ 她是老师吗？' },
+    { n: '五', zh: '用“哪儿”“哪（哪 + n.）”“什么（什么 + n.）”或“谁”就画线部分提问', vi: 'Dùng “哪儿”, “哪 + danh từ”, “什么 (什么 + danh từ)” hoặc “谁” đặt câu hỏi cho phần gạch chân', page: 64, sets: ['ask'] },
+    { n: '六', zh: '完成对话', vi: 'Hoàn thành hội thoại', page: 65, sets: ['dialog'] },
+    { n: '七', page: 65, zh: '模仿书写下列汉字', vi: 'Tập viết các chữ Hán sau theo mẫu', kind: 'write' },
+  ],
   sets: [
     {
       id: 'fill1',
@@ -113,11 +129,12 @@ export default {
       title: 'Chọn từ điền vào chỗ trống: 谁 · 这 · 那 · 那儿 · 这儿 · 哪儿',
       type: 'fill',
       items: [
-        { q: '留学生的宿舍楼在___，图书馆的旁边。', options: ['那儿', '哪儿', '谁', '这'], answer: '那儿', vi: 'Ký túc xá du học sinh ở đằng kia, bên cạnh thư viện.' },
-        { q: '___是教室，那儿是卫生间。', options: ['这儿', '哪儿', '谁', '那儿'], answer: '这儿', vi: 'Đây là phòng học, đằng kia là nhà vệ sinh.' },
-        { q: '北京大学在___？', options: ['哪儿', '这儿', '谁', '那'], answer: '哪儿', vi: 'Đại học Bắc Kinh ở đâu?' },
-        { q: '他是___？是你的同学吗？', options: ['谁', '哪儿', '这', '那儿'], answer: '谁', vi: 'Anh ấy là ai? Là bạn học của bạn à?' },
-        { q: '___是中国音乐，不是美国音乐。', options: ['这', '哪儿', '谁', '那儿'], answer: '这', vi: 'Đây là nhạc Trung Quốc, không phải nhạc Mỹ.' },
+        { q: '留学生的宿舍楼在___，图书馆的旁边。', options: ['谁', '这', '那', '那儿', '这儿', '哪儿'], answer: '那儿', vi: 'Ký túc xá du học sinh ở đằng kia, bên cạnh thư viện.' },
+        { q: '___是教室，那儿是卫生间。', options: ['谁', '这', '那', '那儿', '这儿', '哪儿'], answer: '这儿', also: ['这'], vi: 'Đây là phòng học, đằng kia là nhà vệ sinh.' },
+        { q: '北京大学在___？', options: ['谁', '这', '那', '那儿', '这儿', '哪儿'], answer: '哪儿', vi: 'Đại học Bắc Kinh ở đâu?' },
+        { q: '他是___？是你的同学吗？', options: ['谁', '这', '那', '那儿', '这儿', '哪儿'], answer: '谁', vi: 'Anh ấy là ai? Là bạn học của bạn à?' },
+        { q: '___不是教学楼，教学楼在那儿。', options: ['谁', '这', '那', '那儿', '这儿', '哪儿'], answer: '这儿', also: ['这'], vi: 'Đây không phải tòa nhà lớp học, tòa nhà lớp học ở đằng kia.' },
+        { q: '___是中国音乐，不是美国音乐。', options: ['谁', '这', '那', '那儿', '这儿', '哪儿'], answer: '这', also: ['那'], vi: 'Đây là nhạc Trung Quốc, không phải nhạc Mỹ.' },
       ],
     },
     {
@@ -134,13 +151,17 @@ export default {
     },
     {
       id: 'rewrite',
-      title: 'Viết lại theo mẫu: phủ định → nghi vấn',
+      title: 'Viết lại câu theo mẫu: câu phủ định → câu nghi vấn',
       type: 'order',
       items: [
-        { prompt: '大卫是美国留学生。→ phủ định', tiles: ['大卫', '不', '是', '美国', '留学生'], answers: ['大卫不是美国留学生'], end: '。', vi: 'Đại Vệ không phải du học sinh Mỹ.' },
-        { prompt: '那儿是图书馆。→ câu hỏi với 吗', tiles: ['那儿', '是', '图书馆', '吗'], answers: ['那儿是图书馆吗'], end: '？', vi: 'Đằng kia là thư viện à?' },
-        { prompt: '这是他的书。→ phủ định', tiles: ['这', '不', '是', '他的', '书'], answers: ['这不是他的书'], end: '。', vi: 'Đây không phải sách của anh ấy.' },
-        { prompt: '中村的专业是中国文学。→ câu hỏi với 吗', tiles: ['中村的', '专业', '是', '中国文学', '吗'], answers: ['中村的专业是中国文学吗'], end: '？', vi: 'Chuyên ngành của Nakamura là văn học Trung Quốc à?' },
+        { prompt: '大卫是美国留学生。 → câu phủ định', tiles: ['大卫', '不', '是', '美国', '留学生'], answers: ['大卫不是美国留学生'], end: '。', vi: 'Đại Vệ không phải du học sinh Mỹ.' },
+        { prompt: '大卫是美国留学生。 → câu nghi vấn với “吗”', tiles: ['大卫', '是', '美国', '留学生', '吗'], answers: ['大卫是美国留学生吗'], end: '？', vi: 'Đại Vệ là du học sinh Mỹ à?' },
+        { prompt: '那儿是图书馆。 → câu phủ định', tiles: ['那儿', '是', '不', '图书馆'], answers: ['那儿不是图书馆'], end: '。', vi: 'Đằng kia không phải thư viện.' },
+        { prompt: '那儿是图书馆。 → câu nghi vấn với “吗”', tiles: ['那儿', '是', '图书馆', '吗'], answers: ['那儿是图书馆吗'], end: '？', vi: 'Đằng kia là thư viện à?' },
+        { prompt: '这是他的书。 → câu phủ định', tiles: ['这', '不', '是', '他的', '书'], answers: ['这不是他的书'], end: '。', vi: 'Đây không phải sách của anh ấy.' },
+        { prompt: '这是他的书。 → câu nghi vấn với “吗”', tiles: ['这', '是', '他的', '书', '吗'], answers: ['这是他的书吗'], end: '？', vi: 'Đây là sách của anh ấy à?' },
+        { prompt: '中村的专业是中国文学。 → câu phủ định', tiles: ['中村的', '专业', '不', '是', '中国文学'], answers: ['中村的专业不是中国文学'], end: '。', vi: 'Chuyên ngành của Nakamura không phải văn học Trung Quốc.' },
+        { prompt: '中村的专业是中国文学。 → câu nghi vấn với “吗”', tiles: ['中村的', '专业', '是', '中国文学', '吗'], answers: ['中村的专业是中国文学吗'], end: '？', vi: 'Chuyên ngành của Nakamura là văn học Trung Quốc à?' },
       ],
     },
     {
@@ -158,15 +179,19 @@ export default {
     },
     {
       id: 'dialog',
-      title: 'Hoàn thành hội thoại: làm quen, hỏi quốc tịch, lời lịch sự',
+      title: 'Hoàn thành hội thoại',
       type: 'mcq',
       items: [
-        { q: 'A：______？\nB：我叫李军，你呢？\nA：我叫张红。', options: ['你叫什么名字', '你是哪国人', '你是谁的朋友'], answer: 0, say: '你叫什么名字？' },
-        { q: 'A：我来介绍一下儿。他叫大卫，是美国留学生。她叫张红，是清华大学的研究生。\nB：你好，认识你很高兴。\nC：______。', options: ['我也很高兴', '不客气', '没关系'], answer: 0, say: '我也很高兴。' },
-        { q: 'A：______？\nB：我不是美国人，我是加拿大人。', options: ['你是美国人吗', '你是哪国人', '你叫什么名字'], answer: 0, say: '你是美国人吗？' },
-        { q: 'A：对不起。\nB：______。', options: ['没关系', '不客气', '谢谢'], answer: 0, say: '没关系。' },
-        { q: 'A：谢谢您。\nB：______。', options: ['不客气（不用谢）', '没关系', '对不起'], answer: 0, say: '不客气。' },
-        { q: '这是北京大学，有空儿的时候，______。', options: ['欢迎你来玩儿', '不用谢', '认识你很高兴'], answer: 0, say: '这是北京大学，有空儿的时候，欢迎你来玩儿。' },
+        { group: '（一）初次见面 · Lần đầu gặp mặt', q: '1. A：______？\nB：我叫李军，……？\nA：我叫张红。', options: ['你叫什么名字', '你是哪国人', '你是谁的朋友'], answer: 0, say: '你叫什么名字？' },
+        { group: '（一）初次见面 · Lần đầu gặp mặt', q: '1. A：你叫什么名字？\nB：我叫李军，______？\nA：我叫张红。', options: ['你呢', '你吗', '什么呢'], answer: 0, say: '我叫李军，你呢？' },
+        { group: '（一）初次见面 · Lần đầu gặp mặt', q: '2. A：______。他叫大卫，是美国留学生。她叫张红，是清华大学的研究生。\nB：……，认识你很高兴。\nC：……。', options: ['我来介绍一下儿', '欢迎你来玩儿', '对不起'], answer: 0, say: '我来介绍一下儿。' },
+        { group: '（一）初次见面 · Lần đầu gặp mặt', q: '2. A：我来介绍一下儿。他叫大卫，是美国留学生。她叫张红，是清华大学的研究生。\nB：______，认识你很高兴。', options: ['你好', '没关系', '不用谢'], answer: 0, say: '你好，认识你很高兴。' },
+        { group: '（一）初次见面 · Lần đầu gặp mặt', q: '2. B：你好，认识你很高兴。\nC：______。', options: ['我也很高兴', '不客气', '没关系'], answer: 0, say: '我也很高兴。' },
+        { group: '（二）询问国籍 · Hỏi quốc tịch', q: '1. A：______？\nB：我是美国人。', options: ['你是哪国人', '你叫什么名字', '你在哪儿'], answer: 0, say: '你是哪国人？' },
+        { group: '（二）询问国籍 · Hỏi quốc tịch', q: '2. A：______？\nB：我不是美国人，我是加拿大人。', options: ['你是美国人吗', '你是加拿大人吗', '你叫什么名字'], answer: 0, say: '你是美国人吗？' },
+        { group: '（三）礼貌用语 · Lời nói lịch sự', q: '1. A：对不起。\nB：______。', options: ['没关系', '不客气', '谢谢'], answer: 0, say: '没关系。' },
+        { group: '（三）礼貌用语 · Lời nói lịch sự', q: '2. A：谢谢您。\nB：______。（______。）', options: ['不客气（不用谢）', '没关系（对不起）', '你好（您好）'], answer: 0, say: '不客气。' },
+        { group: '（三）礼貌用语 · Lời nói lịch sự', q: '3. 这是北京大学，有空儿的时候，______。', options: ['欢迎你来玩儿', '不用谢', '认识你很高兴'], answer: 0, say: '这是北京大学，有空儿的时候，欢迎你来玩儿。' },
       ],
     },
   ],

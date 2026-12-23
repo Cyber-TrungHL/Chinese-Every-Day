@@ -126,16 +126,34 @@ export default {
     { lines: ['A：这是什么书？', 'B：这是{0}书。'], rows: [['汉语'], ['日语'], ['英语'], ['法语'], ['韩语']] },
     { lines: ['{0}是{1}，是{2}人。'], rows: [['大卫', '留学生', '美国'], ['李军', '我的朋友', '中国'], ['玛丽', '我的同学', '加拿大'], ['中村', '玛丽的同屋', '日本']] },
   ],
+  // 课堂练习 · Bài tập trong sách: đúng thứ tự, cách đánh số và trang của sách.
+  // sets: bài làm trực tuyến lấy từ `sets` bên dưới. Bộ nào trong `sets` không được nhắc ở đây là bài tập mở rộng.
+  book: [
+    {
+      n: '一', zh: '语音练习', vi: 'Luyện tập ngữ âm', page: 50,
+      parts: [
+        { zh: '朗读', vi: 'Đọc thành tiếng', kind: 'read' },
+        { zh: '听写', vi: 'Nghe và viết', kind: 'dictation', lines: ['1. __a__u　__ing__u　__u__ou　__u__u　__ai__e', '2. p__d__　c__m__　j__l__　b__t__　m__d__'] },
+      ],
+    },
+    { n: '二', zh: '替换练习', vi: 'Luyện tập thay thế', page: 51, kind: 'subs' },
+    { n: '三', zh: '选词填空', vi: 'Chọn từ điền vào chỗ trống', page: 51, sets: ['fill'] },
+    { n: '四', zh: '分别用“谁”“什么”“哪国”把下列句子改成疑问句', vi: 'Dùng các từ “谁, 什么, 哪国” đổi các câu sau thành câu nghi vấn', page: 52, sets: ['ask'] },
+    { n: '五', zh: '完成对话', vi: 'Hoàn thành hội thoại', page: 52, sets: ['dialog'] },
+    { n: '六', page: 52, zh: '模仿书写下列汉字', vi: 'Tập viết các chữ Hán sau theo mẫu', kind: 'write' },
+  ],
   sets: [
     {
       id: 'fill',
       title: 'Chọn từ điền vào chỗ trống: 这 · 那 · 哪 · 什么 · 谁 · 也',
       type: 'fill',
       items: [
-        { q: 'A：这是___的课本？', options: ['这', '那', '谁', '什么'], answer: '谁', vi: 'Đây là sách giáo trình của ai?' },
-        { q: 'A：这是___课本？B：这是英语课本。', options: ['谁', '什么', '哪', '也'], answer: '什么', vi: 'Đây là giáo trình gì? — Đây là giáo trình tiếng Anh.' },
-        { q: 'A：___本是你的书？', options: ['哪', '谁', '什么', '也'], answer: '哪', vi: 'Quyển nào là sách của bạn? (本 běn: lượng từ “quyển”)' },
-        { q: 'A：那本___是你的书吗？B：是。', options: ['也', '谁', '哪', '这'], answer: '也', vi: 'Quyển kia cũng là sách của bạn à? — Đúng.' },
+        { group: '1', q: 'A：这是___的课本？', options: ['这', '那', '哪', '什么', '谁', '也'], answer: '谁', vi: 'Đây là sách giáo trình của ai?' },
+        { group: '1', q: 'A：这是谁的课本？\nB：___是我朋友的课本。', options: ['这', '那', '哪', '什么', '谁', '也'], answer: '这', also: ['那'], vi: 'Đây là sách giáo trình của bạn tôi.' },
+        { group: '1', q: 'A：这是___课本？\nB：这是英语课本。', options: ['这', '那', '哪', '什么', '谁', '也'], answer: '什么', vi: 'Đây là giáo trình gì? — Đây là giáo trình tiếng Anh.' },
+        { group: '2', q: 'A：___本（běn, lượng từ “quyển”）是你的书？', options: ['这', '那', '哪', '什么', '谁', '也'], answer: '哪', vi: 'Quyển nào là sách của bạn?' },
+        { group: '2', q: 'A：哪本是你的书？\nB：___本是我的书。', options: ['这', '那', '哪', '什么', '谁', '也'], answer: '这', also: ['那'], vi: 'Quyển này là sách của tôi.' },
+        { group: '2', q: 'B：这本是我的书。\nA：那本___是你的书吗？\nB：是。', options: ['这', '那', '哪', '什么', '谁', '也'], answer: '也', vi: 'Quyển kia cũng là sách của bạn à? — Đúng.' },
       ],
     },
     {

@@ -138,9 +138,26 @@ export default {
     ],
   },
   subs: [
-    { lines: ['A：你是{0}人吗？', 'B：不是。', 'A：你是哪国人？', 'B：我是{1}人。'], rows: [['美国', '加拿大'], ['中国', '美国'], ['加拿大', '中国']] },
-    { lines: ['A：他{0}，你呢？', 'B：我{1}。'], rows: [['是美国留学生', '也是美国留学生'], ['叫大卫', '叫李军'], ['不是加拿大人', '也不是加拿大人']] },
-    { lines: ['A：玛丽是留学生，李军呢？', 'B：李军{0}。'], rows: [['不是留学生'], ['不是老师'], ['不是美国人']] },
+    { note: 'Trong sách, câu trả lời cuối của B dựa vào tranh lá cờ; câu B ở đây là gợi ý.', lines: ['A：你是{0}人吗？', 'B：不是。', 'A：你是哪国人？', 'B：我是{1}人。'], rows: [['美国', '加拿大'], ['中国', '美国'], ['加拿大', '中国']] },
+    { note: 'Sách để trống câu của B; câu B ở đây là gợi ý.', lines: ['A：他{0}，你呢？', 'B：我{1}。'], rows: [['是美国留学生', '也是美国留学生'], ['叫大卫', '叫李军'], ['不是加拿大人', '也不是加拿大人']] },
+    { lines: ['A：玛丽{0}，李军呢？', 'B：李军{1}。'], rows: [['是留学生', '不是留学生'], ['不是老师', '也不是老师'], ['不是美国人', '也不是美国人']], note: 'Sách để trống câu của B; câu B ở đây là gợi ý.' },
+  ],
+  // 课堂练习 · Bài tập trong sách: đúng thứ tự, cách đánh số và trang của sách.
+  // sets: bài làm trực tuyến lấy từ `sets` bên dưới. Bộ nào trong `sets` không được nhắc ở đây là bài tập mở rộng.
+  book: [
+    {
+      n: '一', zh: '语音练习', vi: 'Luyện tập ngữ âm', page: 44,
+      parts: [
+        { zh: '朗读', vi: 'Đọc thành tiếng', kind: 'read' },
+        { zh: '听写', vi: 'Nghe và viết', kind: 'dictation', lines: ['1. __i__ing　__u__ing　__u__i　__u__u　__a__ü', '2. b__y__　d__p__　ch__f__　l__y__　j__d__'] },
+      ],
+    },
+    { n: '二', zh: '替换练习', vi: 'Luyện tập thay thế', page: 44, kind: 'subs' },
+    { n: '三', zh: '选词填空', vi: 'Chọn từ điền vào chỗ trống', page: 45, sets: ['fill'] },
+    { n: '四', zh: '用“也”改写下列句子', vi: 'Dùng “也” viết lại các câu sau', page: 45, sets: ['ye'] },
+    { n: '五', zh: '用“呢”提问并回答', vi: 'Dùng “呢” đặt câu hỏi và trả lời', page: 46, sets: ['ne'], example: '例：A：我是中国人。→ 你呢？\n　　B：我是日本人。' },
+    { n: '六', zh: '完成对话', vi: 'Hoàn thành hội thoại', page: 46, sets: ['dialog'] },
+    { n: '七', page: 46, zh: '模仿书写下列汉字', vi: 'Tập viết các chữ Hán sau theo mẫu', kind: 'write' },
   ],
   sets: [
     {
@@ -167,13 +184,13 @@ export default {
     },
     {
       id: 'ne',
-      title: 'Hỏi lại bằng “呢” và trả lời',
+      title: 'Dùng “呢” đặt câu hỏi và trả lời',
       type: 'mcq',
       items: [
-        { q: 'A：我是中国人，你呢？\nB：______', options: ['我是日本人。', '我叫中国人。', '你是中国人。'], answer: 0, say: '我是日本人。', explain: '你呢? ở đây = 你是哪国人?' },
-        { q: 'A：他叫大卫，她呢？\nB：______', options: ['她是美国人。', '她叫玛丽。', '她很高兴。'], answer: 1, say: '她叫玛丽。', explain: '她呢? = 她叫什么名字?' },
-        { q: 'A：刘明是老师，你呢？\nB：______', options: ['我不是老师，我是学生。', '我叫刘明。', '我也很高兴。'], answer: 0, say: '我不是老师，我是学生。', explain: '你呢? = 你是老师吗?' },
-        { q: 'A：我不是留学生，你呢？\nB：______', options: ['我也不是留学生。', '我也不留学生。', '我不也是留学生。'], answer: 0, say: '我也不是留学生。', explain: 'Trật tự: 也 + 不 + 是.' },
+        { q: 'A：他叫大卫。\nDùng “呢” hỏi lại rồi trả lời:', options: ['他叫大卫，你呢？——我叫玛丽。', '他叫大卫，你吗？——我叫玛丽。', '他叫大卫，你呢？——他叫玛丽。'], answer: 0, say: '他叫大卫，你呢？我叫玛丽。', explain: '你呢？ở đây = 你叫什么名字？ nên B trả lời tên của mình.' },
+        { q: 'A：我是加拿大人。\nDùng “呢” hỏi lại rồi trả lời:', options: ['我是加拿大人，呢你？——我是美国人。', '我是加拿大人，你呢？——我叫美国人。', '我是加拿大人，你呢？——我是美国人。'], answer: 2, say: '我是加拿大人，你呢？我是美国人。', explain: '你呢？ở đây = 你是哪国人？ · 呢 đứng cuối câu.' },
+        { q: 'A：刘明是老师。\nDùng “呢” hỏi lại rồi trả lời:', options: ['刘明是老师，你呢？——我不是老师，我是学生。', '刘明是老师，你呢？——我不老师，我是学生。', '刘明是老师，你吗？——我是学生。'], answer: 0, say: '刘明是老师，你呢？我不是老师，我是学生。', explain: '你呢？ở đây = 你是老师吗？ · Phủ định của 是 là 不是.' },
+        { q: 'A：我不是留学生。\nDùng “呢” hỏi lại rồi trả lời:', options: ['我不是留学生，你呢？——我不也是留学生。', '我不是留学生，你呢？——我也不是留学生。', '我不是留学生，你呢？——我也不留学生。'], answer: 1, say: '我不是留学生，你呢？我也不是留学生。', explain: '你呢？ở đây = 你是留学生吗？ · Trật tự: 也 + 不 + 是.' },
       ],
     },
     {
@@ -181,9 +198,9 @@ export default {
       title: 'Hoàn thành hội thoại',
       type: 'mcq',
       items: [
-        { q: 'A：我来介绍一下儿，他叫大卫，是______。\nB：你们好！', options: ['美国留学生', '美国人留学生', '留学生美国'], answer: 0, say: '我来介绍一下儿，他叫大卫，是美国留学生。' },
+        { q: 'A：我来介绍一下儿，他叫______，是______。\nB：你们好！', options: ['大卫 / 美国留学生', '美国留学生 / 大卫', '大卫 / 美国人留学生'], answer: 0, say: '我来介绍一下儿，他叫大卫，是美国留学生。' },
         { q: 'A：认识你很高兴。\nB：我______。', options: ['也很高兴', '很也高兴', '高兴也很'], answer: 0, say: '我也很高兴。' },
-        { q: 'A：我叫玛丽，你呢？\nB：______。', options: ['我叫李军', '你叫李军', '我是呢'], answer: 0, say: '我叫李军。' },
+        { q: 'A：我叫______，你呢？\nB：______。', options: ['玛丽 / 我叫李军', '玛丽 / 你叫李军', '玛丽 / 我是呢'], answer: 0, say: '我叫玛丽，你呢？我叫李军。' },
       ],
     },
   ],

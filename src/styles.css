@@ -2076,3 +2076,57 @@ span.by-syl { cursor: default; display: inline-block; }
 .ex-eq { color: var(--muted); font-size: .9rem; }
 .ex-transform { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .ex-arrow { color: var(--muted); font-size: 1.2rem; }
+
+/* Boya · Bài tập theo sách (课堂练习) và bài tập mở rộng */
+.by-q { white-space: pre-line; }
+.by-book-head { display: flex; flex-direction: column; gap: 12px; }
+.by-book-head .eyebrow { margin: 0 0 4px; }
+.by-book-head p { margin: 0; }
+.by-book-toc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.by-toc-n {
+  position: relative; width: 44px; height: 44px; border-radius: 12px; font: inherit; font-size: 1.15rem; cursor: pointer;
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+}
+.by-toc-n.active { border-color: var(--jade); box-shadow: 0 0 0 3px var(--jade-soft); }
+.by-toc-n.done { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.by-toc-tick { position: absolute; right: -5px; top: -6px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; background: var(--good); color: #fff; }
+.by-toc-count { margin-left: 6px; }
+.by-bsec { padding: 0 !important; overflow: hidden; }
+.by-bsec.done { border-left: 4px solid var(--good) !important; }
+.by-bsec-head {
+  width: 100%; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; text-align: left;
+  padding: 14px clamp(14px, 2.4vw, 22px); font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+}
+.by-bsec-n { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: var(--jade-soft); color: var(--jade); }
+.by-bsec.done .by-bsec-n { background: var(--good-soft); color: var(--good); }
+.by-bsec-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.by-bsec-title .hz { font-size: 1.12rem; line-height: 1.4; }
+.by-bsec-vi { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.by-bsec-meta { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.by-done { color: var(--good); font-weight: 650; }
+.by-caret { color: var(--muted); }
+.by-bsec-body { display: flex; flex-direction: column; gap: 16px; padding: 4px clamp(14px, 2.4vw, 22px) 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+.by-bpart h4 { margin: 0 0 8px; font-size: 1rem; }
+.by-example { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--paper); border: 1px dashed var(--line); white-space: pre-line; font-size: 1.1rem; }
+.by-dict { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+.by-dict-line { margin: 0; font-family: var(--f-hz); font-size: 1.1rem; letter-spacing: .02em; }
+.by-dict-blank { display: inline-block; width: 1.8em; margin: 0 2px; border-bottom: 2px solid var(--muted); vertical-align: baseline; }
+.by-bsec-body .by-sub { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; border-top: 1px dashed var(--line); }
+.by-bsec-body .by-sub:first-of-type { border-top: 0; padding-top: 0; }
+.by-sub-lines { flex-direction: row; gap: 10px; align-items: flex-start; }
+.by-sub-n { font-weight: 700; color: var(--muted); padding-top: 6px; min-width: 1.4em; }
+.by-sub-note { margin: 0; }
+.by-bset { display: flex; flex-direction: column; gap: 10px; }
+.by-bset-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.by-bset-title { font-weight: 600; }
+.by-bset-head .btn { margin-left: auto; }
+.by-more-head p { margin: 0; }
+.by-more-head .eyebrow { margin-bottom: 4px; }
+.by-ext-tag { grid-column: 2; justify-self: start; margin-top: 4px; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 650; background: var(--seal-soft); color: var(--seal); }
+@media (max-width: 560px) {
+  .by-bsec-head { grid-template-columns: auto 1fr; }
+  .by-bsec-meta { grid-column: 2; }
+}
+.by-dict-line { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.by-dict-item { white-space: nowrap; }
+.by-bsec-body .by-map { max-width: 380px; }

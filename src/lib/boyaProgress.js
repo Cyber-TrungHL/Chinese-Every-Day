@@ -1,10 +1,37 @@
 // Tiến độ phần Giáo trình Boya, lưu trong localStorage khóa 'boya':
-// { L1: { dlg0: '2/2', 'set:neg': '4/4', match: true, … }, pron: { drill0: '9/10', … } }
+// { L1: { 'set:neg': '4/4', 'b:一': true, match: true, … }, pron: { drill0: '9/10', … } }
 import { useStored } from './storage'
 
-// Các hoạt động tính vào tiến độ của một bài
-export function activitiesOf(L) {
-  return [...L.dialogs.map((_, k) => `dlg${k}`), 'vocab', 'sounds', ...L.sets.map((s) => `set:${s.id}`), 'match', 'order', 'ear']
+// Một mục bài tập trong sách xong khi: làm hết các bộ câu của mục (nếu có), hoặc đã bấm “Đã làm xong”
+export function bookDone(b, mine) {
+  return b.sets?.length ? b.sets.every((id) => mine[`set:${id}`]) : !!mine[`b:${b.n}`]
+}
+
+// [số mục đã làm, tổng số mục] của phần 课堂练习 trong sách
+export function bookProgress(L, mine = {}) {
+  const list = L.book || []
+  return [list.filter((b) => bookDone(b, mine)).length, list.length]
+}
+
+// Các bộ câu trong `sets` không thuộc bài tập của sách → bài tập mở rộng
+export function extraSets(L) {
+  const used = new Set((L.book || []).flatMap((b) => b.sets || []))
+  return L.sets.filter((s) => !used.has(s.id))
+}
+
+// Các hoạt động mở rộng (không có trong sách) của một bài
+export function extraActs(L) {
+  return [
+    ...L.dialogs.flatMap((d, k) => (d.questions?.length ? [`dlg${k}`] : [])),
+    'vocab',
+    'sounds',
+    'tones',
+    'dict',
+    ...extraSets(L).map((s) => `set:${s.id}`),
+    'match',
+    'order',
+    'ear',
+  ]
 }
 
 export const PRON_ACTS = ['drill0', 'drill1', 'drill2', 'drill3', 'drill4', 'write', 'fix', 'mark', 'pairs', 'combos', 'tones']

@@ -120,6 +120,22 @@ export default {
     { lines: ['{0}是学生。'], rows: [['我'], ['她'], ['大卫']] },
     { lines: ['A：你是{0}吗？', 'B：我不是{0}，我是{1}。'], rows: [['老师', '学生'], ['大卫', '李军'], ['学生', '老师'], ['留学生', '老师']] },
   ],
+  // 课堂练习 · Bài tập trong sách: đúng thứ tự, cách đánh số và trang của sách.
+  // sets: bài làm trực tuyến lấy từ `sets` bên dưới. Bộ nào trong `sets` không được nhắc ở đây là bài tập mở rộng.
+  book: [
+    {
+      n: '一', zh: '语音练习', vi: 'Luyện tập ngữ âm', page: 38,
+      parts: [
+        { zh: '朗读', vi: 'Đọc thành tiếng', kind: 'read' },
+        { zh: '听写', vi: 'Nghe và viết', kind: 'dictation', lines: ['1. __an__ian　__ao__ing　__ao__u　__ai__ui　__i__an', '2. d__p__　d__f__　l__t__　m__sh__　sh__sh__'] },
+      ],
+    },
+    { n: '二', zh: '替换练习', vi: 'Luyện tập thay thế', page: 38, kind: 'subs' },
+    { n: '三', zh: '把下列句子改成否定句', vi: 'Viết lại các câu sau thành câu phủ định', page: 39, sets: ['neg'] },
+    { n: '四', zh: '把下列句子改成用“吗”的疑问句', vi: 'Dùng “吗” viết lại các câu sau thành câu nghi vấn', page: 39, sets: ['ma'] },
+    { n: '五', zh: '完成对话', vi: 'Hoàn thành hội thoại', page: 39, sets: ['dialog'] },
+    { n: '六', page: 39, zh: '模仿书写下列汉字', vi: 'Tập viết các chữ Hán sau theo mẫu', kind: 'write' },
+  ],
   sets: [
     {
       id: 'neg',
@@ -151,7 +167,6 @@ export default {
         { q: 'A：你好！\nB：______！', options: ['你好', '谢谢', '不客气'], answer: 0, say: '你好！' },
         { q: 'A：你叫什么名字？\nB：______。', options: ['我是学生', '我叫大卫', '不是'], answer: 1, say: '我叫大卫。' },
         { q: 'A：你是老师吗？\nB：不是，______。', options: ['我是老师', '我是学生', '你是学生'], answer: 1, say: '不是，我是学生。' },
-        { q: 'A：谢谢。\nB：______。', options: ['不客气', '你好', '是'], answer: 0, say: '不客气。' },
       ],
     },
     {
@@ -162,6 +177,7 @@ export default {
         { q: 'Câu nào đúng?', options: ['我不是老师。', '我是不老师。', '不我是老师。'], answer: 0, explain: '不 đứng trước 是: S + 不 + 是 + N.' },
         { q: 'Câu nào là câu hỏi đúng?', options: ['吗你是学生？', '你是学生吗？', '你吗是学生？'], answer: 1, explain: '吗 luôn đứng cuối câu.' },
         { q: 'Chào thầy giáo một cách lễ phép:', options: ['你好！', '老师，您好！', '不客气！'], answer: 1, explain: '您 là cách gọi kính trọng.' },
+        { q: 'A：谢谢。\nB：______。', options: ['不客气', '你好', '是'], answer: 0, say: '不客气。' },
       ],
     },
   ],

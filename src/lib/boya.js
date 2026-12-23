@@ -113,6 +113,7 @@ export function lessonTexts(L) {
   }
   for (const g of [...L.notes, ...L.grammar]) for (const { text, who } of exampleTexts(g)) add(text, who)
   for (const [, , zh] of L.summary || []) add(zh)
+  for (const b of L.book || []) for (const [zh] of b.model || []) add(zh)
   for (const s of L.subs) for (const lines of expandSub(s)) for (const l of lines) add(l.text, l.who)
   for (const set of L.sets) {
     for (const it of set.items) {

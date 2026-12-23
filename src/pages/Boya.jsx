@@ -3,7 +3,7 @@ import { BOOK, UNITS, TOC_LESSONS, LESSONS, pron } from '../data/boya'
 import { HeadArt } from '../components/HeadArt'
 import Lesson from '../components/boya/Lesson'
 import Pron from '../components/boya/Pron'
-import { activitiesOf, PRON_ACTS, useBoyaProgress } from '../lib/boyaProgress'
+import { bookProgress, PRON_ACTS, useBoyaProgress } from '../lib/boyaProgress'
 
 export default function Boya() {
   return (
@@ -60,8 +60,8 @@ function BoyaHome() {
           <h1>Giáo trình Boya</h1>
           <p className="hz muted" lang="zh">{BOOK.zh}</p>
           <p className="lede">
-            Học theo từng bài của sách: nghe hội thoại theo vai, từ mới có giọng đọc người thật, ngữ pháp, luyện thay thế,
-            bài tập tương tác, trò chơi và luyện viết chữ.
+            Học theo đúng từng bài của sách: bài khóa nghe theo vai, từ mới, ngữ pháp và bài tập giữ đúng số mục, số trang như
+            trong sách để bạn biết mình đang học tới đâu. Phần luyện thêm do trang web soạn được ghi rõ là bài tập mở rộng.
           </p>
           <p className="muted small">Đã soạn: Ngữ âm và {ready}/30 bài. Các bài còn lại đang được bổ sung.</p>
         </div>
@@ -92,7 +92,7 @@ function BoyaHome() {
                     <span className="by-lesson-vi">{m.vi}</span>
                     <span className="by-points small" lang="zh">{m.points.join(' · ')}</span>
                   </span>
-                  {L ? <Ring value={pct(`L${m.n}`, activitiesOf(L))} /> : <span className="by-soon">Sắp có</span>}
+                  {L ? <BookRing L={L} mine={prog[`L${m.n}`]} /> : <span className="by-soon">Sắp có</span>}
                 </>
               )
               return L ? (
@@ -113,10 +113,16 @@ function BoyaHome() {
   )
 }
 
-function Ring({ value }) {
+// Tiến độ một bài = số mục bài tập trong sách (课堂练习) đã làm
+function BookRing({ L, mine }) {
+  const [done, total] = bookProgress(L, mine)
+  return <Ring value={total ? done / total : 0} label={`Bài tập trong sách: ${done}/${total} mục`} />
+}
+
+function Ring({ value, label }) {
   const p = Math.round(value * 100)
   return (
-    <span className="by-ring" style={{ '--p': p }} aria-label={`Hoàn thành ${p}%`} title={`Hoàn thành ${p}%`}>
+    <span className="by-ring" style={{ '--p': p }} aria-label={label || `Hoàn thành ${p}%`} title={label || `Hoàn thành ${p}%`}>
       <span>{p}%</span>
     </span>
   )

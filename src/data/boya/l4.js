@@ -121,9 +121,42 @@ export default {
   subs: [
     { lines: ['A：{0}在哪儿？', 'B：{0}在{1}的{2}。'], rows: [['图书馆', '宿舍楼', '北边'], ['教学楼', '图书馆', '南边'], ['玛丽', '大卫', '右边'], ['词典', '汉语书', '左边']] },
     { lines: ['A：右边的楼是{0}吗？', 'B：不，{0}是左边的楼。'], rows: [['图书馆'], ['宿舍楼'], ['教学楼'], ['办公楼']] },
+    {
+      lines: ['A：请问，{0}？', 'B：{1}'],
+      rows: [['图书馆在哪儿', '图书馆在宿舍楼的右边。'], ['宿舍楼在哪儿', '宿舍楼在教学楼的北边。'], ['这是中村的汉语书吗', '不是，这是中村的日语书。'], ['她是美国人吗', '不是，她是加拿大人。']],
+      note: 'Sách để trống câu của B và cho 4 tranh: ① 宿舍楼 bên trái, 图书馆 bên phải; ② 宿舍楼 ở phía sau (phía bắc) 教学楼; ③ quyển sách 日语 cạnh 中村; ④ Mary (người Canada). Câu B ở đây là gợi ý theo tranh.',
+    },
   ],
   // Sơ đồ khuôn viên (bài tập 5 trong sách): bắc ở phía trên
   map: { nw: '宿舍楼', ne: '图书馆', sw: '办公楼', se: '教学楼' },
+  // 课堂练习 · Bài tập trong sách: đúng thứ tự, cách đánh số và trang của sách.
+  // sets: bài làm trực tuyến lấy từ `sets` bên dưới. Bộ nào trong `sets` không được nhắc ở đây là bài tập mở rộng.
+  book: [
+    {
+      n: '一', zh: '语音练习', vi: 'Luyện tập ngữ âm', page: 56,
+      parts: [
+        { zh: '朗读', vi: 'Đọc thành tiếng', kind: 'read' },
+        { zh: '听写', vi: 'Nghe và viết', kind: 'dictation', lines: ['1. __u__i　__uo__ai　__i__i　__i__i　__ao__i', '2. d__r__　ch__f__　sh__y__　m__b__　h__g__'] },
+      ],
+    },
+    { n: '二', zh: '替换练习', vi: 'Luyện tập thay thế', page: 56, kind: 'subs' },
+    { n: '三', zh: '选词填空', vi: 'Chọn từ điền vào chỗ trống', page: 58, sets: ['fill'] },
+    { n: '四', zh: '用“哪儿”把下列句子改成疑问句', vi: 'Đổi các câu sau thành câu nghi vấn có dùng “哪儿”', page: 58, sets: ['nar'] },
+    {
+      n: '五', zh: '根据下图，用“在”“是”说出办公楼、教学楼、宿舍楼、图书馆的位置', page: 59, kind: 'speak',
+      vi: 'Dựa vào hình vẽ, dùng “在”, “是” để nói về vị trí của tòa nhà văn phòng, tòa nhà lớp học, tòa nhà ký túc xá và thư viện',
+      model: [
+        ['宿舍楼在图书馆的左边。', 'Sùshèlóu zài túshūguǎn de zuǒbian.', 'Ký túc xá ở bên trái thư viện.'],
+        ['图书馆在宿舍楼的右边。', 'Túshūguǎn zài sùshèlóu de yòubian.', 'Thư viện ở bên phải ký túc xá.'],
+        ['办公楼在宿舍楼的南边。', 'Bàngōnglóu zài sùshèlóu de nánbian.', 'Tòa nhà văn phòng ở phía nam ký túc xá.'],
+        ['教学楼在办公楼的右边。', 'Jiàoxuélóu zài bàngōnglóu de yòubian.', 'Tòa nhà lớp học ở bên phải tòa nhà văn phòng.'],
+        ['图书馆的南边是教学楼。', 'Túshūguǎn de nánbian shì jiàoxuélóu.', 'Phía nam thư viện là tòa nhà lớp học.'],
+        ['办公楼的北边是宿舍楼。', 'Bàngōnglóu de běibian shì sùshèlóu.', 'Phía bắc tòa nhà văn phòng là ký túc xá.'],
+      ],
+    },
+    { n: '六', zh: '完成对话', vi: 'Hoàn thành hội thoại', page: 59, sets: ['dialog'] },
+    { n: '七', page: 59, zh: '模仿书写下列汉字', vi: 'Tập viết các chữ Hán sau theo mẫu', kind: 'write' },
+  ],
   sets: [
     {
       id: 'fill',
@@ -170,7 +203,16 @@ export default {
       items: [
         { q: 'A：教学楼在哪儿？\nB：对不起，我不知道。\nA：______。', options: ['没关系', '不用谢', '谢谢'], answer: 0, say: '没关系。' },
         { q: 'A：李军，这是你的书吗？\nB：是，谢谢你。\nA：______。', options: ['不用谢', '没关系', '对不起'], answer: 0, say: '不用谢。' },
+      ],
+    },
+    {
+      id: 'loc',
+      title: 'Hỏi đường trong trường',
+      type: 'mcq',
+      items: [
         { q: 'A：请问，这儿是图书馆吗？\nB：不是，图书馆______。', options: ['在那儿', '是那儿', '在哪儿'], answer: 0, say: '不是，图书馆在那儿。' },
+        { q: 'A：同学，请问，教学楼在哪儿？\nB：在那儿，图书馆的______。', options: ['南边', '南', '在南边'], answer: 0, say: '在那儿，图书馆的南边。', explain: 'Danh từ phương vị là 南边 (南 + 边).' },
+        { q: 'A：请问，办公楼在哪儿？\nB：对不起，我不知道。\nA：______。', options: ['没关系', '不用谢', '不客气'], answer: 0, say: '没关系。' },
       ],
     },
   ],

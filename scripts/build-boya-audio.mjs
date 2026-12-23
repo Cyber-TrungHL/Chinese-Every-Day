@@ -29,7 +29,14 @@ const old = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'ut
 const manifest = { s: [], w: {}, t: {} }
 
 // Bỏ phần chú thích tiếng Việt trong ngoặc, ký hiệu 【】 trước khi đọc
-const ttsText = (s) => s.replace(/（[^）]*[A-Za-zÀ-ỹ][^）]*）/g, '').replace(/[【】]/g, '').replace(/——/g, '，')
+// Bỏ phần giải thích tiếng Việt trong ngoặc, dấu gạch chân, nhãn vai “A：” và số thứ tự đầu dòng trước khi đọc
+const ttsText = (s) =>
+  s
+    .replace(/（[^）]*[A-Za-zÀ-ỹ][^）]*）/g, '')
+    .replace(/[【】]/g, '')
+    .replace(/——/g, '，')
+    .replace(/(^|\n)\s*(\d+\.\s*)?([A-Z]：)?/g, '$1')
+    .replace(/\n/g, ' ')
 
 async function fetchTo(url, file) {
   if (existsSync(file) && statSync(file).size > 500) return true
