@@ -60,44 +60,72 @@ export default {
     ['加拿大', 'Jiānádà', 'Canada'],
     ['中国', 'Zhōngguó', 'Trung Quốc'],
   ],
+  // Chú thích & điểm ngữ pháp theo đúng sách (trang 42–44). tip = ghi chú thêm, không có trong sách.
   notes: [
     {
-      title: '我来介绍一下儿',
-      body: '“Để tôi giới thiệu một chút”: câu thường dùng khi giới thiệu người, đồ vật, nơi chốn.',
-      ex: [['我来介绍一下儿，她叫玛丽。', 'Wǒ lái jièshào yíxiàr, tā jiào Mǎlì.', 'Để tôi giới thiệu một chút, cô ấy tên là Mary.']],
+      zh: '我来介绍一下儿',
+      title: 'Để tôi giới thiệu một chút',
+      body: 'Câu thường được sử dụng để giới thiệu người, vật, nơi chốn...',
+      exLabel: 'Trong bài khóa',
+      ex: [['我来介绍一下儿。她叫玛丽，他叫李军。', 'Wǒ lái jièshào yíxiàr. Tā jiào Mǎlì, tā jiào Lǐ Jūn.', 'Để tôi giới thiệu một chút. Cô ấy tên là Mary, anh ấy tên là Lý Quân.']],
     },
   ],
   grammar: [
     {
+      zh: '们',
       title: 'Hậu tố “们”',
-      pattern: 'Đại từ / danh từ chỉ người + 们',
-      note: 'Biểu thị số nhiều, chỉ dùng sau đại từ nhân xưng hoặc danh từ chỉ người: 你们, 我们, 他们, 她们, 老师们, 同学们.',
-      ex: [
-        ['你们好！', 'Nǐmen hǎo!', 'Chào các bạn!'],
-        ['他们是美国人。', 'Tāmen shì Měiguó rén.', 'Họ là người Mỹ.'],
-        ['我们是留学生。', 'Wǒmen shì liúxuéshēng.', 'Chúng tôi là du học sinh.'],
-        ['老师们好！', 'Lǎoshīmen hǎo!', 'Chào các thầy cô!'],
-        ['同学们好吗？', 'Tóngxuémen hǎo ma?', 'Các bạn có khỏe không?'],
+      key: [['同学们好！', 'Tóngxuémen hǎo!', 'Chào các em!']],
+      note: 'Biểu thị số nhiều, chỉ dùng sau đại từ hoặc danh từ chỉ người.',
+      parts: [
+        {
+          zh: '代词 (pron.) + 们：你 / 我 / 她 / 他 + 们',
+          vi: 'Đại từ + 们',
+          ex: [
+            ['你们好！', 'Nǐmen hǎo!', 'Chào các bạn!'],
+            ['他们是美国人。', 'Tāmen shì Měiguó rén.', 'Họ là người Mỹ.'],
+            ['我们是留学生。', 'Wǒmen shì liúxuéshēng.', 'Chúng tôi là du học sinh.'],
+          ],
+        },
+        {
+          zh: '名词 (n.) + 们：老师 / 同学 + 们',
+          vi: 'Danh từ + 们',
+          ex: [
+            ['老师们好！', 'Lǎoshīmen hǎo!', 'Chào các thầy cô!'],
+            ['同学们好吗？', 'Tóngxuémen hǎo ma?', 'Các bạn có khỏe không?'],
+          ],
+        },
       ],
     },
     {
-      title: '也 · cũng',
-      pattern: 'S + 也 + V / adj.',
-      note: '也 biểu thị “cùng loại, giống như vậy”. 也 là phó từ nên đứng sau chủ ngữ, trước động từ / tính từ (không đứng đầu câu).',
+      zh: '也',
+      title: 'cũng',
+      key: [['我也很高兴。', 'Wǒ yě hěn gāoxìng.', 'Tôi cũng rất vui.']],
+      note: 'Biểu thị cùng loại.',
       ex: [
         ['你是学生，我也是学生。', 'Nǐ shì xuésheng, wǒ yě shì xuésheng.', 'Bạn là học sinh, tôi cũng là học sinh.'],
         ['你们不是老师，我们也不是老师。', 'Nǐmen bú shì lǎoshī, wǒmen yě bú shì lǎoshī.', 'Các bạn không phải giáo viên, chúng tôi cũng không phải giáo viên.'],
         ['李军是中国人，刘明也是中国人。', 'Lǐ Jūn shì Zhōngguó rén, Liú Míng yě shì Zhōngguó rén.', 'Lý Quân là người Trung Quốc, Lưu Minh cũng là người Trung Quốc.'],
       ],
+      tip: 'Trong các ví dụ, 也 luôn đứng sau chủ ngữ, trước 是 / 很 (我也是…, 我也很高兴), không đứng đầu câu.',
     },
     {
-      title: 'Trợ từ “呢” (1)',
-      pattern: '…, N + 呢？',
-      note: '呢 đặt cuối câu hỏi rút gọn: nói xong về mình rồi hỏi lại người khác “còn … thì sao?”. Nghĩa cụ thể dựa vào câu trước.',
+      zh: '呢（1）',
+      title: 'Trợ từ 呢 (1)',
+      key: [['我是加拿大人。你呢？', 'Wǒ shì Jiānádà rén. Nǐ ne?', 'Tôi là người Canada. Còn bạn?']],
+      note: '“呢” dùng cuối câu nghi vấn, biểu thị ngữ khí nghi vấn.',
       ex: [
-        ['我是美国人，你呢？', 'Wǒ shì Měiguó rén, nǐ ne?', 'Tôi là người Mỹ, còn bạn? (= 你是哪国人？)'],
-        ['你叫李军，她呢？', 'Nǐ jiào Lǐ Jūn, tā ne?', 'Bạn tên Lý Quân, còn cô ấy? (= 她叫什么名字？)'],
-        ['李军不是老师，刘明呢？', 'Lǐ Jūn bú shì lǎoshī, Liú Míng ne?', 'Lý Quân không phải giáo viên, còn Lưu Minh? (= 刘明是老师吗？)'],
+        { ab: [
+          ['A', '我是美国人，你呢？', 'Wǒ shì Měiguó rén, nǐ ne?', 'Tôi là người Mỹ, còn bạn?', '你是哪国人？'],
+          ['B', '我是加拿大人。', 'Wǒ shì Jiānádà rén.', 'Tôi là người Canada.'],
+        ] },
+        { ab: [
+          ['A', '你叫李军，她呢？', 'Nǐ jiào Lǐ Jūn, tā ne?', 'Bạn tên là Lý Quân, còn cô ấy?', '她叫什么名字？'],
+          ['B', '她叫玛丽。', 'Tā jiào Mǎlì.', 'Cô ấy tên là Mary.'],
+        ] },
+        { ab: [
+          ['A', '李军不是老师，刘明呢？', 'Lǐ Jūn bú shì lǎoshī, Liú Míng ne?', 'Lý Quân không phải giáo viên, còn Lưu Minh?', '刘明是老师吗？'],
+          ['B', '刘明也不是老师。', 'Liú Míng yě bú shì lǎoshī.', 'Lưu Minh cũng không phải giáo viên.'],
+        ] },
       ],
     },
   ],

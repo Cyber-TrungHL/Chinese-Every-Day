@@ -94,7 +94,6 @@ for (const L of Object.values(LESSONS)) {
   for (const [hz] of L.names) addWord(hz)
   for (const [, hz] of L.sounds?.words || []) addWord(hz)
   for (const row of L.sounds?.table?.cells || []) row.forEach((s) => s && syllables.add(s))
-  for (const [, ex] of L.summary || []) addSentence(ex)
 }
 for (const [zh] of [...pron.daily, ...pron.classroom]) addSentence(zh)
 for (const c of pron.changes) for (const [hz] of c.ex) hz.split(' → ').forEach(addWord)

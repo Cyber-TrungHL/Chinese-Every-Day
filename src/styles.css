@@ -1617,23 +1617,24 @@ img.brand-seal { box-shadow: 0 4px 12px -6px var(--seal); }
    nút chuyển màu phát sáng. Lớp này phủ lên toàn bộ phong cách cũ.
    ================================================================ */
 :root {
-  --paper: #f4f2ff; --sheet: #ffffff; --ink: #17132b; --muted: #676285; --line: #e3def7;
-  --jade: #6d4aff; --jade-soft: #ece7ff; --seal: #ff4f7b; --seal-soft: #ffe3ea;
-  --ice-a: #b9a6ff; --ice-b: #6d4aff; --ice-ink: #ffffff; --glow: rgba(124, 77, 255, .18);
-  --gold: #f59e0b; --mist: #f4f2ff;
-  --t1: #e5484d; --t2: #e58a00; --t3: #12a150; --t4: #2f6fe4; --t5: #8a86a3;
-  --good: #12a150; --good-soft: #dcf5e7; --bad: #e5484d; --bad-soft: #fde4e4;
-  --sun: #ff4f7b;
-  --grad: linear-gradient(120deg, #6d4aff 0%, #b04cff 45%, #ff4f7b 100%);
-  --glass: rgba(255, 255, 255, .62); --glass-line: rgba(255, 255, 255, .75); --glass-edge: rgba(109, 74, 255, .14);
-  --aur-1: rgba(124, 77, 255, .30); --aur-2: rgba(255, 79, 123, .22); --aur-3: rgba(0, 194, 255, .20);
-  --shadow-s: 0 1px 2px rgba(40, 20, 120, .05), 0 10px 28px -14px rgba(60, 30, 160, .25);
-  --shadow-m: 0 2px 6px rgba(40, 20, 120, .06), 0 30px 60px -28px rgba(60, 30, 160, .38);
+  /* Chế độ Sáng dịu mắt: nền giấy ngà, thẻ không trắng tinh, chữ xám đậm thay vì đen kịt, màu nhấn bớt rực */
+  --paper: #e6e2d9; --sheet: #f1eee7; --ink: #2a2730; --muted: #5f5968; --line: #d5cfc2;
+  --jade: #5a45c2; --jade-soft: #dfdaec; --seal: #b8405f; --seal-soft: #efdde1;
+  --ice-a: #a99be0; --ice-b: #5a45c2; --ice-ink: #ffffff; --glow: rgba(90, 69, 194, .10);
+  --gold: #c98a0b; --mist: #e6e2d9;
+  --t1: #c63f3c; --t2: #b9730f; --t3: #2b8a4e; --t4: #3561bd; --t5: #827c92;
+  --good: #2b8a4e; --good-soft: #d5e7d8; --bad: #c63f3c; --bad-soft: #f0d9d6;
+  --sun: #b8405f;
+  --grad: linear-gradient(120deg, #5a45c2 0%, #8550bb 50%, #b8405f 100%);
+  --glass: rgba(241, 238, 231, .82); --glass-line: rgba(255, 255, 255, .35); --glass-edge: rgba(60, 45, 120, .12);
+  --aur-1: rgba(90, 69, 194, .11); --aur-2: rgba(184, 64, 95, .07); --aur-3: rgba(40, 140, 170, .06);
+  --shadow-s: 0 1px 2px rgba(40, 30, 60, .06), 0 10px 24px -16px rgba(40, 30, 60, .22);
+  --shadow-m: 0 2px 6px rgba(40, 30, 60, .07), 0 28px 56px -30px rgba(40, 30, 60, .32);
   --f-display: 'Be Vietnam Pro', system-ui, sans-serif;
   --r: 20px;
   --h3d-crane: #ff6f61; --h3d-wing: #ffd9cf; --h3d-crease: #ffffff; --h3d-rock: #8a82c9; --h3d-grass: #5cc69a;
   --h3d-mountain: #9aa6ea; --h3d-snow: #ffffff; --h3d-pine: #2f9a6e; --h3d-trunk: #7a5a48;
-  --h3d-accent: #8f66ff; --h3d-glyph: #2d1d7a; --h3d-glyph-glow: #8f66ff; --h3d-halo: .35; --h3d-additive: 0;
+  --h3d-accent: #7a62d6; --h3d-glyph: #2d1d7a; --h3d-glyph-glow: #7a62d6; --h3d-halo: .14; --h3d-additive: 0;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']):not([data-theme='thanhhoa']):not([data-theme='lantern']) {
@@ -2054,3 +2055,24 @@ span.by-syl { cursor: default; display: inline-block; }
 .by-quiz .gp-type, .by-game .gp-type { text-transform: none; letter-spacing: .02em; font-size: .85rem; }
 .by-turn .btn { align-self: flex-start; }
 .by-card { min-height: 60px; display: flex; align-items: center; justify-content: center; }
+
+/* Boya · Ngữ pháp trình bày theo sách */
+.by-gram-h { margin: 6px 0 -4px; font-size: 1rem; color: var(--muted); font-weight: 650; }
+.gram h3 .gram-vi { margin-left: 10px; font-weight: 600; color: var(--muted); font-size: .95rem; }
+.gram-key { display: flex; flex-direction: column; gap: 6px; padding: 10px 14px; border-radius: 12px; background: var(--bg-soft, var(--sheet)); border: 1px dashed var(--line); }
+.gram-key::before { content: "● Trong bài khóa"; font-size: .78rem; color: var(--muted); font-weight: 650; }
+.gram-note { margin: 0; }
+.gram-note::before { content: "▲ "; color: var(--seal); }
+.gram-part { display: flex; flex-direction: column; gap: 8px; }
+.gram-part-h { margin: 4px 0 0; font-weight: 650; }
+.gram-part-vi { margin-left: 8px; font-weight: 500; color: var(--muted); font-size: .92rem; }
+.gram-ex-label { margin: 0; font-size: .8rem; color: var(--muted); font-weight: 650; }
+.gram-tip { margin: 2px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--jade-soft); font-size: .92rem; }
+.examples.by-ex li { flex-direction: row; gap: 10px; align-items: flex-start; }
+.by-ex .ex-n { color: var(--muted); font-size: 1.05rem; line-height: 1.9; min-width: 1.1em; }
+.by-ex .ex-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ex-line { display: flex; flex-direction: column; gap: 1px; }
+.ex-who { font-weight: 700; color: var(--seal); }
+.ex-eq { color: var(--muted); font-size: .9rem; }
+.ex-transform { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.ex-arrow { color: var(--muted); font-size: 1.2rem; }

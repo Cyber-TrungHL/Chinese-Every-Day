@@ -55,36 +55,56 @@ export default {
     ['不用', 'búyòng', 'adv.', 'bất dụng', 'không cần'],
   ],
   names: [],
+  // Điểm ngữ pháp theo đúng sách (trang 55–56; bài này không có chú thích). tip = ghi chú thêm, không có trong sách.
   notes: [],
   grammar: [
     {
-      title: '在 / 是 · nói vị trí',
-      pattern: 'N + 在 + nơi chốn · Nơi chốn + 是 + N',
-      note: 'Biết vật, muốn nói nó ở đâu: dùng 在 (图书馆在那儿). Biết chỗ, muốn nói ở đó là cái gì: dùng 是 (那儿是宿舍楼).',
-      ex: [
-        ['图书馆在那儿。', 'Túshūguǎn zài nàr.', 'Thư viện ở đằng kia.'],
-        ['加拿大在美国的北边。', 'Jiānádà zài Měiguó de běibian.', 'Canada ở phía bắc nước Mỹ.'],
-        ['教学楼在宿舍楼的右边。', 'Jiàoxuélóu zài sùshèlóu de yòubian.', 'Tòa giảng đường ở bên phải ký túc xá.'],
-        ['那儿是宿舍楼。', 'Nàr shì sùshèlóu.', 'Đằng kia là ký túc xá.'],
-        ['教学楼的北边是图书馆。', 'Jiàoxuélóu de běibian shì túshūguǎn.', 'Phía bắc tòa giảng đường là thư viện.'],
-        ['玛丽的左边是大卫。', 'Mǎlì de zuǒbian shì Dàwèi.', 'Bên trái Mary là Đại Vệ.'],
+      zh: '在 / 是',
+      title: 'Ở, tại',
+      key: [
+        ['图书馆在哪儿？', 'Túshūguǎn zài nǎr?', 'Thư viện ở đâu?'],
+        ['这儿是办公楼吗？', 'Zhèr shì bàngōnglóu ma?', 'Đây là tòa nhà văn phòng phải không?'],
       ],
+      parts: [
+        {
+          zh: 'n. + 在 + 方位',
+          vi: 'Danh từ + 在 + phương vị',
+          ex: [
+            ['图书馆在那儿。', 'Túshūguǎn zài nàr.', 'Thư viện ở đằng kia.'],
+            ['加拿大在美国的北边。', 'Jiānádà zài Měiguó de běibian.', 'Canada ở phía bắc nước Mỹ.'],
+            ['教学楼在宿舍楼的右边。', 'Jiàoxuélóu zài sùshèlóu de yòubian.', 'Tòa nhà giảng đường ở bên phải ký túc xá.'],
+          ],
+        },
+        {
+          zh: '方位 + 是 + n.',
+          vi: 'Phương vị + 是 + danh từ',
+          ex: [
+            ['那儿是宿舍楼。', 'Nàr shì sùshèlóu.', 'Đằng kia là ký túc xá.'],
+            ['教学楼的北边是图书馆。', 'Jiàoxuélóu de běibian shì túshūguǎn.', 'Phía bắc tòa nhà giảng đường là thư viện.'],
+            ['玛丽的左边是大卫。', 'Mǎlì de zuǒbian shì Dàwèi.', 'Bên trái Mary là Đại Vệ.'],
+          ],
+        },
+      ],
+      tip: 'Biết vật, muốn nói nó ở đâu thì dùng 在 (图书馆在那儿); biết chỗ, muốn nói chỗ đó là gì thì dùng 是 (那儿是宿舍楼).',
     },
     {
-      title: '哪儿 · ở đâu',
-      pattern: 'N + 在 + 哪儿？',
-      note: '哪儿 là đại từ nghi vấn hỏi nơi chốn. Câu đã có 哪儿 thì KHÔNG thêm 吗.',
+      zh: '哪儿',
+      title: 'Ở đâu',
+      key: [['图书馆在哪儿？', 'Túshūguǎn zài nǎr?', 'Thư viện ở đâu?']],
+      note: 'Đại từ nghi vấn, dùng để hỏi nơi chốn, cuối câu không cần thêm “吗”.',
       ex: [
         ['我的书在哪儿？', 'Wǒ de shū zài nǎr?', 'Sách của tôi ở đâu?'],
         ['你们的宿舍楼在哪儿？', 'Nǐmen de sùshèlóu zài nǎr?', 'Ký túc xá của các bạn ở đâu?'],
       ],
     },
     {
+      zh: '方位名词（1）',
       title: 'Danh từ phương vị (1)',
-      pattern: '东 / 西 / 南 / 北 / 左 / 右 + 边',
-      note: '东边 phía đông, 西边 phía tây, 南边 phía nam, 北边 phía bắc, 左边 bên trái, 右边 bên phải. Vị trí so với vật khác: A 在 B 的 + phương vị.',
+      key: [['办公楼在那儿，宿舍楼的北边。', 'Bàngōnglóu zài nàr, sùshèlóu de běibian.', 'Tòa nhà văn phòng ở đằng kia, phía bắc ký túc xá.']],
+      pattern: '东 (dōng) / 西 (xī) / 南 (nán) / 北 + 边 → 东边 / 西边 / 南边 / 北边',
+      note: 'Đông / tây / nam / bắc + 边 → phía đông / phía tây / phía nam / phía bắc.',
       ex: [
-        ['教学楼在图书馆的北边。', 'Jiàoxuélóu zài túshūguǎn de běibian.', 'Tòa giảng đường ở phía bắc thư viện.'],
+        ['教学楼在图书馆的北边。', 'Jiàoxuélóu zài túshūguǎn de běibian.', 'Tòa nhà giảng đường ở phía bắc thư viện.'],
         ['李军在大卫的右边。', 'Lǐ Jūn zài Dàwèi de yòubian.', 'Lý Quân ở bên phải Đại Vệ.'],
         ['日本在中国的东边。', 'Rìběn zài Zhōngguó de dōngbian.', 'Nhật Bản ở phía đông Trung Quốc.'],
       ],

@@ -55,10 +55,12 @@ export default {
     ['中村', 'Zhōngcūn', 'Nakamura (họ người Nhật)'],
     ['日本', 'Rìběn', 'Nhật Bản'],
   ],
+  // Chú thích & điểm ngữ pháp theo đúng sách (trang 49–50). tip = ghi chú thêm, không có trong sách.
   notes: [
     {
-      title: '就是',
-      body: 'Dùng để giải thích rõ hơn, cụ thể hơn điều vừa nói: “tức là, chính là”.',
+      zh: '就是',
+      title: 'tức là, chính là',
+      body: '“就是” dùng để giải thích rõ ràng, cụ thể hơn.',
       ex: [
         ['《汉日词典》就是汉语、日语词典。', '《Hàn-Rì Cídiǎn》jiù shì Hànyǔ, Rìyǔ cídiǎn.', '“Từ điển Hán – Nhật” tức là từ điển tiếng Trung – tiếng Nhật.'],
         ['他是李军，就是大卫的中国朋友。', 'Tā shì Lǐ Jūn, jiù shì Dàwèi de Zhōngguó péngyou.', 'Anh ấy là Lý Quân, chính là người bạn Trung Quốc của Đại Vệ.'],
@@ -67,9 +69,13 @@ export default {
   ],
   grammar: [
     {
-      title: '这 / 那 · này, đây / kia, đó',
-      pattern: '这 (gần) · 那 (xa) + 是 + N',
-      note: '这 chỉ người, vật ở gần người nói; 那 chỉ người, vật ở xa hơn.',
+      zh: '这 / 那',
+      title: 'này, đây / kia, đó',
+      key: [
+        ['那是谁的书？', 'Nà shì shéi de shū?', 'Kia là sách của ai?'],
+        ['这是什么杂志？', 'Zhè shì shénme zázhì?', 'Đây là tạp chí gì?'],
+      ],
+      note: '“这” biểu thị khoảng cách gần. “那” biểu thị khoảng cách xa.',
       ex: [
         ['这是汉语课本。', 'Zhè shì Hànyǔ kèběn.', 'Đây là sách giáo trình tiếng Trung.'],
         ['这是老师的书。', 'Zhè shì lǎoshī de shū.', 'Đây là sách của giáo viên.'],
@@ -78,26 +84,33 @@ export default {
       ],
     },
     {
+      zh: '特殊疑问句',
       title: 'Câu nghi vấn đặc biệt',
-      pattern: 'Thay phần muốn hỏi bằng 哪 / 什么 / 谁',
-      note: 'Câu hỏi dùng từ để hỏi (哪, 什么, 谁…) có trật tự từ giống hệt câu trần thuật: hỏi phần nào thì đặt từ để hỏi vào đúng chỗ đó. Không thêm 吗.',
-      ex: [
-        ['你是哪国人？——我是美国人。', 'Nǐ shì nǎ guó rén? — Wǒ shì Měiguó rén.', 'Bạn là người nước nào? — Tôi là người Mỹ.'],
-        ['她是谁？——她是我的同屋。', 'Tā shì shéi? — Tā shì wǒ de tóngwū.', 'Cô ấy là ai? — Cô ấy là bạn cùng phòng của tôi.'],
-        ['那是什么？——那是汉语课本。', 'Nà shì shénme? — Nà shì Hànyǔ kèběn.', 'Kia là gì? — Kia là sách giáo trình tiếng Trung.'],
-        ['你叫什么名字？——我叫大卫。', 'Nǐ jiào shénme míngzi? — Wǒ jiào Dàwèi.', 'Bạn tên là gì? — Tôi tên là Đại Vệ.'],
+      key: [
+        ['那是谁的书？', 'Nà shì shéi de shū?', 'Kia là sách của ai?'],
+        ['这是什么杂志？', 'Zhè shì shénme zázhì?', 'Đây là tạp chí gì?'],
       ],
+      note: 'Câu dùng các từ nghi vấn để hỏi như “哪, 什么, 谁...” gọi là câu nghi vấn đặc biệt. Trật tự từ trong câu nghi vấn giống như câu trần thuật.',
+      ex: [
+        { ab: [['A', '你是哪国人？', 'Nǐ shì nǎ guó rén?', 'Bạn là người nước nào?'], ['B', '我是美国人。', 'Wǒ shì Měiguó rén.', 'Tôi là người Mỹ.']] },
+        { ab: [['A', '她是谁？', 'Tā shì shéi?', 'Cô ấy là ai?'], ['B', '她是我的同屋。', 'Tā shì wǒ de tóngwū.', 'Cô ấy là bạn cùng phòng của tôi.']] },
+        { ab: [['A', '那是什么？', 'Nà shì shénme?', 'Kia là cái gì?'], ['B', '那是汉语课本。', 'Nà shì Hànyǔ kèběn.', 'Kia là sách giáo trình tiếng Trung.']] },
+        { ab: [['A', '你叫什么名字？', 'Nǐ jiào shénme míngzi?', 'Bạn tên là gì?'], ['B', '我叫大卫。', 'Wǒ jiào Dàwèi.', 'Tôi tên là Đại Vệ.']] },
+      ],
+      tip: 'Câu đã có từ nghi vấn (哪, 什么, 谁…) thì cuối câu không thêm “吗”.',
     },
     {
+      zh: '定语（1）',
       title: 'Định ngữ (1)',
-      pattern: 'Định ngữ (+ 的) + trung tâm ngữ',
-      note: 'Khác tiếng Việt: định ngữ đứng TRƯỚC danh từ được bổ nghĩa. Khi biểu thị quan hệ sở hữu thì thêm 的: 我朋友的杂志 = tạp chí của bạn tôi. Định ngữ chỉ tính chất, chủng loại thường không cần 的: 汉语词典.',
+      key: [['这是我朋友的杂志。', 'Zhè shì wǒ péngyou de zázhì.', 'Đây là tạp chí của bạn tôi.']],
+      note: 'Trong tiếng Trung, định ngữ đặt trước trung tâm ngữ, khi biểu thị mối quan hệ phụ thuộc, phải thêm “的” (như ví dụ ③, ④).',
       ex: [
-        ['这是汉语词典，不是汉语课本。', 'Zhè shì Hànyǔ cídiǎn, bú shì Hànyǔ kèběn.', 'Đây là từ điển tiếng Trung, không phải giáo trình tiếng Trung.'],
+        ['这是汉语词典，不是汉语课本。', 'Zhè shì Hànyǔ cídiǎn, bú shì Hànyǔ kèběn.', 'Đây là từ điển tiếng Trung, không phải sách giáo trình tiếng Trung.'],
         ['玛丽是加拿大人，不是美国人。', 'Mǎlì shì Jiānádà rén, bú shì Měiguó rén.', 'Mary là người Canada, không phải người Mỹ.'],
         ['她是我的同屋，也是我的同学。', 'Tā shì wǒ de tóngwū, yě shì wǒ de tóngxué.', 'Cô ấy là bạn cùng phòng của tôi, cũng là bạn học của tôi.'],
         ['他叫李军，是大卫的朋友。', 'Tā jiào Lǐ Jūn, shì Dàwèi de péngyou.', 'Anh ấy tên là Lý Quân, là bạn của Đại Vệ.'],
       ],
+      tip: 'Ngược trật tự với tiếng Việt: 我朋友的杂志 (bạn tôi + 的 + tạp chí) = tạp chí của bạn tôi.',
     },
   ],
   sounds: {

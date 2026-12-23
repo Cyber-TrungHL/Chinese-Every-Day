@@ -82,6 +82,24 @@ export const randTone = () => 1 + Math.floor(Math.random() * 4)
 // Tên file âm tiết trong bộ Audio-CMN: ü viết là v (lü → lv)
 export const sylFile = (syl, tone) => `${syl.replace(/ü/g, 'v')}${tone}`
 
+// Mọi câu trong một mục chú thích / ngữ pháp: câu trích bài khóa (key), ví dụ theo từng thể (parts), ví dụ (ex).
+// Một ví dụ là [zh, py, vi] · { ab: [[vai, zh, py, vi, câu tương đương?], …] } · { from: [zh, py, vi], to: [zh, py, vi] }
+export function exampleTexts(g) {
+  const out = []
+  const one = (e) => {
+    if (Array.isArray(e)) out.push({ text: e[0], who: null })
+    else if (e.ab) for (const [who, zh, , , eq] of e.ab) {
+      out.push({ text: zh, who })
+      if (eq) out.push({ text: eq, who: null })
+    }
+    else if (e.from) out.push({ text: e.from[0], who: null }, { text: e.to[0], who: null })
+  }
+  for (const e of g.key || []) one(e)
+  for (const p of g.parts || []) p.ex.forEach(one)
+  for (const e of g.ex || []) one(e)
+  return out
+}
+
 // Danh sách mọi đoạn văn cần âm thanh của một bài: [{ text, who }]
 export function lessonTexts(L) {
   const out = []
@@ -93,9 +111,8 @@ export function lessonTexts(L) {
       q.options.forEach((o) => add(o))
     }
   }
-  for (const n of L.notes) n.ex.forEach(([zh]) => add(zh))
-  for (const g of L.grammar) g.ex.forEach(([zh]) => add(zh))
-  for (const [, zh] of L.summary || []) add(zh)
+  for (const g of [...L.notes, ...L.grammar]) for (const { text, who } of exampleTexts(g)) add(text, who)
+  for (const [, , zh] of L.summary || []) add(zh)
   for (const s of L.subs) for (const lines of expandSub(s)) for (const l of lines) add(l.text, l.who)
   for (const set of L.sets) {
     for (const it of set.items) {

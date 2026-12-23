@@ -294,58 +294,103 @@ function VocabTab({ L, finish }) {
 }
 
 // ---------------- Ngữ pháp ----------------
-function Examples({ ex }) {
+// Trình bày giống sách: ● câu trích từ bài khóa, ▲ giải thích, (1)(2)… các thể, ví dụ đánh số ①②… liên tục.
+const CIRCLED = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'
+
+function ExLine({ zh, py, vi, who, eq }) {
   return (
-    <ul className="examples">
-      {ex.map(([zh, py, vi]) => (
-        <li key={zh}>
-          <div className="ex-main">
-            <span className="hz ex-zh" lang="zh">{zh}</span>
-            <Play text={zh} small />
+    <div className="ex-line">
+      <div className="ex-main">
+        {who && <span className="ex-who">{who}：</span>}
+        <span className="hz ex-zh" lang="zh">{zh}</span>
+        <Play text={zh} who={who} small />
+        {eq && <span className="ex-eq">(= <span className="hz" lang="zh">{eq}</span>)</span>}
+      </div>
+      <span className="ex-py">{py}</span>
+      <span className="ex-vi">{vi}</span>
+    </div>
+  )
+}
+
+function Examples({ ex, start = 0, numbered = true }) {
+  return (
+    <ol className="examples by-ex">
+      {ex.map((e, i) => {
+        const key = Array.isArray(e) ? e[0] : (e.ab?.[0][1] ?? e.from[0])
+        return (
+          <li key={key}>
+            {numbered && <span className="ex-n" aria-hidden="true">{CIRCLED[start + i]}</span>}
+            <div className="ex-body">
+              {Array.isArray(e) && <ExLine zh={e[0]} py={e[1]} vi={e[2]} />}
+              {e.ab && e.ab.map(([who, zh, py, vi, eq]) => <ExLine key={who + zh} who={who} zh={zh} py={py} vi={vi} eq={eq} />)}
+              {e.from && (
+                <div className="ex-transform">
+                  <ExLine zh={e.from[0]} py={e.from[1]} vi={e.from[2]} />
+                  <span className="ex-arrow" aria-label="thành">→</span>
+                  <ExLine zh={e.to[0]} py={e.to[1]} vi={e.to[2]} />
+                </div>
+              )}
+            </div>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function GramPoint({ g, mark, notes }) {
+  let n = 0
+  return (
+    <article className={`gram${notes ? ' by-note' : ''}`}>
+      <header>
+        <span className="gram-n">{mark}</span>
+        <h3><span className="hz" lang="zh">{g.zh}</span>{g.title && <span className="gram-vi">{g.title}</span>}</h3>
+      </header>
+      {g.key && (
+        <div className="gram-key">
+          {g.key.map(([zh, py, vi]) => <ExLine key={zh} zh={zh} py={py} vi={vi} />)}
+        </div>
+      )}
+      {g.pattern && <p className="gram-pattern hz-mix">{g.pattern}</p>}
+      {(g.note || g.body) && <p className="gram-note">{g.note || g.body}</p>}
+      {g.parts?.map((p, i) => {
+        const start = n
+        n += p.ex.length
+        return (
+          <div key={p.zh} className="gram-part">
+            <p className="gram-part-h"><span>({i + 1})</span> <span className="hz-mix" lang="zh">{p.zh}</span>{p.vi && <span className="gram-part-vi">{p.vi}</span>}</p>
+            <Examples ex={p.ex} start={start} />
           </div>
-          <span className="ex-py">{py}</span>
-          <span className="ex-vi">{vi}</span>
-        </li>
-      ))}
-    </ul>
+        )
+      })}
+      {g.ex?.length > 0 && (
+        <>
+          {g.exLabel && <p className="gram-ex-label">{g.exLabel}</p>}
+          <Examples ex={g.ex} start={n} numbered={!g.exLabel} />
+        </>
+      )}
+      {g.tip && <p className="gram-tip"><strong>Ghi chú thêm (ngoài sách):</strong> {g.tip}</p>}
+    </article>
   )
 }
 
 function GrammarTab({ L }) {
   return (
     <div className="grammar-list">
-      {L.notes.map((n) => (
-        <article key={n.title} className="gram by-note">
-          <header><span className="gram-n">注</span><h3 className="hz" lang="zh">{n.title}</h3></header>
-          <p>{n.body}</p>
-          <Examples ex={n.ex} />
-        </article>
-      ))}
-      {L.grammar.map((g, i) => (
-        <article key={g.title} className="gram">
-          <header><span className="gram-n">{i + 1}</span><h3>{g.title}</h3></header>
-          <p className="gram-pattern hz-mix">{g.pattern}</p>
-          <p>{g.note}</p>
-          {g.forms && (
-            <div className="gram-forms">
-              {[['affirmative', 'Khẳng định', 'f-aff'], ['negative', 'Phủ định', 'f-neg'], ['question', 'Nghi vấn', 'f-q']].map(([k, label, cls]) =>
-                g.forms[k] ? <div key={k} className={cls}><strong>{label}</strong><span className="hz" lang="zh">{g.forms[k]}</span></div> : null,
-              )}
-            </div>
-          )}
-          <Examples ex={g.ex} />
-        </article>
-      ))}
+      {L.notes.length > 0 && <h3 className="by-gram-h">注释 · Chú thích</h3>}
+      {L.notes.map((g) => <GramPoint key={g.zh} g={g} mark="注" notes />)}
+      {L.grammar.length > 0 && <h3 className="by-gram-h">语言点 · Điểm ngữ pháp</h3>}
+      {L.grammar.map((g, i) => <GramPoint key={g.zh} g={g} mark={i + 1} />)}
       {L.summary && (
         <article className="gram">
-          <header><span className="gram-n">∑</span><h3>Tổng kết ngữ pháp đơn nguyên 1</h3></header>
+          <header><span className="gram-n">∑</span><h3><span className="hz" lang="zh">单元语言点小结</span><span className="gram-vi">Tổng kết điểm ngữ pháp</span></h3></header>
           <div className="table-wrap">
             <table className="by-table">
-              <thead><tr><th>Điểm ngữ pháp</th><th>Câu ví dụ</th><th>Bài</th></tr></thead>
+              <thead><tr><th>Điểm ngữ pháp <span lang="zh">语言点</span></th><th>Câu ví dụ <span lang="zh">例句</span></th><th>Bài <span lang="zh">课号</span></th></tr></thead>
               <tbody>
-                {L.summary.map(([p, ex, n]) => (
-                  <tr key={p}>
-                    <td>{p}</td>
+                {L.summary.map(([zh, vi, ex, n], i) => (
+                  <tr key={zh}>
+                    <td>{i + 1}. <span className="hz" lang="zh">{zh}</span> <span className="muted small">{vi}</span></td>
                     <td><span className="hz" lang="zh">{ex}</span> <Play text={ex} small /></td>
                     <td><Link className="linkish" to={`/giao-trinh/bai/${n}`}>Bài {n}</Link></td>
                   </tr>

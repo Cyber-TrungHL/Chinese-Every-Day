@@ -37,7 +37,7 @@ function ComingSoon({ meta }) {
       </header>
       <div className="panel">
         <p><strong>Bài này đang được soạn.</strong> Hiện đã có Ngữ âm và Bài 1–5 (đơn nguyên 1).</p>
-        <p>Điểm ngữ pháp của bài: {meta.points.join(' · ')}.</p>
+        <p>Điểm ngữ pháp của bài: <span lang="zh">{meta.points.join(' · ')}</span></p>
         <Link to="/giao-trinh" className="btn primary">← Về mục lục</Link>
       </div>
     </div>
@@ -90,7 +90,7 @@ function BoyaHome() {
                   <span className="by-lesson-text">
                     <span className="by-lesson-zh hz" lang="zh">{m.zh}</span>
                     <span className="by-lesson-vi">{m.vi}</span>
-                    <span className="by-points small">{m.points.join(' · ')}</span>
+                    <span className="by-points small" lang="zh">{m.points.join(' · ')}</span>
                   </span>
                   {L ? <Ring value={pct(`L${m.n}`, activitiesOf(L))} /> : <span className="by-soon">Sắp có</span>}
                 </>

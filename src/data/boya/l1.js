@@ -58,31 +58,52 @@ export default {
     ['李军', 'Lǐ Jūn', 'Lý Quân (tên nam)'],
     ['王', 'Wáng', 'Vương (họ người Trung Quốc)'],
   ],
+  // Chú thích & điểm ngữ pháp theo đúng sách (trang 37). tip = ghi chú thêm, không có trong sách.
   notes: [],
   grammar: [
     {
+      zh: '“是”字句',
       title: 'Câu chữ “是”',
-      pattern: 'S + 是 + N',
-      note: 'Dùng để nói ai/cái gì là gì. Phủ định thêm 不 trước 是 (不 đọc thành bú vì 是 mang thanh 4). Nghi vấn thêm 吗 ở cuối câu.',
-      forms: { affirmative: 'S + 是 + N', negative: 'S + 不 + 是 + N', question: 'S + 是 + N + 吗？' },
-      ex: [
-        ['我是老师。', 'Wǒ shì lǎoshī.', 'Tôi là giáo viên.'],
-        ['她是学生。', 'Tā shì xuésheng.', 'Cô ấy là học sinh.'],
-        ['我不是留学生。', 'Wǒ bú shì liúxuéshēng.', 'Tôi không phải du học sinh.'],
-        ['李军不是老师。', 'Lǐ Jūn bú shì lǎoshī.', 'Lý Quân không phải giáo viên.'],
-        ['你是老师吗？', 'Nǐ shì lǎoshī ma?', 'Bạn là giáo viên à?'],
-        ['大卫是留学生吗？', 'Dàwèi shì liúxuéshēng ma?', 'Đại Vệ là du học sinh à?'],
+      key: [['你是老师吗？', 'Nǐ shì lǎoshī ma?', 'Bạn là giáo viên à?']],
+      parts: [
+        {
+          zh: '肯定式：S + 是 + n.',
+          vi: 'Thể khẳng định: S + 是 + n.',
+          ex: [
+            ['我是老师。', 'Wǒ shì lǎoshī.', 'Tôi là giáo viên.'],
+            ['她是学生。', 'Tā shì xuésheng.', 'Cô ấy là học sinh.'],
+          ],
+        },
+        {
+          zh: '否定式：S + 不 + 是 + n.',
+          vi: 'Thể phủ định: S + 不 + 是 + n.',
+          ex: [
+            ['我不是留学生。', 'Wǒ bú shì liúxuéshēng.', 'Tôi không phải du học sinh.'],
+            ['李军不是老师。', 'Lǐ Jūn bú shì lǎoshī.', 'Lý Quân không phải giáo viên.'],
+          ],
+        },
+        {
+          zh: '疑问式：S + 是 + n. + 吗？',
+          vi: 'Thể nghi vấn: S + 是 + n. + 吗?',
+          ex: [
+            ['你是老师吗？', 'Nǐ shì lǎoshī ma?', 'Bạn là giáo viên à?'],
+            ['大卫是留学生吗？', 'Dàwèi shì liúxuéshēng ma?', 'Đại Vệ là du học sinh à?'],
+          ],
+        },
       ],
+      tip: '不 vốn đọc bù; đứng trước 是 (thanh 4) thì đọc thành bú: 不是 bú shì (xem phần Ngữ âm › Biến điệu của “不”).',
     },
     {
+      zh: '用“吗”的疑问句',
       title: 'Câu nghi vấn dùng “吗”',
-      pattern: 'Câu trần thuật + 吗？',
-      note: 'Đặt 吗 ở cuối một câu trần thuật là thành câu hỏi có/không. Trật tự từ không đổi.',
+      key: [['你是老师吗？', 'Nǐ shì lǎoshī ma?', 'Bạn là giáo viên à?']],
+      pattern: 'Câu trần thuật + “吗”？',
+      note: '“吗” đặt ở cuối câu trần thuật, dùng để đặt câu hỏi: Câu trần thuật + “吗”.',
       ex: [
-        ['你好吗？', 'Nǐ hǎo ma?', 'Bạn khỏe không?'],
-        ['大卫是留学生吗？', 'Dàwèi shì liúxuéshēng ma?', 'Đại Vệ là du học sinh à?'],
-        ['她不是老师吗？', 'Tā bú shì lǎoshī ma?', 'Cô ấy không phải giáo viên à?'],
-        ['他叫李军吗？', 'Tā jiào Lǐ Jūn ma?', 'Anh ấy tên là Lý Quân à?'],
+        { from: ['你好。', 'Nǐ hǎo.', 'Xin chào.'], to: ['你好吗？', 'Nǐ hǎo ma?', 'Bạn khỏe không?'] },
+        { from: ['大卫是留学生。', 'Dàwèi shì liúxuéshēng.', 'Đại Vệ là du học sinh.'], to: ['大卫是留学生吗？', 'Dàwèi shì liúxuéshēng ma?', 'Đại Vệ là du học sinh à?'] },
+        { from: ['她不是老师。', 'Tā bú shì lǎoshī.', 'Cô ấy không phải giáo viên.'], to: ['她不是老师吗？', 'Tā bú shì lǎoshī ma?', 'Cô ấy không phải giáo viên à?'] },
+        { from: ['他叫李军。', 'Tā jiào Lǐ Jūn.', 'Anh ấy (他 tā) tên là Lý Quân.'], to: ['他叫李军吗？', 'Tā jiào Lǐ Jūn ma?', 'Anh ấy tên là Lý Quân à?'] },
       ],
     },
   ],
