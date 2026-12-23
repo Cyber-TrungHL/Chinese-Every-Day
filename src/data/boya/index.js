@@ -22,6 +22,12 @@ import l21 from './l21.js'
 import l22 from './l22.js'
 import l23 from './l23.js'
 import l24 from './l24.js'
+import l25 from './l25.js'
+import l26 from './l26.js'
+import l27 from './l27.js'
+import l28 from './l28.js'
+import l29 from './l29.js'
+import l30 from './l30.js'
 import pron from './pron.js'
 import x1 from './ext/x1.js'
 import x2 from './ext/x2.js'
@@ -47,6 +53,12 @@ import x21 from './ext/x21.js'
 import x22 from './ext/x22.js'
 import x23 from './ext/x23.js'
 import x24 from './ext/x24.js'
+import x25 from './ext/x25.js'
+import x26 from './ext/x26.js'
+import x27 from './ext/x27.js'
+import x28 from './ext/x28.js'
+import x29 from './ext/x29.js'
+import x30 from './ext/x30.js'
 
 export { BOOK, UNITS, TOC_LESSONS, VOICES, voiceOf } from './book.js'
 export { pron }
@@ -59,6 +71,6 @@ function withExt(L, X) {
   return { ...L, notes: L.notes.map(more), grammar: L.grammar.map(more), vocabEx: X.vocabEx || {}, sets: [...L.sets, ...(X.sets || [])] }
 }
 
-export const BOOK_LESSONS = { 1: l1, 2: l2, 3: l3, 4: l4, 5: l5, 6: l6, 7: l7, 8: l8, 9: l9, 10: l10, 11: l11, 12: l12, 13: l13, 14: l14, 15: l15, 16: l16, 17: l17, 18: l18, 19: l19, 20: l20, 21: l21, 22: l22, 23: l23, 24: l24 }
-const EXT = { 1: x1, 2: x2, 3: x3, 4: x4, 5: x5, 6: x6, 7: x7, 8: x8, 9: x9, 10: x10, 11: x11, 12: x12, 13: x13, 14: x14, 15: x15, 16: x16, 17: x17, 18: x18, 19: x19, 20: x20, 21: x21, 22: x22, 23: x23, 24: x24 }
+export const BOOK_LESSONS = { 1: l1, 2: l2, 3: l3, 4: l4, 5: l5, 6: l6, 7: l7, 8: l8, 9: l9, 10: l10, 11: l11, 12: l12, 13: l13, 14: l14, 15: l15, 16: l16, 17: l17, 18: l18, 19: l19, 20: l20, 21: l21, 22: l22, 23: l23, 24: l24, 25: l25, 26: l26, 27: l27, 28: l28, 29: l29, 30: l30 }
+const EXT = { 1: x1, 2: x2, 3: x3, 4: x4, 5: x5, 6: x6, 7: x7, 8: x8, 9: x9, 10: x10, 11: x11, 12: x12, 13: x13, 14: x14, 15: x15, 16: x16, 17: x17, 18: x18, 19: x19, 20: x20, 21: x21, 22: x22, 23: x23, 24: x24, 25: x25, 26: x26, 27: x27, 28: x28, 29: x29, 30: x30 }
 export const LESSONS = Object.fromEntries(Object.entries(BOOK_LESSONS).map(([n, L]) => [n, withExt(L, EXT[n])]))

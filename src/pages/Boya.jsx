@@ -77,7 +77,7 @@ function BoyaHome() {
             Học theo đúng từng bài của sách: bài khóa nghe theo vai, từ mới, ngữ pháp và bài tập giữ đúng số mục, số trang như
             trong sách để bạn biết mình đang học tới đâu. Phần luyện thêm do trang web soạn được ghi rõ là bài tập mở rộng.
           </p>
-          <p className="muted small">Đã soạn: Ngữ âm và {ready}/30 bài. Các bài còn lại đang được bổ sung.</p>
+          <p className="muted small">Đã soạn: Ngữ âm và {ready}/30 bài.{ready < 30 ? ' Các bài còn lại đang được bổ sung.' : ''}</p>
         </div>
       </header>
 
