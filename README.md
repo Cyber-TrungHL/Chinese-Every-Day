@@ -6,6 +6,7 @@ Web học tiếng Trung miễn phí cho người Việt, từ pinyin đến HSK 
 
 ## Tính năng
 
+- **Giáo trình Boya Sơ cấp 1:** mục lục 30 bài; đã soạn phần Ngữ âm và Bài 1–5 với hội thoại nghe theo vai, nhập vai, từ mới, ngữ pháp, luyện thay thế, bài tập tương tác, trò chơi và luyện viết.
 - **Pinyin và thanh điệu:** thanh mẫu, vận mẫu, 4 thanh điệu, luyện nghe.
 - **Chữ Hán:** nét cơ bản, bộ thủ, luyện viết từng nét.
 - **Từ vựng HSK 1–6:** 4991 từ, có pinyin, nghĩa tiếng Việt và âm Hán Việt.
@@ -25,4 +26,5 @@ Mở http://localhost:5173 để xem web.
 - Danh sách từ HSK: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (giấy phép MIT).
 - Dữ liệu nét chữ: [Hanzi Writer](https://hanziwriter.org) (giấy phép Arphic Public License).
 - Nghĩa tiếng Việt và âm Hán Việt được biên soạn thêm.
+- Âm thanh Giáo trình Boya: âm tiết và từ vựng là bản ghi giọng người thật của [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0: Chen Wang, Yue Tan, Nicolas Vion, Hugo Lopez); hội thoại và câu dùng giọng đọc neural của Microsoft Edge (edge-tts). Tạo lại bằng `node scripts/build-boya-audio.mjs` (cần `pip install edge-tts`).
 

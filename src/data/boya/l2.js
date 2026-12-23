@@ -1,0 +1,163 @@
+// Bài 2 · 你是哪国人 · Bạn là người nước nào?
+export default {
+  n: 2,
+  goal: 'Giới thiệu bản thân và người khác, hỏi quốc tịch, nói “cũng”, hỏi lại bằng “呢”.',
+  dialogs: [
+    {
+      scene: 'Buổi học đầu tiên, thầy Lưu tự giới thiệu với cả lớp.',
+      lines: [
+        ['刘老师', '同学们好！', 'Tóngxuémen hǎo!', 'Chào các em!'],
+        ['学生', '老师好！', 'Lǎoshī hǎo!', 'Chúng em chào thầy ạ!'],
+        ['刘老师', '我来介绍一下儿。我姓刘，叫刘明，是你们的老师。你叫什么名字？', 'Wǒ lái jièshào yíxiàr. Wǒ xìng Liú, jiào Liú Míng, shì nǐmen de lǎoshī. Nǐ jiào shénme míngzi?', 'Để thầy giới thiệu một chút. Thầy họ Lưu, tên là Lưu Minh, là giáo viên của các em. Em tên là gì?'],
+        ['大卫', '我叫大卫。', 'Wǒ jiào Dàwèi.', 'Em tên là Đại Vệ.'],
+        ['刘老师', '你是哪国人？', 'Nǐ shì nǎ guó rén?', 'Em là người nước nào?'],
+        ['大卫', '我是美国人。', 'Wǒ shì Měiguó rén.', 'Em là người Mỹ.'],
+      ],
+      questions: [
+        { q: '刘老师叫什么名字？', vi: 'Thầy Lưu tên đầy đủ là gì?', options: ['刘明', '李军', '大卫'], answer: 0 },
+        { q: '大卫是哪国人？', vi: 'Đại Vệ là người nước nào?', options: ['中国人', '美国人', '加拿大人'], answer: 1 },
+      ],
+    },
+    {
+      scene: 'Đại Vệ giới thiệu Mary và Lý Quân với nhau.',
+      lines: [
+        ['大卫', '我来介绍一下儿。她叫玛丽，他叫李军。', 'Wǒ lái jièshào yíxiàr. Tā jiào Mǎlì, tā jiào Lǐ Jūn.', 'Để tôi giới thiệu một chút. Cô ấy tên là Mary, anh ấy tên là Lý Quân.'],
+        ['玛丽', '认识你很高兴。', 'Rènshi nǐ hěn gāoxìng.', 'Rất vui được làm quen với bạn.'],
+        ['李军', '我也很高兴。你是美国人吗？', 'Wǒ yě hěn gāoxìng. Nǐ shì Měiguó rén ma?', 'Tôi cũng rất vui. Bạn là người Mỹ à?'],
+        ['玛丽', '不，我不是美国人，我是加拿大人。你呢？', 'Bù, wǒ bú shì Měiguó rén, wǒ shì Jiānádà rén. Nǐ ne?', 'Không, tôi không phải người Mỹ, tôi là người Canada. Còn bạn?'],
+        ['李军', '我是中国人。', 'Wǒ shì Zhōngguó rén.', 'Tôi là người Trung Quốc.'],
+      ],
+      questions: [
+        { q: '玛丽是美国人吗？', vi: 'Mary có phải người Mỹ không?', options: ['是，她是美国人。', '不是，她是加拿大人。', '不是，她是中国人。'], answer: 1 },
+        { q: '李军是哪国人？', vi: 'Lý Quân là người nước nào?', options: ['中国人', '美国人', '加拿大人'], answer: 0 },
+        { q: 'Câu “我也很高兴” có nghĩa là gì?', options: ['Tôi cũng rất vui.', 'Tôi không vui.', 'Tôi rất vui được gặp bạn.'], answer: 0 },
+      ],
+    },
+  ],
+  vocab: [
+    ['同学', 'tóngxué', 'n.', 'đồng học', 'bạn cùng lớp, bạn học'],
+    ['们', 'men', 'suff.', 'môn', 'hậu tố chỉ số nhiều (với người)'],
+    ['来', 'lái', 'v.', 'lai', 'đến, tới; (đứng trước động từ) để tôi…'],
+    ['介绍', 'jièshào', 'v.', 'giới thiệu', 'giới thiệu'],
+    ['一下儿', 'yíxiàr', 'q.', 'nhất hạ nhi', 'một chút, một lát'],
+    ['姓', 'xìng', 'v./n.', 'tính', 'họ; mang họ'],
+    ['的', 'de', 'part.', 'đích', 'trợ từ (của, sở hữu)'],
+    ['哪', 'nǎ', 'pron.', 'na', 'nào'],
+    ['国', 'guó', 'n.', 'quốc', 'quốc gia, nước'],
+    ['人', 'rén', 'n.', 'nhân', 'người'],
+    ['他', 'tā', 'pron.', 'tha', 'anh ấy, ông ấy'],
+    ['认识', 'rènshi', 'v.', 'nhận thức', 'quen biết'],
+    ['很', 'hěn', 'adv.', 'ngận, hẫn', 'rất'],
+    ['高兴', 'gāoxìng', 'adj.', 'cao hứng', 'vui mừng'],
+    ['也', 'yě', 'adv.', 'dã', 'cũng'],
+    ['呢', 'ne', 'part.', 'ni', 'trợ từ (hỏi lại: còn … thì sao?)'],
+  ],
+  names: [
+    ['刘', 'Liú', 'Lưu (họ người Trung Quốc)'],
+    ['刘明', 'Liú Míng', 'Lưu Minh (tên nam)'],
+    ['美国', 'Měiguó', 'nước Mỹ'],
+    ['玛丽', 'Mǎlì', 'Mary (tên nữ)'],
+    ['加拿大', 'Jiānádà', 'Canada'],
+    ['中国', 'Zhōngguó', 'Trung Quốc'],
+  ],
+  notes: [
+    {
+      title: '我来介绍一下儿',
+      body: '“Để tôi giới thiệu một chút”: câu thường dùng khi giới thiệu người, đồ vật, nơi chốn.',
+      ex: [['我来介绍一下儿，她叫玛丽。', 'Wǒ lái jièshào yíxiàr, tā jiào Mǎlì.', 'Để tôi giới thiệu một chút, cô ấy tên là Mary.']],
+    },
+  ],
+  grammar: [
+    {
+      title: 'Hậu tố “们”',
+      pattern: 'Đại từ / danh từ chỉ người + 们',
+      note: 'Biểu thị số nhiều, chỉ dùng sau đại từ nhân xưng hoặc danh từ chỉ người: 你们, 我们, 他们, 她们, 老师们, 同学们.',
+      ex: [
+        ['你们好！', 'Nǐmen hǎo!', 'Chào các bạn!'],
+        ['他们是美国人。', 'Tāmen shì Měiguó rén.', 'Họ là người Mỹ.'],
+        ['我们是留学生。', 'Wǒmen shì liúxuéshēng.', 'Chúng tôi là du học sinh.'],
+        ['老师们好！', 'Lǎoshīmen hǎo!', 'Chào các thầy cô!'],
+        ['同学们好吗？', 'Tóngxuémen hǎo ma?', 'Các bạn có khỏe không?'],
+      ],
+    },
+    {
+      title: '也 · cũng',
+      pattern: 'S + 也 + V / adj.',
+      note: '也 biểu thị “cùng loại, giống như vậy”. 也 là phó từ nên đứng sau chủ ngữ, trước động từ / tính từ (không đứng đầu câu).',
+      ex: [
+        ['你是学生，我也是学生。', 'Nǐ shì xuésheng, wǒ yě shì xuésheng.', 'Bạn là học sinh, tôi cũng là học sinh.'],
+        ['你们不是老师，我们也不是老师。', 'Nǐmen bú shì lǎoshī, wǒmen yě bú shì lǎoshī.', 'Các bạn không phải giáo viên, chúng tôi cũng không phải giáo viên.'],
+        ['李军是中国人，刘明也是中国人。', 'Lǐ Jūn shì Zhōngguó rén, Liú Míng yě shì Zhōngguó rén.', 'Lý Quân là người Trung Quốc, Lưu Minh cũng là người Trung Quốc.'],
+      ],
+    },
+    {
+      title: 'Trợ từ “呢” (1)',
+      pattern: '…, N + 呢？',
+      note: '呢 đặt cuối câu hỏi rút gọn: nói xong về mình rồi hỏi lại người khác “còn … thì sao?”. Nghĩa cụ thể dựa vào câu trước.',
+      ex: [
+        ['我是美国人，你呢？', 'Wǒ shì Měiguó rén, nǐ ne?', 'Tôi là người Mỹ, còn bạn? (= 你是哪国人？)'],
+        ['你叫李军，她呢？', 'Nǐ jiào Lǐ Jūn, tā ne?', 'Bạn tên Lý Quân, còn cô ấy? (= 她叫什么名字？)'],
+        ['李军不是老师，刘明呢？', 'Lǐ Jūn bú shì lǎoshī, Liú Míng ne?', 'Lý Quân không phải giáo viên, còn Lưu Minh? (= 刘明是老师吗？)'],
+      ],
+    },
+  ],
+  sounds: {
+    table: { cols: ['d', 't', 'n', 'l'], rows: ['i', 'e', 'ü'], cells: [['di', 'ti', 'ni', 'li'], ['de', 'te', 'ne', 'le'], ['', '', 'nü', 'lü']] },
+    words: [
+      ['guāngpán', '光盘', 'đĩa CD'], ['chū mén', '出门', 'ra ngoài'], ['dāngrán', '当然', 'đương nhiên'], ['pīntú', '拼图', 'xếp hình'],
+      ['chū lú', '出炉', 'ra lò'], ['pūbí', '扑鼻', 'xộc vào mũi'], ['guāpí', '瓜皮', 'vỏ dưa'], ['jiātíng', '家庭', 'gia đình'],
+      ['Zhōngwén', '中文', 'tiếng Trung'], ['shēnghuó', '生活', 'cuộc sống'],
+    ],
+  },
+  subs: [
+    { lines: ['A：你是{0}人吗？', 'B：不是。', 'A：你是哪国人？', 'B：我是{1}人。'], rows: [['美国', '加拿大'], ['中国', '美国'], ['加拿大', '中国']] },
+    { lines: ['A：他{0}，你呢？', 'B：我{1}。'], rows: [['是美国留学生', '也是美国留学生'], ['叫大卫', '叫李军'], ['不是加拿大人', '也不是加拿大人']] },
+    { lines: ['A：玛丽是留学生，李军呢？', 'B：李军{0}。'], rows: [['不是留学生'], ['不是老师'], ['不是美国人']] },
+  ],
+  sets: [
+    {
+      id: 'fill',
+      title: 'Chọn từ điền vào chỗ trống: 吗 · 呢 · 什么 · 哪',
+      type: 'fill',
+      items: [
+        { q: '你叫___名字？', options: ['吗', '呢', '什么', '哪'], answer: '什么', vi: 'Bạn tên là gì?' },
+        { q: '我是学生，你___？', options: ['吗', '呢', '什么', '哪'], answer: '呢', vi: 'Tôi là học sinh, còn bạn?' },
+        { q: '大卫是___国人？', options: ['吗', '呢', '什么', '哪'], answer: '哪', vi: 'Đại Vệ là người nước nào?' },
+        { q: '你们是留学生___？', options: ['吗', '呢', '什么', '哪'], answer: '吗', vi: 'Các bạn là du học sinh à?' },
+      ],
+    },
+    {
+      id: 'ye',
+      title: 'Dùng “也” viết lại vế sau',
+      type: 'order',
+      items: [
+        { prompt: '李军是中国人，刘明是中国人。', prefix: '李军是中国人，', tiles: ['刘明', '也', '是', '中国人'], answers: ['刘明也是中国人'], end: '。', vi: 'Lý Quân là người Trung Quốc, Lưu Minh cũng là người Trung Quốc.' },
+        { prompt: '大卫是留学生，玛丽是留学生。', prefix: '大卫是留学生，', tiles: ['是', '玛丽', '留学生', '也'], answers: ['玛丽也是留学生'], end: '。', vi: 'Đại Vệ là du học sinh, Mary cũng là du học sinh.' },
+        { prompt: '你是我的同学，他是我的同学。', prefix: '你是我的同学，', tiles: ['也', '他', '我的', '是', '同学'], answers: ['他也是我的同学'], end: '。', vi: 'Bạn là bạn học của tôi, anh ấy cũng là bạn học của tôi.' },
+        { prompt: 'A：认识你很高兴。B：我很高兴。', prefix: 'B：', tiles: ['很', '我', '高兴', '也'], answers: ['我也很高兴'], end: '。', vi: 'Tôi cũng rất vui.' },
+      ],
+    },
+    {
+      id: 'ne',
+      title: 'Hỏi lại bằng “呢” và trả lời',
+      type: 'mcq',
+      items: [
+        { q: 'A：我是中国人，你呢？\nB：______', options: ['我是日本人。', '我叫中国人。', '你是中国人。'], answer: 0, say: '我是日本人。', explain: '你呢? ở đây = 你是哪国人?' },
+        { q: 'A：他叫大卫，她呢？\nB：______', options: ['她是美国人。', '她叫玛丽。', '她很高兴。'], answer: 1, say: '她叫玛丽。', explain: '她呢? = 她叫什么名字?' },
+        { q: 'A：刘明是老师，你呢？\nB：______', options: ['我不是老师，我是学生。', '我叫刘明。', '我也很高兴。'], answer: 0, say: '我不是老师，我是学生。', explain: '你呢? = 你是老师吗?' },
+        { q: 'A：我不是留学生，你呢？\nB：______', options: ['我也不是留学生。', '我也不留学生。', '我不也是留学生。'], answer: 0, say: '我也不是留学生。', explain: 'Trật tự: 也 + 不 + 是.' },
+      ],
+    },
+    {
+      id: 'dialog',
+      title: 'Hoàn thành hội thoại',
+      type: 'mcq',
+      items: [
+        { q: 'A：我来介绍一下儿，他叫大卫，是______。\nB：你们好！', options: ['美国留学生', '美国人留学生', '留学生美国'], answer: 0, say: '我来介绍一下儿，他叫大卫，是美国留学生。' },
+        { q: 'A：认识你很高兴。\nB：我______。', options: ['也很高兴', '很也高兴', '高兴也很'], answer: 0, say: '我也很高兴。' },
+        { q: 'A：我叫玛丽，你呢？\nB：______。', options: ['我叫李军', '你叫李军', '我是呢'], answer: 0, say: '我叫李军。' },
+      ],
+    },
+  ],
+  write: '介绍一下儿人她他也中',
+}

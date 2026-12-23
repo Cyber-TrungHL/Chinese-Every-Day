@@ -10,6 +10,8 @@ import Progress from './pages/Progress'
 import Dictation from './pages/Dictation'
 // Trang Dịch kèm từ điển pinyin khá nặng nên chỉ tải khi mở trang
 const Translate = lazy(() => import('./pages/Translate'))
+// Giáo trình Boya kèm dữ liệu bài học và bảng âm thanh: tải khi mở
+const Boya = lazy(() => import('./pages/Boya'))
 import { ThemeToggle, ContactButton } from './components/ui'
 import { Mascot } from './components/Mascot'
 import { JourneyBadge } from './components/Journey'
@@ -19,6 +21,7 @@ const nav = [
   { to: '/pinyin', label: 'Pinyin & thanh điệu', hz: '音' },
   { to: '/chu-han', label: 'Chữ Hán & bộ thủ', hz: '字' },
 ]
+const books = [{ to: '/giao-trinh', label: 'Giáo trình Boya 1', hz: '博' }]
 const levels = [1, 2, 3, 4, 5, 6]
 const practice = [
   { to: '/flashcard', label: 'Flashcard', hz: '卡' },
@@ -47,6 +50,8 @@ function NavContent({ onNavigate }) {
     <nav className="nav" aria-label="Mục lục">
       <p className="nav-head">Nền tảng</p>
       {nav.map(link)}
+      <p className="nav-head">Giáo trình</p>
+      {books.map(link)}
       <p className="nav-head">Từ vựng & ngữ pháp</p>
       <div className="nav-levels">
         {levels.map((l) => (
@@ -90,6 +95,8 @@ function Rail() {
 
 function pageTitle(pathname) {
   if (pathname.startsWith('/hsk/')) return `HSK ${pathname.split('/')[2]} · Từ vựng & ngữ pháp`
+  if (pathname.startsWith('/giao-trinh/bai/')) return `Giáo trình Boya · Bài ${pathname.split('/')[3]}`
+  if (pathname.startsWith('/giao-trinh')) return 'Giáo trình Boya'
   return {
     '/pinyin': 'Pinyin & thanh điệu',
     '/chu-han': 'Chữ Hán & bộ thủ',
@@ -187,6 +194,7 @@ export default function App() {
             <Route path="/kiem-tra" element={<Quiz />} />
             <Route path="/nghe-chep" element={<Dictation />} />
             <Route path="/tien-do" element={<Progress />} />
+            <Route path="/giao-trinh/*" element={<Suspense fallback={<p className="muted">Đang tải giáo trình…</p>}><Boya /></Suspense>} />
             <Route path="/dich" element={<Suspense fallback={<p className="muted">Đang tải công cụ dịch…</p>}><Translate /></Suspense>} />
             <Route path="*" element={<Home />} />
           </Routes>

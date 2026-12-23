@@ -1,7 +1,7 @@
 // Tạo dữ liệu thứ tự nét cho các chữ Hán dùng trong web.
 // Đọc từ gói hanzi-writer-data (dữ liệu Make Me a Hanzi, giấy phép Arphic Public License)
 // và gộp thành 64 file nhỏ trong public/strokes/ để web chỉ tải phần cần thiết.
-import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -21,6 +21,8 @@ const addText = (t) => { for (const c of t) if (isHan(c)) chars.add(c) }
 for (const row of JSON.parse(readFileSync(join(root, 'src/data/hsk-words.json'), 'utf8'))) addText(row[1])
 for (const f of ['hanzi.js', 'pinyin.js', 'grammar.js']) addText(readFileSync(join(root, 'src/data', f), 'utf8'))
 addText(readFileSync(join(root, 'src/pages/Hanzi.jsx'), 'utf8'))
+// Giáo trình Boya: mọi chữ trong bài khóa, từ mới, bài tập
+for (const f of readdirSync(join(root, 'src/data/boya'))) if (f.endsWith('.js')) addText(readFileSync(join(root, 'src/data/boya', f), 'utf8'))
 
 const shardOf = (c) => c.codePointAt(0) % SHARDS
 const shards = Array.from({ length: SHARDS }, () => ({}))
