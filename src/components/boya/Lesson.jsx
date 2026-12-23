@@ -6,7 +6,7 @@ import { HeadArt } from '../HeadArt'
 import { useStored } from '../../lib/storage'
 import { bookDone, bookProgress, extraActs, extraSets, useBoyaProgress } from '../../lib/boyaProgress'
 import { sample, shuffle } from '../../lib/pinyin'
-import { hasHan, markTone, randTone, splitRole } from '../../lib/boya'
+import { choicePair, hasHan, isChoiceDictation, markTone, plainSyllable, randTone, splitRole, toneOf } from '../../lib/boya'
 import { playText, playWord, playSyl, playFourTones, playSequence, stopAudio, setPlaybackRate, sylAvailable } from '../../lib/boyaAudio'
 import { Play } from './Play'
 import { Quiz } from './Quiz'
@@ -455,15 +455,19 @@ function BookSection({ L, b, mine, open, onOpen, finish, toggle, goMore }) {
       {open && (
         <div className="by-bsec-body">
           {b.example && <p className="by-example hz" lang="zh">{b.example}</p>}
+          {b.needsAudio && <OriginalAudio />}
           {b.parts?.map((p) => (
             <section key={p.zh} className="by-bpart">
               <h4><span className="hz" lang="zh">{p.zh}</span> · {p.vi}</h4>
-              {p.kind === 'read' && <ReadAloud sounds={L.sounds} />}
+              {p.needsAudio && <OriginalAudio />}
+              {p.kind === 'read' && <ReadAloud sounds={p.table || p.words || p.sentences ? p : L.sounds} />}
               {p.kind === 'dictation' && <Dictation lines={p.lines} goMore={goMore} />}
+              {p.kind === 'speak' && <Speak b={p} map={L.map} />}
             </section>
           ))}
           {b.kind === 'subs' && <SubsList subs={L.subs} />}
           {b.kind === 'speak' && <Speak b={b} map={L.map} />}
+          {b.note && <p className="small muted">{b.note}</p>}
           {b.kind === 'write' && <WriteBlock chars={L.write} />}
           {b.sets?.map((id, k) => (
             <BookSet key={id} set={L.sets.find((s) => s.id === id)} b={b} k={k} multi={b.sets.length > 1} res={mine[`set:${id}`]} onFinish={finish(`set:${id}`)} map={L.map} />
@@ -507,7 +511,7 @@ function BookSet({ set, b, k, multi, res, onFinish, map }) {
 // 朗读 · Đọc thành tiếng: bảng âm tiết và từ luyện đọc
 function ReadAloud({ sounds }) {
   if (!sounds) return null
-  const { table, words } = sounds
+  const { table, words = [], sentences = [] } = sounds
   return (
     <div className="stack">
       {table && (
@@ -534,21 +538,68 @@ function ReadAloud({ sounds }) {
           </div>
         </>
       )}
-      <div className="by-chipwords">
-        {words.map(([py, hz, vi]) => (
-          <button key={hz} type="button" className="by-chipword" onClick={() => playWord(hz)}>
-            <Py text={py} />
-            <span className="hz" lang="zh">{hz}</span>
-            <span className="small muted">{vi}</span>
-          </button>
-        ))}
-      </div>
+      {words.length > 0 && (
+        <div className="by-chipwords">
+          {words.map(([py, hz, vi]) => (
+            <button key={hz} type="button" className="by-chipword" onClick={() => playWord(hz)}>
+              <Py text={py} />
+              <span className="hz" lang="zh">{hz}</span>
+              <span className="small muted">{vi}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {sentences.length > 0 && (
+        <ol className="examples by-ex">
+          {sentences.map(([zh, py, vi], i) => (
+            <li key={zh}>
+              <span className="ex-n" aria-hidden="true">{i + 1}.</span>
+              <div className="ex-body"><ExLine zh={zh} py={py} vi={vi} /></div>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   )
 }
 
-// 听写 · Nghe và viết: cần file nghe gốc của sách
+// Bài nghe dựa vào file âm thanh gốc của sách
+function OriginalAudio() {
+  return (
+    <p className="small muted by-orig-audio">
+      🎧 Mục này dựa vào file nghe gốc đi kèm sách. Sách không in lời ghi âm nên trang web không dựng lại được phần nghe; bạn có thể làm với file nghe của sách.
+    </p>
+  )
+}
+
+// Một cặp của bài 听后选择: bấm từng âm tiết để nghe bản ghi giọng thật
+function ChoicePair({ item }) {
+  const num = item.match(/^\s*(\d+\.)/)?.[1]
+  const syls = choicePair(item)
+  return (
+    <>
+      {num && <span className="by-dict-num">{num} </span>}
+      {syls.map((s, i) => {
+        const base = plainSyllable(s)
+        const t = toneOf(s)
+        return (
+          <span key={i}>
+            {i > 0 && '—'}
+            {t && sylAvailable(base, t) ? (
+              <button type="button" className="by-dict-syl" onClick={() => playSyl(base, t)} title="Nghe âm tiết này">{s}</button>
+            ) : (
+              s
+            )}
+          </span>
+        )
+      })}
+    </>
+  )
+}
+
+// 听写 · Nghe và viết / 听后选择 · Nghe và chọn: cần file nghe gốc của sách
 function Dictation({ lines, goMore }) {
+  const choose = isChoiceDictation(lines)
   return (
     <div className="stack">
       <div className="by-dict">
@@ -556,22 +607,34 @@ function Dictation({ lines, goMore }) {
           <p key={l} className="by-dict-line">
             {l.split('　').map((item, k) => (
               <span key={k} className="by-dict-item">
-                {item.split('__').map((seg, i) => (
-                  <span key={i}>
-                    {i > 0 && <span className="by-dict-blank" aria-label="chỗ trống" />}
-                    {seg}
-                  </span>
-                ))}
+                {choose ? (
+                  <ChoicePair item={item} />
+                ) : (
+                  item.split('__').map((seg, i) => (
+                    <span key={i}>
+                      {i > 0 && <span className="by-dict-blank" aria-label="chỗ trống" />}
+                      {seg}
+                    </span>
+                  ))
+                )}
               </span>
             ))}
           </p>
         ))}
       </div>
-      <p className="small muted">
-        Bài này cần file nghe gốc đi kèm sách. Sách không in lời ghi âm nên trang web không dựng lại được đúng bài này.
-        Nếu có file nghe, hãy nghe và điền vào vở. Để luyện kỹ năng tương tự, làm bài{' '}
-        <button type="button" className="linkish" onClick={goMore}>Nghe – viết thanh mẫu</button> trong phần bài tập mở rộng.
-      </p>
+      {choose ? (
+        <p className="small muted">
+          Trong sách, mỗi cặp chỉ được đọc một âm và người học chọn âm mình nghe được. Sách không in lời ghi âm nên trang web
+          không biết sách đọc âm nào; hãy làm với file nghe gốc. Bấm vào từng âm tiết để nghe bản ghi giọng thật và so sánh
+          hai âm trong cặp.
+        </p>
+      ) : (
+        <p className="small muted">
+          Bài này cần file nghe gốc đi kèm sách. Sách không in lời ghi âm nên trang web không dựng lại được đúng bài này.
+          Nếu có file nghe, hãy nghe và điền vào vở. Để luyện kỹ năng tương tự, làm bài{' '}
+          <button type="button" className="linkish" onClick={goMore}>Nghe – viết thanh mẫu</button> trong phần bài tập mở rộng.
+        </p>
+      )}
     </div>
   )
 }
@@ -624,24 +687,39 @@ function Sub({ s, n }) {
   )
 }
 
-// Bài nói theo tranh (bài 4, mục 五): tự nói rồi so với câu gợi ý
+// Bài nói / trả lời tự do: đề bài (prompts) và câu gợi ý (model); sơ đồ khuôn viên nếu mục cần (map: true)
 function Speak({ b, map }) {
   const [show, setShow] = useState(false)
+  const useMap = b.map && map
   return (
     <div className="stack">
-      {map && <CampusMap map={map} />}
-      <p className="small muted">Nhìn sơ đồ, tự nói 4–6 câu: dùng “在” (A 在 B 的…边) và “是” (A 的…边是 B). Sau đó mở câu gợi ý để so.</p>
-      <div className="row">
-        <button type="button" className="btn ghost" onClick={() => setShow((v) => !v)}>{show ? 'Ẩn câu gợi ý' : 'Xem câu gợi ý'}</button>
-      </div>
-      {show && (
+      {useMap && <CampusMap map={map} />}
+      {b.prompts?.length > 0 && (
         <ol className="examples by-ex">
-          {b.model.map(([zh, py, vi]) => (
+          {b.prompts.map(([zh, py, vi], i) => (
             <li key={zh}>
+              <span className="ex-n" aria-hidden="true">{i + 1}.</span>
               <div className="ex-body"><ExLine zh={zh} py={py} vi={vi} /></div>
             </li>
           ))}
         </ol>
+      )}
+      <p className="small muted">{b.tip || 'Tự nói (hoặc viết vào vở) câu trả lời của bạn, sau đó mở câu gợi ý để so.'}</p>
+      {b.model?.length > 0 && (
+        <>
+          <div className="row">
+            <button type="button" className="btn ghost" onClick={() => setShow((v) => !v)}>{show ? 'Ẩn câu gợi ý' : 'Xem câu gợi ý'}</button>
+          </div>
+          {show && (
+            <ol className="examples by-ex">
+              {b.model.map(([zh, py, vi]) => (
+                <li key={zh}>
+                  <div className="ex-body"><ExLine zh={zh} py={py} vi={vi} /></div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </>
       )}
     </div>
   )

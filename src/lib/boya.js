@@ -51,6 +51,24 @@ export function plainSyllable(s) {
 
 const MARK = { 1: '̄', 2: '́', 3: '̌', 4: '̀' }
 
+// Thanh điệu (1–4; 0 = thanh nhẹ / không dấu) của một âm tiết có dấu
+export function toneOf(s) {
+  const d = s.normalize('NFD')
+  for (const [t, m] of Object.entries(MARK)) if (d.includes(m)) return +t
+  return 0
+}
+
+// Bài 听后选择: mục "1. tiān—diàn" → ['tiān', 'diàn']
+export const choicePair = (item) =>
+  item
+    .replace(/^\s*\d+\.\s*/, '')
+    .split('—')
+    .map((x) => x.trim())
+    .filter(Boolean)
+
+// Dòng bài nghe không có chỗ trống "__" là bài nghe – chọn (听后选择)
+export const isChoiceDictation = (lines) => !lines.some((l) => l.includes('__'))
+
 // Đặt dấu thanh cho âm tiết không dấu theo quy tắc: a, e trước; "ou" đặt trên o; còn lại đặt trên nguyên âm cuối
 export function markTone(syl, tone) {
   if (!MARK[tone]) return syl
@@ -103,7 +121,8 @@ export function exampleTexts(g) {
 // Danh sách mọi đoạn văn cần âm thanh của một bài: [{ text, who }]
 export function lessonTexts(L) {
   const out = []
-  const add = (text, who = null) => text && hasHan(text) && out.push({ text, who })
+  // câu toàn chữ số (số điện thoại…) cũng cần file đọc, vì giọng trình duyệt đọc thành một số lớn
+  const add = (text, who = null) => text && (hasHan(text) || /\d{3,}/.test(text)) && out.push({ text, who })
   for (const d of L.dialogs) {
     for (const [who, zh] of d.lines) add(zh, who)
     for (const q of d.questions || []) {
@@ -113,7 +132,9 @@ export function lessonTexts(L) {
   }
   for (const g of [...L.notes, ...L.grammar]) for (const { text, who } of exampleTexts(g)) add(text, who)
   for (const [, , zh] of L.summary || []) add(zh)
-  for (const b of L.book || []) for (const [zh] of b.model || []) add(zh)
+  for (const b of L.book || []) {
+    for (const x of [b, ...(b.parts || [])]) for (const [zh] of [...(x.prompts || []), ...(x.model || []), ...(x.sentences || [])]) add(zh)
+  }
   for (const s of L.subs) for (const lines of expandSub(s)) for (const l of lines) add(l.text, l.who)
   for (const set of L.sets) {
     for (const it of set.items) {

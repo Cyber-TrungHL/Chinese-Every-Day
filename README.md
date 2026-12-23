@@ -6,7 +6,7 @@ Web học tiếng Trung miễn phí cho người Việt, từ pinyin đến HSK 
 
 ## Tính năng
 
-- **Giáo trình Boya Sơ cấp 1:** mục lục 30 bài; đã soạn phần Ngữ âm và Bài 1–5. Mỗi bài theo đúng cấu trúc sách: bài khóa (nghe theo vai, nhập vai), từ mới, ngữ pháp và bài tập 课堂练习 giữ nguyên số mục, số trang của sách, làm trực tuyến. Phần luyện thêm (luyện nghe, bài tập thêm, trò chơi) tách riêng thành “Bài tập mở rộng”.
+- **Giáo trình Boya Sơ cấp 1:** mục lục 30 bài; đã soạn phần Ngữ âm và Bài 1–10 (đơn nguyên 1–2). Mỗi bài theo đúng cấu trúc sách: bài khóa (nghe theo vai, nhập vai), từ mới, ngữ pháp và bài tập 课堂练习 giữ nguyên số mục, số trang của sách, làm trực tuyến. Phần luyện thêm (luyện nghe, bài tập thêm, trò chơi) tách riêng thành “Bài tập mở rộng”.
 - **Pinyin và thanh điệu:** thanh mẫu, vận mẫu, 4 thanh điệu, luyện nghe.
 - **Chữ Hán:** nét cơ bản, bộ thủ, luyện viết từng nét.
 - **Từ vựng HSK 1–6:** 4991 từ, có pinyin, nghĩa tiếng Việt và âm Hán Việt.

@@ -15,7 +15,7 @@ import { spawn } from 'node:child_process'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { LESSONS, pron, voiceOf, VOICES } from '../src/data/boya/index.js'
-import { lessonTexts, hasHan, plainSyllable, sylFile } from '../src/lib/boya.js'
+import { lessonTexts, hasHan, plainSyllable, sylFile, choicePair, isChoiceDictation } from '../src/lib/boya.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const outDir = join(root, 'public', 'audio', 'boya')
@@ -28,15 +28,38 @@ const hash = (s) => createHash('sha1').update(s).digest('hex').slice(0, 10)
 const old = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, 'utf8')) : {}
 const manifest = { s: [], w: {}, t: {} }
 
-// Bỏ phần chú thích tiếng Việt trong ngoặc, ký hiệu 【】 trước khi đọc
+// Đọc chữ số theo cách sách dạy (Bài 8, 9): giá tiền “元” đọc thành 元/角/分, giờ “8：00” → 八点,
+// số có từ 3 chữ số trở lên (phòng, điện thoại, tuyến xe) đọc từng chữ số với 1 = 幺 (yāo), số nhỏ đọc bình thường.
+const DIG = '零一二三四五六七八九'
+const cardinal = (n) => {
+  n = Number(n)
+  if (n < 10) return DIG[n]
+  if (n < 20) return '十' + (n % 10 ? DIG[n % 10] : '')
+  if (n < 100) return DIG[Math.floor(n / 10)] + '十' + (n % 10 ? DIG[n % 10] : '')
+  if (n < 1000) {
+    const r = n % 100
+    return DIG[Math.floor(n / 100)] + '百' + (r === 0 ? '' : r < 10 ? '零' + DIG[r] : r < 20 ? '一' + cardinal(r) : cardinal(r))
+  }
+  return String(n).split('').map((d) => DIG[d]).join('')
+}
+const sayNumbers = (s) =>
+  s
+    .replace(/(\d+)(?:\.(\d)(\d)?)?元/g, (_, y, j, f) => cardinal(y) + '元' + (j && j !== '0' ? DIG[j] + '角' : '') + (f && f !== '0' ? DIG[f] + '分' : ''))
+    .replace(/(\d{1,2})[：:](\d\d)/g, (_, h, m) => cardinal(h) + '点' + (m === '00' ? '' : m[0] === '0' ? '零' + DIG[m[1]] : cardinal(m)))
+    .replace(/\d{3,}/g, (d) => d.split('').map((c) => (c === '1' ? '幺' : DIG[c])).join(''))
+    .replace(/\d{1,2}/g, cardinal)
+
 // Bỏ phần giải thích tiếng Việt trong ngoặc, dấu gạch chân, nhãn vai “A：” và số thứ tự đầu dòng trước khi đọc
 const ttsText = (s) =>
-  s
-    .replace(/（[^）]*[A-Za-zÀ-ỹ][^）]*）/g, '')
-    .replace(/[【】]/g, '')
-    .replace(/——/g, '，')
-    .replace(/(^|\n)\s*(\d+\.\s*)?([A-Z]：)?/g, '$1')
-    .replace(/\n/g, ' ')
+  sayNumbers(
+    s
+      .replace(/（[^）]*[A-Za-zÀ-ỹ][^）]*）/g, '')
+      .replace(/[【】]/g, '')
+      .replace(/——/g, '，')
+      .replace(/\s*\/\s*/g, '，')
+      .replace(/(^|\n)\s*(\d+\.(?!\d)\s*)?([A-Z]：)?/g, '$1')
+      .replace(/\n/g, ' '),
+  )
 
 async function fetchTo(url, file) {
   if (existsSync(file) && statSync(file).size > 500) return true
@@ -89,7 +112,7 @@ const words = new Set()
 const syllables = new Set() // không dấu, ví dụ "ba"
 
 const addSentence = (text, who) => {
-  if (!text || !hasHan(text)) return
+  if (!text || !(hasHan(text) || /\d{3,}/.test(text))) return
   const voice = voiceOf(who)
   sentences.set(`${voice}|${text}`, { text, voice })
 }
@@ -101,6 +124,14 @@ for (const L of Object.values(LESSONS)) {
   for (const [hz] of L.names) addWord(hz)
   for (const [, hz] of L.sounds?.words || []) addWord(hz)
   for (const row of L.sounds?.table?.cells || []) row.forEach((s) => s && syllables.add(s))
+  for (const b of L.book || []) for (const p of b.parts || []) {
+    for (const [, hz] of p.words || []) addWord(hz)
+    for (const row of p.table?.cells || []) row.forEach((s) => s && syllables.add(s))
+    // 听后选择: các âm tiết trong từng cặp, để bấm nghe so sánh
+    if (p.kind === 'dictation' && isChoiceDictation(p.lines)) {
+      for (const l of p.lines) for (const item of l.split('　')) choicePair(item).forEach((s) => syllables.add(plainSyllable(s)))
+    }
+  }
 }
 for (const [zh] of [...pron.daily, ...pron.classroom]) addSentence(zh)
 for (const c of pron.changes) for (const [hz] of c.ex) hz.split(' → ').forEach(addWord)

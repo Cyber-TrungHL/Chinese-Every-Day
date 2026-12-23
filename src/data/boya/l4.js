@@ -144,6 +144,8 @@ export default {
     { n: '四', zh: '用“哪儿”把下列句子改成疑问句', vi: 'Đổi các câu sau thành câu nghi vấn có dùng “哪儿”', page: 58, sets: ['nar'] },
     {
       n: '五', zh: '根据下图，用“在”“是”说出办公楼、教学楼、宿舍楼、图书馆的位置', page: 59, kind: 'speak',
+      map: true,
+      tip: 'Nhìn sơ đồ, tự nói 4–6 câu: dùng “在” (A 在 B 的…边) và “是” (A 的…边是 B). Sau đó mở câu gợi ý để so.',
       vi: 'Dựa vào hình vẽ, dùng “在”, “是” để nói về vị trí của tòa nhà văn phòng, tòa nhà lớp học, tòa nhà ký túc xá và thư viện',
       model: [
         ['宿舍楼在图书馆的左边。', 'Sùshèlóu zài túshūguǎn de zuǒbian.', 'Ký túc xá ở bên trái thư viện.'],

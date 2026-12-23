@@ -2129,4 +2129,8 @@ span.by-syl { cursor: default; display: inline-block; }
 }
 .by-dict-line { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .by-dict-item { white-space: nowrap; }
+.by-dict-syl { font: inherit; color: var(--jade); background: none; border: 0; border-bottom: 1px dashed currentColor; padding: 0 1px; cursor: pointer; }
+.by-dict-syl:hover { color: var(--seal); }
+.by-dict-num { color: var(--muted); }
 .by-bsec-body .by-map { max-width: 380px; }
+.by-orig-audio { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--paper); border: 1px dashed var(--line); }

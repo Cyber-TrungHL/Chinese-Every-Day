@@ -36,7 +36,7 @@ function ComingSoon({ meta }) {
         <p className="lede">{meta.vi}</p>
       </header>
       <div className="panel">
-        <p><strong>Bài này đang được soạn.</strong> Hiện đã có Ngữ âm và Bài 1–5 (đơn nguyên 1).</p>
+        <p><strong>Bài này đang được soạn.</strong> Hiện đã có Ngữ âm và Bài 1–10 (đơn nguyên 1–2).</p>
         <p>Điểm ngữ pháp của bài: <span lang="zh">{meta.points.join(' · ')}</span></p>
         <Link to="/giao-trinh" className="btn primary">← Về mục lục</Link>
       </div>

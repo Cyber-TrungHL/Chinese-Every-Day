@@ -24,9 +24,10 @@ export function extraActs(L) {
   return [
     ...L.dialogs.flatMap((d, k) => (d.questions?.length ? [`dlg${k}`] : [])),
     'vocab',
-    'sounds',
-    'tones',
-    'dict',
+    // chỉ tính các bài luyện nghe mà bài này thật sự có (giống điều kiện hiển thị ở tab Mở rộng)
+    ...(L.sounds?.words?.length ? ['sounds'] : []),
+    ...(L.sounds?.table ? ['tones'] : []),
+    ...(L.sounds?.words?.some(([py]) => /^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])/i.test(py)) ? ['dict'] : []),
     ...extraSets(L).map((s) => `set:${s.id}`),
     'match',
     'order',
