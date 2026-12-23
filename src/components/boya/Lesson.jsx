@@ -6,7 +6,7 @@ import { HeadArt } from '../HeadArt'
 import { useStored } from '../../lib/storage'
 import { bookDone, bookProgress, extraActs, extraSets, useBoyaProgress } from '../../lib/boyaProgress'
 import { sample, shuffle } from '../../lib/pinyin'
-import { choicePair, hasHan, isChoiceDictation, markTone, plainSyllable, randTone, splitRole, toneOf } from '../../lib/boya'
+import { choicePair, hasHan, isChoiceDictation, markTone, plainSyllable, randTone, splitRole, splitSpeaker, toneOf } from '../../lib/boya'
 import { playText, playWord, playSyl, playFourTones, playSequence, stopAudio, setPlaybackRate, sylAvailable } from '../../lib/boyaAudio'
 import { Play } from './Play'
 import { Quiz } from './Quiz'
@@ -232,8 +232,33 @@ function Dialog({ d, k, showPy, showVi, done, onDone }) {
 }
 
 // ---------------- Từ mới ----------------
+// Từ mới kèm câu ví dụ (ví dụ do trang web soạn, chỉ dùng từ đã học)
+function VocabExList({ rows, ex, cur, showHv }) {
+  return (
+    <div className="by-vlist">
+      {rows.map(([hz, py, pos, hv, vi], i) => (
+        <div key={hz + i} className={`by-vrow ${cur === i ? 'cur' : ''}`}>
+          <button type="button" className="by-vrow-word" onClick={() => playWord(hz)} title="Bấm để nghe">
+            <span className="hz" lang="zh">{hz}</span>
+            <Py text={py} />
+          </button>
+          <div className="by-vrow-body">
+            <p className="by-vrow-meta">
+              {pos && <span className="by-pos">{pos}</span>} <span>{vi}</span>
+              {showHv && hv && <span className="word-hv"> · {hv}</span>}
+            </p>
+            {(ex[hz] || []).map(([zh, epy, evi]) => <ExLine key={zh} zh={zh} py={epy} vi={evi} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function VocabTab({ L }) {
   const [showHv, setShowHv] = useStored('showHv', true)
+  const hasEx = Object.keys(L.vocabEx || {}).length > 0
+  const [showEx, setShowEx] = useStored('boyaVocabEx', false)
   const [cur, setCur] = useState(-1)
   useEffect(() => () => stopAudio(), [])
   const playAll = async () => {
@@ -253,8 +278,14 @@ function VocabTab({ L }) {
           <button type="button" className="btn primary" onClick={playAll}>▶ Nghe lần lượt</button>
           <button type="button" className="btn ghost" onClick={() => { stopAudio(); setCur(-1) }}>■ Dừng</button>
         </div>
-        <label className="check"><input type="checkbox" checked={showHv} onChange={(e) => setShowHv(e.target.checked)} /><span>Hán Việt</span></label>
+        <div className="row">
+          {hasEx && <label className="check"><input type="checkbox" checked={showEx} onChange={(e) => setShowEx(e.target.checked)} /><span>Xem ví dụ (ngoài sách)</span></label>}
+          <label className="check"><input type="checkbox" checked={showHv} onChange={(e) => setShowHv(e.target.checked)} /><span>Hán Việt</span></label>
+        </div>
       </div>
+      {hasEx && showEx ? (
+        <VocabExList rows={[...L.vocab, ...L.names.map(([hz, py, vi]) => [hz, py, '', '', vi])]} ex={L.vocabEx} cur={cur} showHv={showHv} />
+      ) : (
       <div className="word-grid">
         {L.vocab.map(([hz, py, pos, hv, vi], i) => (
           <button key={hz + i} type="button" className={`word by-word-card ${cur === i ? 'cur' : ''}`} onClick={() => playWord(hz)} title="Bấm để nghe">
@@ -266,7 +297,8 @@ function VocabTab({ L }) {
           </button>
         ))}
       </div>
-      {L.names.length > 0 && (
+      )}
+      {L.names.length > 0 && !(hasEx && showEx) && (
         <section>
           <h3><span className="hz" lang="zh">专有名词</span> · Danh từ riêng</h3>
           <div className="word-grid">
@@ -361,6 +393,14 @@ function GramPoint({ g, mark, notes }) {
         </>
       )}
       {g.tip && <p className="gram-tip"><strong>Ghi chú thêm (ngoài sách):</strong> {g.tip}</p>}
+      {g.more?.length > 0 && (
+        <details className="gram-more">
+          <summary>
+            Ví dụ thêm <span className="muted small">· {g.more.length} câu</span> <span className="by-ext-tag">Ngoài sách</span>
+          </summary>
+          <Examples ex={g.more} numbered={false} />
+        </details>
+      )}
     </article>
   )
 }
@@ -814,6 +854,8 @@ function MoreTab({ L, mine, finish }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [L])
   const sets = extraSets(L)
+  const catSets = (cat) => sets.filter((s) => (s.cat || '') === cat)
+  const setCard = (s) => ({ id: `set:${s.id}`, icon: CAT_ICON[s.cat] || SET_ICON[s.type] || '☑', title: s.title, meta: `${s.items.length} câu${s.point ? ` · ${s.point}` : ''}`, zhMeta: !!s.point })
   const last = (id) => {
     const r = mine[id]
     return r ? ` · lần gần nhất ${r === true ? '✓' : r}` : ''
@@ -828,10 +870,8 @@ function MoreTab({ L, mine, finish }) {
         quizzes.dict.length > 0 && { id: 'dict', icon: '✎', title: 'Nghe – viết thanh mẫu', meta: `${quizzes.dict.length} câu · thay cho bài 听写 cần file nghe gốc` },
       ].filter(Boolean),
     },
-    sets.length > 0 && {
-      title: 'Bài tập thêm',
-      cards: sets.map((s) => ({ id: `set:${s.id}`, icon: SET_ICON[s.type], title: s.title, meta: `${s.items.length} câu` })),
-    },
+    ...CATS.map(([cat, title]) => ({ title, cards: catSets(cat).map(setCard) })),
+    { title: 'Bài tập thêm', cards: catSets('').map(setCard) },
     {
       title: 'Trò chơi',
       cards: [
@@ -840,7 +880,7 @@ function MoreTab({ L, mine, finish }) {
         { id: 'ear', icon: '👂', title: 'Nghe nhanh chọn chữ', meta: '10 lượt' },
       ],
     },
-  ].filter(Boolean)
+  ].filter((g) => g && g.cards.length > 0)
 
   const body = (id) => {
     if (quizzes[id]) {
@@ -853,13 +893,21 @@ function MoreTab({ L, mine, finish }) {
     const set = sets.find((s) => `set:${s.id}` === id)
     if (!set) return null
     return (
-      <Quiz
-        key={id}
-        label={`${set.title} (mở rộng)`}
-        items={set.items.map((it) => ({ type: set.type, typeLabel: `Mở rộng · ${set.title}`, ...it }))}
-        onFinish={finish(id)}
-        aside={set.map && L.map ? () => <CampusMap map={L.map} /> : undefined}
-      />
+      <div className="stack">
+        {set.passage && <Passage p={set.passage} />}
+        <Quiz
+          key={id}
+          label={`${set.title} (mở rộng)`}
+          items={set.items.map((it) => ({
+            type: set.type,
+            typeLabel: `Mở rộng · ${set.title}`,
+            qPlay: !set.passage && (it.type || set.type) === 'mcq' && hasHan(it.q) && !it.q.includes('_'),
+            ...it,
+          }))}
+          onFinish={finish(id)}
+          aside={set.map && L.map ? () => <CampusMap map={L.map} /> : undefined}
+        />
+      </div>
     )
   }
 
@@ -879,7 +927,7 @@ function MoreTab({ L, mine, finish }) {
               <button key={c.id} type="button" className={`by-set ${open === c.id ? 'active' : ''}`} onClick={() => { stopAudio(); setOpen(open === c.id ? null : c.id) }}>
                 <span className="by-set-icon" aria-hidden="true">{c.icon}</span>
                 <span className="by-set-title">{c.title}</span>
-                <span className="small muted">{c.meta}{last(c.id)}</span>
+                <span className="small muted" lang={c.zhMeta ? 'zh' : undefined}>{c.meta}{last(c.id)}</span>
                 <span className="by-ext-tag">Mở rộng</span>
               </button>
             ))}
@@ -892,3 +940,47 @@ function MoreTab({ L, mine, finish }) {
 }
 
 const SET_ICON = { fill: '✎', order: '⇄', mcq: '☑', place: '⌖' }
+// Nhóm bài tập mở rộng (trường cat của bộ câu trong ext/xN.js)
+const CATS = [
+  ['gram', 'Luyện ngữ pháp'],
+  ['vocab', 'Luyện từ vựng'],
+  ['trans', 'Dịch câu'],
+  ['talk', 'Giao tiếp'],
+  ['read', 'Đọc hiểu'],
+  ['review', 'Ôn tập đơn nguyên'],
+]
+const CAT_ICON = { gram: '文', vocab: '词', trans: '译', talk: '💬', read: '📖', review: '∑' }
+
+// Bài đọc của bộ câu đọc hiểu: nghe cả bài, bật phiên âm / bản dịch
+function Passage({ p }) {
+  const [py, setPy] = useState(false)
+  const [vi, setVi] = useState(false)
+  const [cur, setCur] = useState(-1)
+  useEffect(() => () => stopAudio(), [])
+  const playAll = () => {
+    stopAudio()
+    playSequence(p.lines.map(([zh]) => splitSpeaker(zh)), setCur, 250)
+  }
+  return (
+    <section className="panel by-passage">
+      <div className="toolbar">
+        <p className="eyebrow">Bài đọc{p.title ? ` · ${p.title}` : ''}</p>
+        <div className="row">
+          <button type="button" className="btn ghost" onClick={playAll}>▶ Nghe cả bài</button>
+          <label className="check"><input type="checkbox" checked={py} onChange={(e) => setPy(e.target.checked)} /><span>Phiên âm</span></label>
+          <label className="check"><input type="checkbox" checked={vi} onChange={(e) => setVi(e.target.checked)} /><span>Bản dịch</span></label>
+        </div>
+      </div>
+      {p.zh && <h3 className="hz by-passage-title" lang="zh">{p.zh}</h3>}
+      <div className={`by-passage-body ${py || vi ? 'lines' : ''}`}>
+        {p.lines.map(([zh, lpy, lvi], i) => (
+          <span key={i} className={`by-passage-line ${cur === i ? 'cur' : ''}`}>
+            <span className="hz" lang="zh">{zh}</span>
+            {py && <span className="ex-py">{lpy}</span>}
+            {vi && <span className="ex-vi">{lvi}</span>}
+          </span>
+        ))}
+      </div>
+    </section>
+  )
+}

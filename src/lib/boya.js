@@ -9,6 +9,12 @@ export function splitRole(line) {
   return m ? { who: m[1], text: line.slice(m[0].length) } : { who: null, text: line }
 }
 
+// Câu trong bài đọc dạng hội thoại: "大卫：你好！" → { who: '大卫', text: '你好！' }
+export function splitSpeaker(line) {
+  const m = line.match(/^([\p{Script=Han}A-Z]{1,4})：(.+)$/su)
+  return m ? { who: m[1], text: m[2] } : { who: null, text: line }
+}
+
 // Bài luyện thay thế: điền giá trị của mỗi hàng vào {0}, {1}…
 export function expandSub(sub) {
   return sub.rows.map((row) => sub.lines.map((l) => splitRole(l.replace(/\{(\d)\}/g, (_, k) => row[+k] ?? ''))))
@@ -115,6 +121,7 @@ export function exampleTexts(g) {
   for (const e of g.key || []) one(e)
   for (const p of g.parts || []) p.ex.forEach(one)
   for (const e of g.ex || []) one(e)
+  for (const e of g.more || []) one(e)
   return out
 }
 
@@ -136,10 +143,16 @@ export function lessonTexts(L) {
     for (const x of [b, ...(b.parts || [])]) for (const [zh] of [...(x.prompts || []), ...(x.model || []), ...(x.sentences || [])]) add(zh)
   }
   for (const s of L.subs) for (const lines of expandSub(s)) for (const l of lines) add(l.text, l.who)
+  for (const ex of Object.values(L.vocabEx || {})) for (const [zh] of ex) add(zh)
   for (const set of L.sets) {
+    for (const [zh] of set.passage?.lines || []) {
+      const { who, text } = splitSpeaker(zh)
+      add(text, who)
+    }
     for (const it of set.items) {
-      add(solution(it, set.type))
-      if (set.type === 'mcq' && hasHan(it.q) && !it.q.includes('_')) add(it.q.replace(/[【】]/g, ''))
+      const type = it.type || set.type
+      add(solution(it, type))
+      if (type === 'mcq' && it.q && hasHan(it.q) && !it.q.includes('_') && !set.passage) add(it.q.replace(/[【】]/g, ''))
     }
   }
   return out

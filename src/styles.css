@@ -2134,3 +2134,24 @@ span.by-syl { cursor: default; display: inline-block; }
 .by-dict-num { color: var(--muted); }
 .by-bsec-body .by-map { max-width: 380px; }
 .by-orig-audio { margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--paper); border: 1px dashed var(--line); }
+
+/* Boya · phần soạn thêm: ví dụ thêm, từ mới kèm ví dụ, bài đọc */
+.gram-more { margin-top: 4px; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--line); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.gram-more > summary { cursor: pointer; font-weight: 650; list-style-position: inside; }
+.gram-more > summary .by-ext-tag { margin: 0 0 0 6px; display: inline-block; }
+.gram-more[open] > summary { margin-bottom: 6px; }
+.by-vlist { display: flex; flex-direction: column; gap: 8px; }
+.by-vrow { display: grid; grid-template-columns: minmax(110px, 160px) 1fr; gap: 14px; align-items: start; padding: 10px 14px; border-radius: 12px; background: var(--sheet); border: 1px solid var(--line); }
+.by-vrow.cur { border-color: var(--seal); box-shadow: 0 0 0 3px var(--seal-soft); }
+.by-vrow-word { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.by-vrow-word .hz { font-size: 1.6rem; line-height: 1.2; }
+.by-vrow-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.by-vrow-meta { margin: 0; }
+@media (max-width: 560px) { .by-vrow { grid-template-columns: 1fr; gap: 6px; } .by-vrow-word { flex-direction: row; align-items: baseline; gap: 10px; } }
+.by-passage .toolbar { margin-bottom: 6px; }
+.by-passage-title { margin: 0 0 6px; font-size: 1.3rem; }
+.by-passage-body { font-size: 1.2rem; line-height: 1.9; }
+.by-passage-line { margin-right: .2em; border-radius: 6px; transition: background .2s; }
+.by-passage-line.cur { background: var(--seal-soft); }
+.by-passage-body.lines { display: flex; flex-direction: column; gap: 8px; font-size: 1.1rem; line-height: 1.5; }
+.by-passage-body.lines .by-passage-line { display: flex; flex-direction: column; gap: 1px; }
