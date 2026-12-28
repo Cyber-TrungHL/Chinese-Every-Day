@@ -3,7 +3,7 @@
 // Màu lấy từ biến CSS --h3d-* trên canvas nên đổi theo giao diện.
 import * as THREE from 'three'
 
-const CRANE_SIZE = 1.45
+const CRANE_SIZE = 1.3
 
 const SEASON_FX = {
   spring: { color: '#ffb3c7', fall: 1, sway: 1, size: 0.075 },
@@ -75,7 +75,7 @@ function tri(points) {
   return g
 }
 
-// Hạc giấy: thân hình thoi, cổ, đầu, đuôi và hai cánh gấp nếp
+// Hạc giấy: thân có sống lưng, cổ và đuôi thon bốn mặt, cánh rộng gập hai khúc
 function buildCrane(mat, wingMat, lineMat) {
   const crane = new THREE.Group()
   const addPart = (parent, geo, m) => {
@@ -84,35 +84,41 @@ function buildCrane(mat, wingMat, lineMat) {
     parent.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, 1), lineMat))
     return mesh
   }
-  const F = [0.5, 0, 0], B = [-0.5, 0, 0], T = [0, 0.32, 0], D = [0, -0.26, 0], L = [0, 0.02, 0.2], R = [0, 0.02, -0.2]
+  // Chóp bốn mặt từ đáy hình thoi tới đỉnh, dùng cho cổ và đuôi
+  const spike = (a, b, w, tip) => {
+    const l = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, w], r = [l[0], l[1], -w]
+    return tri([a, l, tip, l, b, tip, b, r, tip, r, a, tip])
+  }
+  const F = [0.52, 0.02, 0], B = [-0.52, 0.02, 0], T = [0, 0.3, 0], D = [0, -0.34, 0], L = [0, 0.02, 0.24], R = [0, 0.02, -0.24]
   addPart(crane, tri([T, F, L, T, L, B, T, B, R, T, R, F, D, L, F, D, B, L, D, R, B, D, F, R]), mat)
-
-  // Đuôi vểnh lên phía sau
-  addPart(crane, tri([[-0.32, 0.02, 0.06], [-0.5, 0, 0], [-1.05, 0.78, 0], [-0.32, 0.02, -0.06], [-1.05, 0.78, 0], [-0.5, 0, 0]]), mat)
+  addPart(crane, spike([-0.2, 0.14, 0], [-0.46, -0.06, 0], 0.09, [-1.22, 0.62, 0]), mat)
 
   // Cổ + đầu xoay theo chuột, trục quay ở gốc cổ
   const neck = new THREE.Group()
-  neck.position.set(0.36, 0.04, 0)
+  neck.position.set(0.34, 0.04, 0)
   crane.add(neck)
-  addPart(neck, tri([[-0.04, 0, 0.06], [0.14, -0.04, 0], [0.6, 0.76, 0], [-0.04, 0, -0.06], [0.6, 0.76, 0], [0.14, -0.04, 0]]), mat)
+  addPart(neck, spike([-0.1, 0.1, 0], [0.16, -0.08, 0], 0.08, [0.5, 0.6, 0]), mat)
   const head = new THREE.Group()
-  head.position.set(0.6, 0.76, 0)
+  head.position.set(0.5, 0.58, 0)
   neck.add(head)
-  addPart(head, tri([[0, 0, 0.035], [0.24, -0.2, 0], [-0.05, -0.06, 0], [0, 0, -0.035], [-0.05, -0.06, 0], [0.24, -0.2, 0]]), mat)
+  addPart(head, spike([-0.02, 0.07, 0], [-0.06, -0.13, 0], 0.07, [0.4, -0.16, 0]), mat)
 
-  // Hai cánh: trục bản lề dọc thân, có nếp gấp giữa
+  // Hai cánh: khúc trong xoay quanh sống lưng, khúc ngoài gập thêm ở khuỷu nên vỗ mềm như giấy
   const wings = []
   for (const side of [1, -1]) {
+    const z = 0.7 * side
     const pivot = new THREE.Group()
-    pivot.position.set(0, 0.26, 0)
-    const z = 1.35 * side
-    const geo = tri([
-      [0.3, 0, 0], [-0.02, -0.08, 0.02 * side], [-0.12, 0.06, z],
-      [-0.02, -0.08, 0.02 * side], [-0.38, 0, 0], [-0.12, 0.06, z],
-    ])
-    addPart(pivot, geo, wingMat)
+    pivot.position.set(0, 0.24, 0)
     crane.add(pivot)
-    wings.push({ pivot, side })
+    const f = [0.4, -0.04, 0], m = [0, 0.05, 0], b = [-0.42, -0.04, 0]
+    const f1 = [0.24, 0, z], m1 = [-0.06, 0.07, z], b1 = [-0.36, 0, z]
+    addPart(pivot, tri([f, m, f1, m, m1, f1, m, b, m1, b, b1, m1]), wingMat)
+    const elbow = new THREE.Group()
+    elbow.position.set(0, 0, z)
+    pivot.add(elbow)
+    const tip = [-0.2, 0.02, 0.78 * side], o = (p) => [p[0], p[1], 0]
+    addPart(elbow, tri([o(f1), o(m1), tip, o(m1), o(b1), tip]), wingMat)
+    wings.push({ pivot, elbow, side })
   }
   return { crane, neck, head, wings }
 }
@@ -250,6 +256,8 @@ export function createScene(canvas, { season = 'autumn', words = [], onPick, onR
     const c = (n, f) => cssColor(canvas, n, f)
     mats.crane.color.copy(c('--h3d-crane', '#ff7a6b'))
     mats.wing.color.copy(c('--h3d-wing', '#ffd2c2'))
+    // Giấy mỏng hơi xuyên sáng: mặt khuất không bị ám tím
+    for (const k of ['crane', 'wing']) mats[k].emissive.copy(mats[k].color).multiplyScalar(0.36)
     mats.line.color.copy(c('--h3d-crease', '#ffffff'))
     mats.rock.color.copy(c('--h3d-rock', '#5b5577'))
     mats.grass.color.copy(c('--h3d-grass', '#58b38a'))
@@ -371,13 +379,19 @@ export function createScene(canvas, { season = 'autumn', words = [], onPick, onR
     // Hạc bay lượn, quay mình và ngẩng/cúi đầu theo chuột
     const bob = Math.sin(t * 1.5) * 0.12 * m
     craneRoot.position.y = 1.2 + bob
-    crane.rotation.y = -Math.PI / 2 + look.x * 1.05
+    // Đứng chếch 3/4, mặt hướng về phía tiêu đề
+    crane.rotation.y = -Math.PI / 2 - 0.95 + look.x * 0.85
     crane.rotation.z = look.y * 0.18 + Math.sin(t * 1.5 + 0.6) * 0.04 * m
-    crane.rotation.x = -look.x * 0.12
+    // Hơi chúc lưng về phía người xem để thấy mặt trên của cánh
+    crane.rotation.x = 0.42 - look.x * 0.1
     neck.rotation.z = look.y * 0.35
     head.rotation.z = look.y * 0.25 + Math.sin(t * 2.3) * 0.05 * m
-    const flap = Math.sin(t * 3.2) * 0.38 * m
-    for (const w of wings) w.pivot.rotation.x = w.side * (0.25 + flap) * -1
+    const flap = Math.sin(t * 3.2) * 0.26 * m
+    const bend = Math.sin(t * 3.2 - 0.9) * 0.3 * m
+    for (const w of wings) {
+      w.pivot.rotation.x = -w.side * (0.5 + flap)
+      w.elbow.rotation.x = -w.side * (bend - 0.34)
+    }
     // Thỉnh thoảng gật đầu chào
     if (t > blinkAt) {
       blinkAt = t + 4 + Math.random() * 4

@@ -285,11 +285,10 @@ function QuickQuiz({ onBack }) {
 
 function CraneIcon() {
   return (
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-      <path d="M3 9 L10 15 L8 17Z" fill="#c23a25" />
-      <path d="M8 4 L12 15 L15 14Z" fill="#e0533a" />
-      <path d="M12 15 L20 5 L16 15Z" fill="#c23a25" />
-      <path d="M20 5 L22 8 L19.5 6.8Z" fill="#9e2c1b" />
+    <svg viewBox="0 4 146 122" width="28" height="24" aria-hidden="true">
+      <path d="M70 95 Q84 52 108 9 Q109 58 98 95Z M64 89 L6 57 L54 103Z M46 99 L100 98 L72 121Z" fill="#a83020" />
+      <path d="M83 90 Q104 73 110 50 Q111 43 118 43 Q126 46 142 64 L116 61 Q111 82 96 100Z" fill="#d94a32" />
+      <path d="M50 99 Q48 56 27 12 Q76 44 95 98Z" fill="#f2694f" />
     </svg>
   )
 }
@@ -300,9 +299,14 @@ function Crane() {
   return (
     <svg className="crane" viewBox="0 0 140 150" aria-hidden="true">
       <defs>
-        <pattern id="cr-wave" width="10" height="7" patternUnits="userSpaceOnUse">
-          <path d="M0 7 a5 5 0 0 1 10 0 M2 7 a3 3 0 0 1 6 0" className="cr-wave-line" />
+        <pattern id="cr-wave" width="12" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+          <path d="M0 8 a6 6 0 0 1 12 0 M2.2 8 a3.8 3.8 0 0 1 7.6 0 M4.4 8 a1.6 1.6 0 0 1 3.2 0 M-6 4 a6 6 0 0 1 12 0 M-3.8 4 a3.8 3.8 0 0 1 7.6 0 M6 4 a6 6 0 0 1 12 0 M8.2 4 a3.8 3.8 0 0 1 7.6 0" className="cr-wave-line" />
         </pattern>
+        <linearGradient id="cr-g1" x1="0" y1="0" x2=".6" y2="1"><stop className="s0" /><stop offset="1" className="s1" /></linearGradient>
+        <linearGradient id="cr-g2" x1="0" y1="0" x2=".8" y2="1"><stop className="s1" /><stop offset="1" className="s2" /></linearGradient>
+        <linearGradient id="cr-g3" x1="0" y1="0" x2=".4" y2="1"><stop className="s2" /><stop offset="1" className="s3" /></linearGradient>
+        <linearGradient id="cr-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#fff" /></linearGradient>
+        <mask id="cr-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="140" height="150"><rect width="140" height="105" fill="url(#cr-fade)" /></mask>
         <filter id="cr-soft" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6" /></filter>
         <filter id="cr-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" /></filter>
       </defs>
@@ -319,37 +323,38 @@ function Crane() {
       <g className="c-float">
         {/* Cánh sau */}
         <g className="c-wing c-wing-back">
-          <path className="f4" d="M60 92 L36 22 L73 88 Z" />
-          <path className="f3" d="M73 88 L36 22 L85 90 Z" />
+          <path className="f3" d="M70 95 Q84 52 108 9 Q109 58 98 95 Z" />
+          <path className="f4" d="M70 95 Q84 52 108 9 Q93 56 86 95 Z" />
+          <path className="c-crease" d="M108 9 Q93 56 86 95" />
         </g>
         {/* Đuôi */}
-        <path className="f2" d="M50 98 L10 56 L61 92 Z" />
-        <path className="f4" d="M50 98 L10 56 L55 104 Z" />
-        {/* Thân */}
-        <path className="f1" d="M46 98 L72 84 L98 96 L72 100 Z" />
-        <path className="f3" d="M46 98 L72 100 L98 96 L72 112 Z" />
-        <path className="c-washi" d="M46 98 L72 84 L98 96 L72 100 Z" />
-        <path className="c-crease" d="M46 98 L72 100 L98 96 M72 84 L72 112" />
+        <path className="f2" d="M64 89 L6 57 L56 98 Z" />
+        <path className="f4" d="M56 98 L6 57 L54 103 Z" />
+        <path className="c-crease" d="M6 57 L56 98" />
 
         {/* Cổ, đầu và mọi thứ đội trên đầu */}
         <g className="c-neck">
-          <path className="f1" d="M86 94 L118 50 L98 96 Z" />
-          <path className="f3" d="M90 101 L118 50 L98 96 Z" />
-          <path className="f2" d="M114 52 L121 45.5 L135 65 Z" />
-          <path className="f4" d="M114 52 L135 65 L119 58 Z" />
+          <path className="f1" d="M83 90 Q104 73 113.5 45 Q107 76 92 99 Z" />
+          <path className="f3" d="M92 99 Q107 76 113.5 45 Q112.5 80 96 100 Z" />
+          <path className="c-crease" d="M92 99 Q107 76 113.5 45" />
+          <path className="f1" d="M108.5 53.5 Q110.5 44 118 43 Q125 45.5 142 63.5 L118.5 56.8 Z" />
+          <path className="f3" d="M108.5 53.5 L118.5 56.8 L142 63.5 L116 61 Z" />
+          <path className="c-beak" d="M129.8 51.8 L142 63.5 L127.5 59.4 Z" />
+          <path className="c-crown" d="M112.6 46.6 Q114.6 43.3 118 43 Q121 44 123.6 45.8 Q117.6 44.8 112.6 46.6 Z" />
+          <path className="c-crease" d="M108.5 53.5 L118.5 56.8 L142 63.5" />
           <g className="c-eye">
-            <circle cx="120.2" cy="52.6" r="2.3" className="c-pupil" />
-            <circle cx="121" cy="51.8" r=".8" className="c-glint" />
+            <circle cx="120.4" cy="51" r="2.6" className="c-pupil" />
+            <circle cx="121.3" cy="50.1" r=".9" className="c-glint" />
           </g>
-          <path className="c-eye-closed" d="M117.6 52.8 q2.6 2 5.2 0" />
-          <path className="c-eye-happy" d="M117.6 53.6 q2.6 -2.6 5.2 0" />
-          <path className="c-brow-sad" d="M117 48.6 L122.4 47.2" />
-          <path className="c-brow-fight" d="M117.4 47 L122.8 49" />
-          <ellipse className="c-cheek" cx="124.6" cy="58" rx="2.6" ry="1.6" />
+          <path className="c-eye-closed" d="M117.6 51 q2.8 2.2 5.6 0" />
+          <path className="c-eye-happy" d="M117.6 52 q2.8 -3 5.6 0" />
+          <path className="c-brow-sad" d="M117.4 47.8 L122.6 46.4" />
+          <path className="c-brow-fight" d="M117.6 46 L123 48" />
+          <ellipse className="c-cheek" cx="115.4" cy="53.6" rx="2.4" ry="1.4" />
           {/* Bút lông ngậm ở mỏ (khi viết) */}
-          <g className="prop c-brush">
-            <rect x="131" y="60" width="2.6" height="20" rx="1.3" transform="rotate(-12 132 62)" className="c-brush-stick" />
-            <path d="M135 78 q3 5 0 9 q-4 -3 -2.4 -8.6z" className="c-brush-tip" />
+          <g className="prop c-brush" transform="translate(137 61.5) rotate(-32)">
+            <rect x="-1.3" y="-19" width="2.6" height="22" rx="1.3" className="c-brush-stick" />
+            <path d="M-1.7 3 h3.4 q1 4.5 -1.7 8.5 q-2.7 -4 -1.7 -8.5z" className="c-brush-tip" />
           </g>
           {/* Băng đô cố lên */}
           <path className="prop c-band" d="M113.6 50.4 L121.6 44.6 L123.2 47.4 L116 53 Z M114 51.6 C108 50 104 53 100 51 C103 56 108 56 114.4 53.4 Z" />
@@ -365,12 +370,19 @@ function Crane() {
           </g>
         </g>
 
-        {/* Cánh trước, có vân giấy */}
+        {/* Thân che chân cổ và chân cánh */}
+        <path className="f1" d="M46 99 Q58 86 72 82 Q88 86 100 98 L73 106 Z" />
+        <path className="f4" d="M46 99 L73 106 L72 121 Z" />
+        <path className="f3" d="M100 98 L73 106 L72 121 Z" />
+        <path className="c-crease" d="M46 99 L73 106 L100 98 M73 106 L72 121" />
+
+        {/* Cánh trước: mép lật lộ mặt giấy trắng, vân sóng đậm dần về gốc cánh */}
         <g className="c-wing c-wing-front">
-          <path className="f1" d="M64 95 L100 14 L77 93 Z" />
-          <path className="f2" d="M77 93 L100 14 L89 92 Z" />
-          <path className="c-washi" d="M64 95 L100 14 L77 93 Z" />
-          <path className="c-crease" d="M77 93 L100 14" />
+          <path className="c-lining" d="M50 99 Q46 56 27 12 Q33 13 36 20 Q56 60 60 99 Z" />
+          <path className="f1" d="M54 99.5 Q52 58 27 12 Q62 52 74 101 Z" />
+          <path className="f2" d="M74 101 Q62 52 27 12 Q76 44 95 98 Z" />
+          <path className="c-washi" d="M54 99.5 Q52 58 27 12 Q76 44 95 98 L74 101 Z" />
+          <path className="c-crease" d="M27 12 Q62 52 74 101" />
         </g>
       </g>
 
