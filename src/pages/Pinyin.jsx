@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { initials, finals, tones, sandhi, spellingRules, toneDrill } from '../data/pinyin'
-import { Py, SpeakBtn, ToneContour, Tabs, VoiceNotice } from '../components/ui'
+import { Icon, Py, SpeakBtn, ToneContour, Tabs, VoiceNotice } from '../components/ui'
 import { speak } from '../lib/speak'
 import { setMascot } from '../lib/mascot'
 import { addInk } from '../lib/progress'
@@ -48,7 +48,7 @@ function Initials() {
       </p>
       {initials.map((g) => (
         <section key={g.group}>
-          <h3>{g.group}</h3>
+          <h2 className="h3">{g.group}</h2>
           <div className="sound-grid">
             {g.items.map((it) => (
               <button key={it.py} type="button" className="sound" onClick={() => speak(it.ex)}>
@@ -71,7 +71,7 @@ function Finals() {
     <div className="stack">
       {finals.map((g) => (
         <section key={g.group}>
-          <h3>{g.group}</h3>
+          <h2 className="h3">{g.group}</h2>
           <div className="sound-grid compact">
             {g.items.map(([f, hz, py, tip]) => (
               <button key={f} type="button" className="sound" onClick={() => speak(hz)}>
@@ -122,11 +122,11 @@ function Tones() {
 function Rules() {
   return (
     <div className="stack">
-      <h3>Biến điệu</h3>
+      <h2 className="h3">Biến điệu</h2>
       <div className="rule-list">
         {sandhi.map((s) => (
           <article key={s.title} className="rule">
-            <h4>{s.title}</h4>
+            <h3 className="h4">{s.title}</h3>
             <p>{s.rule}</p>
             <table className="mini">
               <thead>
@@ -147,7 +147,7 @@ function Rules() {
           </article>
         ))}
       </div>
-      <h3>Quy tắc chính tả pinyin</h3>
+      <h2 className="h3">Quy tắc chính tả pinyin</h2>
       <ul className="plain-list">
         {spellingRules.map((r) => (
           <li key={r.rule}><b>{r.rule}.</b> {r.ex}</li>
@@ -198,7 +198,7 @@ function Drill() {
     <div className="panel drill">
       <p className="muted">Câu {i + 1}/10 · Đúng {score}</p>
       <button type="button" className="btn primary big-btn" onClick={() => speak(cur[0], 0.7)}>
-        ▶ Nghe âm tiết
+        <Icon name="play" /> Nghe âm tiết
       </button>
       <p>Đây là thanh mấy?</p>
       <div className="tone-choices">

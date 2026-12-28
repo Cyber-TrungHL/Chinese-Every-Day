@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import HanziWriter from 'hanzi-writer'
 import { hanziWriterLoader, loadStrokeData, isHan } from '../lib/strokes'
 import { allWords } from '../data/hsk'
-import { MiGrid, Py, SpeakBtn, TabBar } from './ui'
+import { Icon, MiGrid, Py, SpeakBtn, TabBar } from './ui'
 
 const MODES = [
   { value: 'watch', label: 'Xem cách viết' },
@@ -290,7 +290,7 @@ export default function StrokeGuide({ char: charProp, onCharChange }) {
 
               {mode === 'watch' && (
                 <div className="guide-controls">
-                  <button type="button" className="btn primary" onClick={() => { setLoop(false); setPlayKey((k) => k + 1) }}>▶ Phát lại</button>
+                  <button type="button" className="btn primary" onClick={() => { setLoop(false); setPlayKey((k) => k + 1) }}><Icon name="play" /> Phát lại</button>
                   <label className="check">
                     <input type="checkbox" id="guide-loop" checked={loop} onChange={(e) => setLoop(e.target.checked)} />
                     <span>Lặp lại</span>
@@ -395,7 +395,7 @@ export default function StrokeGuide({ char: charProp, onCharChange }) {
 
       {data && (
         <section className="steps-section">
-          <h3>Thứ tự nét của chữ {char} <span className="muted small">{n} nét · bấm vào ô để xem nét đó</span></h3>
+          <h2 className="h3">Thứ tự nét của chữ {char} <span className="muted small">{n} nét · bấm vào ô để xem nét đó</span></h2>
           <ol className="stroke-steps">
             {data.strokes.map((_, i) => (
               <li key={i}>

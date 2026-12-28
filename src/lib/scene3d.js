@@ -287,8 +287,8 @@ export function createScene(canvas, { season = 'autumn', words = [], onPick, onR
     H = Math.max(1, r.height)
     renderer.setSize(W, H, false)
     const mobile = W < 760
-    const size = mobile ? Math.min(W * 0.88, 340) : Math.min(H * 0.95, W * 0.5, 600)
-    anchor = mobile ? { x: W / 2, y: size * 0.5 + 44 } : { x: W * 0.73, y: H * 0.5 }
+    const size = mobile ? Math.min(W * 0.8, H * 0.94, 320) : Math.min(H * 0.95, W * 0.5, 600)
+    anchor = mobile ? { x: W / 2, y: H * 0.47 } : { x: W * 0.73, y: H * 0.5 }
     camera.aspect = W / H
     const fov = THREE.MathUtils.degToRad(camera.fov)
     camera.position.z = (5.6 * H) / (size * 2 * Math.tan(fov / 2))

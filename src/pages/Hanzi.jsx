@@ -37,7 +37,7 @@ export default function Hanzi() {
             <article key={s.zh} className="stroke">
               <span className="stroke-glyph hz">{s.glyph}</span>
               <div>
-                <h4>{s.vi} <span className="hz">{s.zh}</span> <Py text={s.py} /></h4>
+                <h2 className="h4">{s.vi} <span className="hz">{s.zh}</span> <Py text={s.py} /></h2>
                 <p className="small">{s.how}</p>
                 <p className="small muted">
                   Ví dụ:{' '}
@@ -59,13 +59,13 @@ export default function Hanzi() {
                 <span className="order-n">{i + 1}</span>
                 <button type="button" className="order-ex hz" onClick={() => practice(r.ex)} title="Luyện viết chữ này">{r.ex}</button>
                 <div>
-                  <h4>{r.rule}</h4>
+                  <h2 className="h4">{r.rule}</h2>
                   <p className="small"><span className="hz">{r.zh}</span> · {r.order}</p>
                 </div>
               </article>
             ))}
           </div>
-          <h3>Cấu trúc chữ</h3>
+          <h2 className="h3">Cấu trúc chữ</h2>
           <div className="struct-grid">
             {structures.map((s) => (
               <div key={s.name} className="struct">

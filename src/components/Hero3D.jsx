@@ -65,7 +65,7 @@ export function Hero3D({ season }) {
       <div className="hero3d-glow" />
       <canvas ref={canvasRef} className="hero3d-canvas" />
       {state === 'loading' && <span className="hero3d-loader" />}
-      {state === 'ready' && <p className="hero3d-hint">Bấm vào chữ đang bay để nghe đọc ✦</p>}
+      {state === 'ready' && <p className="hero3d-hint">Bấm vào chữ đang bay để nghe đọc</p>}
       {pick && (
         <div key={pick.key} className="hero3d-pick" style={{ left: pick.x, top: pick.y }} role="status">
           <span className="hz" lang="zh">{pick.word.hz}</span>

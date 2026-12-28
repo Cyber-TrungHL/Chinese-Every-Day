@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Py, Tabs, ToneContour } from '../ui'
+import { Icon, Py, Tabs, ToneContour } from '../ui'
 import { HeadArt } from '../HeadArt'
 import { useStored } from '../../lib/storage'
 import { sample, shuffle } from '../../lib/pinyin'
@@ -62,12 +62,12 @@ function Intro({ P }) {
   return (
     <div className="stack">
       <section className="panel">
-        <h3>Âm tiết = thanh mẫu + vận mẫu + thanh điệu</h3>
+        <h2 className="h3">Âm tiết = thanh mẫu + vận mẫu + thanh điệu</h2>
         <p className="by-formula"><span>m</span> + <span>a</span> + <span>ˉ</span> = <strong>mā</strong> <Play syl="ma" tone={1} small /></p>
         <p className="muted small">Cùng thanh mẫu, vận mẫu nhưng khác thanh điệu thì nghĩa có thể khác nhau.</p>
       </section>
       <section className="panel">
-        <h3>21 thanh mẫu</h3>
+        <h2 className="h3">21 thanh mẫu</h2>
         <div className="table-wrap">
           <table className="by-table">
             <thead><tr><th>Vị trí phát âm</th><th>Thanh mẫu</th><th>Ví dụ</th></tr></thead>
@@ -93,7 +93,7 @@ function Intro({ P }) {
         <p className="muted small">Bấm thanh mẫu để nghe âm tiết mẫu (thanh mẫu ghép với vận mẫu quen dùng khi dạy: bo, po, de, ji, zhi…).</p>
       </section>
       <section className="panel">
-        <h3>38 vận mẫu</h3>
+        <h2 className="h3">38 vận mẫu</h2>
         {P.finals.map(([name, list]) => (
           <div key={name} className="by-finals">
             <strong>{name}</strong>
@@ -108,7 +108,7 @@ function Intro({ P }) {
         <p className="muted small">Bấm để nghe 4 thanh của âm tiết chứa vận mẫu đó (đứng một mình thì viết theo quy tắc: i → yi, u → wu, ü → yu…).</p>
       </section>
       <section className="panel">
-        <h3>4 thanh điệu</h3>
+        <h2 className="h3">4 thanh điệu</h2>
         <div className="by-tones">
           {P.tones.map(([t, py, hz, vi, num, desc]) => (
             <button key={t} type="button" className="by-tone" onClick={() => playSyl('ma', t)}>
@@ -148,7 +148,7 @@ function Drills({ P, mine, finish }) {
         ))}
       </div>
       <section className="panel">
-        <h3>{d.title}</h3>
+        <h2 className="h3">{d.title}</h2>
         <p><strong>Thanh mẫu:</strong> <span className="by-mono">{d.initials}</span></p>
         <p><strong>Vận mẫu:</strong> <span className="by-mono">{d.finals}</span></p>
         <div className="by-pairs">
@@ -170,7 +170,7 @@ function Changes({ P }) {
     <div className="grammar-list">
       {P.changes.map((c, i) => (
         <article key={c.title} className="gram">
-          <header><span className="gram-n">{i + 1}</span><h3>{c.title}</h3></header>
+          <header><span className="gram-n">{i + 1}</span><h2 className="h3">{c.title}</h2></header>
           <p>{c.rule}</p>
           <div className="by-chipwords">
             {c.ex.map(([hz, py]) => (
@@ -223,13 +223,13 @@ function Spelling({ P, mine, finish }) {
   return (
     <div className="stack">
       <section className="panel">
-        <h3>Quy tắc viết âm tiết</h3>
+        <h2 className="h3">Quy tắc viết âm tiết</h2>
         <ol className="by-rules">
           {P.spelling.map(([r, ex]) => <li key={r}><span>{r}</span> <code className="by-mono">{ex}</code></li>)}
         </ol>
       </section>
       <section className="panel">
-        <h3>Quy tắc đánh dấu thanh điệu</h3>
+        <h2 className="h3">Quy tắc đánh dấu thanh điệu</h2>
         <p>Dấu thanh đặt trên nguyên âm chính (mở miệng to nhất, vang nhất). Thứ tự ưu tiên: <strong className="by-mono">a → e → o → i / u</strong>.</p>
         <ol className="by-rules">
           {P.toneMark.map(([r, ex]) => <li key={r}><span>{r}</span> <code className="by-mono">{ex}</code></li>)}
@@ -280,7 +280,7 @@ function Review({ P, mine, finish }) {
   return (
     <div className="stack">
       <section className="panel">
-        <h3>Phân biệt âm</h3>
+        <h2 className="h3">Phân biệt âm</h2>
         <div className="by-review">
           {P.review.map((g) => (
             <div key={g.title} className="by-review-g">
@@ -302,7 +302,7 @@ function Review({ P, mine, finish }) {
         </div>
       </section>
       <section className="panel">
-        <h3>Tổ hợp thanh điệu</h3>
+        <h2 className="h3">Tổ hợp thanh điệu</h2>
         <div className="by-chipwords">
           {P.combos.map(([hz, py]) => (
             <button key={hz} type="button" className="by-chipword" onClick={() => playWord(hz)}>
@@ -313,9 +313,9 @@ function Review({ P, mine, finish }) {
         </div>
       </section>
       <div className="row">
-        {[['pairs', '🎧 Nghe phân biệt từ'], ['combos', '🎵 Nghe tổ hợp thanh'], ['tones', '✎ Nghe ghi thanh điệu']].map(([id, label]) => (
+        {[['pairs', 'Nghe phân biệt từ', 'headphones'], ['combos', 'Nghe tổ hợp thanh', 'music'], ['tones', 'Nghe ghi thanh điệu', 'pencil']].map(([id, label, icon]) => (
           <button key={id} type="button" className={quiz === id ? 'btn primary' : 'btn ghost'} onClick={() => setQuiz(quiz === id ? null : id)}>
-            {label}{mine[id] ? ' ✓' : ''}
+            <Icon name={icon} /> {label}{mine[id] ? ' ✓' : ''}
           </button>
         ))}
       </div>
@@ -340,8 +340,8 @@ function Phrases({ P }) {
   )
   return (
     <div className="stack">
-      <section className="panel"><h3>Mẫu câu thường dùng <span className="hz muted" lang="zh">日常用语</span></h3>{table(P.daily)}</section>
-      <section className="panel"><h3>Từ ngữ thường dùng trên lớp <span className="hz muted" lang="zh">课堂用语</span></h3>{table(P.classroom)}</section>
+      <section className="panel"><h2 className="h3">Mẫu câu thường dùng <span className="hz muted" lang="zh">日常用语</span></h2>{table(P.daily)}</section>
+      <section className="panel"><h2 className="h3">Từ ngữ thường dùng trên lớp <span className="hz muted" lang="zh">课堂用语</span></h2>{table(P.classroom)}</section>
     </div>
   )
 }

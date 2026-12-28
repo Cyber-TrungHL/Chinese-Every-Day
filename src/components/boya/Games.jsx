@@ -5,6 +5,7 @@ import { celebrate } from '../../lib/celebrate'
 import { setMascot } from '../../lib/mascot'
 import { playWord, playSequence, stopAudio } from '../../lib/boyaAudio'
 import { Play } from './Play'
+import { Icon } from '../ui'
 
 // Ghép cặp chữ Hán ↔ nghĩa tiếng Việt
 export function MatchGame({ vocab, onFinish }) {
@@ -179,7 +180,7 @@ export function DialogOrder({ dialogs, onFinish }) {
         ) : (
           <>
             <p className={checked ? 'by-ok' : 'by-no'}>{checked ? 'Đúng thứ tự rồi!' : 'Chưa đúng thứ tự. Nghe lại đoạn hội thoại nhé.'}</p>
-            <button type="button" className="btn ghost" onClick={listen}>{playing >= 0 ? `Đang đọc câu ${playing + 1}…` : '▶ Nghe cả đoạn'}</button>
+            <button type="button" className="btn ghost" onClick={listen}>{playing >= 0 ? `Đang đọc câu ${playing + 1}…` : <><Icon name="play" /> Nghe cả đoạn</>}</button>
             <button type="button" className="btn primary" onClick={() => switchTo(k)}>Làm lại</button>
           </>
         )}

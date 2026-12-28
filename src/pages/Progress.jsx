@@ -73,14 +73,14 @@ export default function Progress() {
 
       {(dueRow || weak) && (
         <div className="panel">
-          <h3>Gợi ý ôn tập</h3>
+          <h2 className="h3">Gợi ý ôn tập</h2>
           {dueRow && <p>Có <b>{dueAll}</b> thẻ đến hạn ôn, nhiều nhất ở {levelInfo[dueRow.l].label}. <Link to="/flashcard">Ôn flashcard</Link></p>}
           {weak && <p>Tỉ lệ đúng ở {levelInfo[weak.l].label} mới đạt {weak.rate}%. <Link to={`/kiem-tra?level=${weak.l}`}>Làm lại bài kiểm tra</Link></p>}
         </div>
       )}
 
       <div className="panel">
-        <h3>Theo cấp độ</h3>
+        <h2 className="h3">Theo cấp độ</h2>
         <ul className="prog-list">
           {rows.map((r) => (
             <li key={r.l}>
@@ -100,7 +100,7 @@ export default function Progress() {
       </div>
 
       <div className="panel">
-        <h3>Lịch sử kiểm tra</h3>
+        <h2 className="h3">Lịch sử kiểm tra</h2>
         {history.length === 0 ? (
           <p className="muted">Chưa có bài kiểm tra nào.</p>
         ) : (

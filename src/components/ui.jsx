@@ -5,6 +5,39 @@ import { useTheme } from '../lib/theme'
 import { UNLOCKS, useProgress } from '../lib/progress'
 import { CONTACT_URL, CONTACT_LABEL } from '../config'
 
+// Biểu tượng nét thống nhất (24×24, nét 2) thay cho emoji
+const ICONS = {
+  lock: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></>,
+  play: <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />,
+  headphones: <><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4.5" height="6" rx="1.6" /><rect x="16.5" y="14" width="4.5" height="6" rx="1.6" /></>,
+  pencil: <path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.8 4 20z" />,
+  bulb: <><path d="M9 18h6M10 21h4" /><path d="M8.5 15a6 6 0 1 1 7 0c-.6.5-.9 1.2-.9 2h-5.2c0-.8-.3-1.5-.9-2z" /></>,
+  slow: <><circle cx="12" cy="13" r="8" /><path d="M12 13l-3-3M9.5 2.5h5" /></>,
+  menu: <path d="M4 7h16M4 12h16M4 17h10" />,
+  stop: <rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" />,
+  undo: <path d="M9 6L4.5 10.5 9 15M5 10.5h8.5a5 5 0 0 1 0 10H9" />,
+  check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  sound: <><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" /><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" /></>,
+  letters: <path d="M3.5 18L8 6l4.5 12M5 14.500h6M20.5 11v7M20.5 14.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />,
+  music: <><path d="M9 17.500V5.500l10-2v12" /><circle cx="6.5" cy="17.5" r="2.5" /><circle cx="16.5" cy="15.5" r="2.5" /></>,
+  swap: <path d="M4 8.500h15M15.5 5L19 8.5 15.5 12M20 15.500H5M8.5 12L5 15.5 8.5 19" />,
+  list: <path d="M9 6.500h11M9 12h11M9 17.500h11M4.5 6.500h.01M4.5 12h.01M4.5 17.500h.01" />,
+  ear: <path d="M7 9a5.5 5.5 0 1 1 11 0c0 4-4 4.5-4 8a3.2 3.2 0 0 1-6 1.500M10 9.500a2.5 2.5 0 1 1 4 2" />,
+  target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></>,
+  tick: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 12.500l3 3 5-6" /></>,
+  chat: <path d="M4 5.500h16v11H10L5.5 20v-3.500H4z" />,
+  book: <path d="M12 6.500C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.500V5C17 4.5 14 5 12 6.500zM12 6.500v13" />,
+}
+// Tên không có trong bảng (ví dụ chữ Hán 文, 词) thì hiện nguyên chữ
+export function Icon({ name }) {
+  if (!ICONS[name]) return name
+  return (
+    <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {ICONS[name]}
+    </svg>
+  )
+}
+
 // Pinyin tô màu theo thanh điệu
 export function Py({ text, className = '' }) {
   return (
@@ -292,7 +325,7 @@ export function ThemeToggle({ compact = false }) {
             className={`special ${t.value} ${mode === t.value ? 'active' : ''} ${locked ? 'locked' : ''}`}
             onClick={() => !locked && setMode(t.value)}
           >
-            <span className="theme-swatch" aria-hidden="true">{t.mark}{locked && <span className="theme-lock">🔒</span>}</span>
+            <span className="theme-swatch" aria-hidden="true">{t.mark}{locked && <span className="theme-lock"><Icon name="lock" /></span>}</span>
             <span className="theme-label">{t.label}</span>
             {locked && <span className="theme-need">cần {UNLOCKS[t.value]} nét mực</span>}
           </button>
@@ -301,7 +334,7 @@ export function ThemeToggle({ compact = false }) {
       {SPECIAL_THEMES.some((t) => total < UNLOCKS[t.value]) && (
         <p className="theme-hint">
           {compact
-            ? <>🔒 Theme mới: {UNLOCKS.thanhhoa} / {UNLOCKS.lantern} nét mực</>
+            ? <>Mở thêm ở {UNLOCKS.thanhhoa} và {UNLOCKS.lantern} nét mực</>
             : <>Theme đặc biệt mở khóa bằng nét mực: học, ôn, làm bài đúng là tích được (bạn đang có {total}).</>}
         </p>
       )}
@@ -309,16 +342,16 @@ export function ThemeToggle({ compact = false }) {
   )
 }
 
-// Nút liên hệ nổi ở góc dưới bên phải, mở link trong tab mới
+// Liên hệ: một dòng trong menu, không nổi che nội dung
 export function ContactButton({ href = CONTACT_URL, label = CONTACT_LABEL }) {
   if (!href) return null
   return (
-    <a className="contact-fab" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (mở tab mới)`} title={label}>
+    <a className="contact-link" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (mở tab mới)`} title={label}>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9.5L5 20v-3.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" />
         <path d="M7.5 10h9M7.5 13h5.5" />
       </svg>
-      <span className="contact-label">{label}</span>
+      <span>{label}</span>
     </a>
   )
 }

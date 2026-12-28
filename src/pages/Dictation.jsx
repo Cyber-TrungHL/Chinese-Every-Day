@@ -10,14 +10,14 @@ import { addInk } from '../lib/progress'
 import { celebrate } from '../lib/celebrate'
 import { useStored } from '../lib/storage'
 import { HeadArt } from '../components/HeadArt'
-import { Py, Tabs, VoiceNotice } from '../components/ui'
+import { Icon, Py, Tabs, VoiceNotice } from '../components/ui'
 import { TraceWriter } from '../components/BrushWriter'
 
 const N = 10
 const LEVELS = [1, 2, 3, 4, 5, 6]
 const MODES = [
-  { value: 'listen', label: '🎧 Nghe chép' },
-  { value: 'write', label: '✍️ Viết lại từ' },
+  { value: 'listen', label: <><Icon name="headphones" />&nbsp;Nghe chép</> },
+  { value: 'write', label: <><Icon name="pencil" />&nbsp;Viết lại từ</> },
 ]
 
 // Từ dùng được: toàn chữ Hán, không quá dài (viết tay tối đa 3 chữ cho đỡ mỏi)
@@ -213,7 +213,7 @@ function Answer({ word }) {
 }
 
 const VERDICT = {
-  hanzi: 'Chính xác! Gõ đúng cả chữ Hán 👏',
+  hanzi: 'Chính xác! Gõ đúng cả chữ Hán.',
   exact: 'Chính xác cả âm lẫn thanh điệu!',
   notone: 'Đúng âm! Lần sau thử gõ thêm thanh điệu nhé (vd: ni3hao3).',
   notoneStrict: 'Đúng âm nhưng thiếu thanh điệu (đang bật chế độ bắt buộc thanh).',
@@ -239,7 +239,8 @@ function ListenItem({ word, strict, onAnswer, onNext }) {
   }
   useEffect(() => {
     play()
-    input.current?.focus()
+    // Màn cảm ứng: không tự bật bàn phím che mất nút nghe
+    if (!window.matchMedia('(pointer: coarse)').matches) input.current?.focus({ preventScroll: true })
     return () => clearTimeout(timer.current)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -266,7 +267,7 @@ function ListenItem({ word, strict, onAnswer, onNext }) {
       <div className="dict-prompt">
         <PlayButton text={word.hz} playing={playing} onPlay={() => play()} />
         <div className="dict-prompt-side">
-          <button type="button" className="btn btn-sm ghost" onClick={() => play(0.5)}>🐢 Nghe chậm</button>
+          <button type="button" className="btn btn-sm ghost" onClick={() => play(0.5)}><Icon name="slow" /> Nghe chậm</button>
           <p className="dict-hint-line">
             {hint >= 1 ? <>Nghĩa: <b>{word.vi}</b></> : <span className="muted">Nghe và gõ lại từ vừa đọc</span>}
           </p>
@@ -291,7 +292,7 @@ function ListenItem({ word, strict, onAnswer, onNext }) {
         {!res && (
           <div className="dict-actions">
             <button type="submit" className="btn primary" disabled={!text.trim()}>Kiểm tra</button>
-            {hint < 2 && <button type="button" className="btn ghost" onClick={() => setHint((h) => h + 1)}>💡 Gợi ý</button>}
+            {hint < 2 && <button type="button" className="btn ghost" onClick={() => setHint((h) => h + 1)}><Icon name="bulb" /> Gợi ý</button>}
             <button type="button" className="linkish small" onClick={giveUp}>Không biết, xem đáp án</button>
           </div>
         )}
@@ -304,8 +305,8 @@ function ListenItem({ word, strict, onAnswer, onNext }) {
           {practice && <div className="dict-practice"><TraceWriter text={word.hz} size={130} reward={false} /></div>}
           <div className="dict-actions">
             <button type="button" className="btn primary" onClick={onNext} autoFocus>Câu tiếp →</button>
-            <button type="button" className="btn ghost" onClick={() => play()}>🔊 Nghe lại</button>
-            {!practice && <button type="button" className="btn ghost" onClick={() => setPractice(true)}>✍️ Tập viết từ này</button>}
+            <button type="button" className="btn ghost" onClick={() => play()}><Icon name="sound" /> Nghe lại</button>
+            {!practice && <button type="button" className="btn ghost" onClick={() => setPractice(true)}><Icon name="pencil" /> Tập viết từ này</button>}
           </div>
         </div>
       )}
@@ -338,7 +339,7 @@ function WriteItem({ word, outline, onAnswer, onNext }) {
           <p className="eyebrow">Viết chữ Hán cho từ</p>
           <p className="dict-meaning-vi">{word.vi}</p>
           <p className="dict-meaning-meta">
-            <Py text={word.py} /> <button type="button" className="linkish" onClick={() => speak(word.hz)} aria-label="Nghe">🔊</button>
+            <Py text={word.py} /> <button type="button" className="linkish" onClick={() => speak(word.hz)} aria-label="Nghe"><Icon name="sound" /></button>
             {word.hv && <span className="dict-answer-hv">{word.hv}</span>}
             <span className="muted">· {n} chữ</span>
           </p>
@@ -353,7 +354,7 @@ function WriteItem({ word, outline, onAnswer, onNext }) {
 
       {!res && (
         <div className="dict-actions center">
-          {!outline && !peek && <button type="button" className="btn ghost" onClick={() => setPeek(true)}>💡 Hiện chữ mờ</button>}
+          {!outline && !peek && <button type="button" className="btn ghost" onClick={() => setPeek(true)}><Icon name="bulb" /> Hiện chữ mờ</button>}
           <button type="button" className="linkish small" onClick={giveUp}>Không nhớ, xem đáp án</button>
         </div>
       )}

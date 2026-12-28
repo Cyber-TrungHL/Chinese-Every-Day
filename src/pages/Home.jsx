@@ -4,7 +4,7 @@ import { useStored } from '../lib/storage'
 import { levelInfo, wordsOf, allWords, newWordCount } from '../data/hsk'
 import { Hero3D } from '../components/Hero3D'
 import { SEASONS, useSeason } from '../lib/season'
-import { Py, SpeakBtn } from '../components/ui'
+import { Icon, Py, SpeakBtn } from '../components/ui'
 import { BrushWriter, TraceWriter } from '../components/BrushWriter'
 import { grammar } from '../data/grammar'
 import { JourneyCard } from '../components/Journey'
@@ -47,7 +47,7 @@ function DailyWord() {
               <p className="small muted">Từ này chưa có câu ví dụ trong phần ngữ pháp.</p>
             )}
           </div>
-          <button type="button" className="btn ghost btn-sm daily-turn" onClick={() => setFlipped(false)}>↺ Lật lại</button>
+          <button type="button" className="btn ghost btn-sm daily-turn" onClick={() => setFlipped(false)}><Icon name="undo" /> Lật lại</button>
         </div>
       </div>
     </section>
@@ -72,7 +72,7 @@ function DailyFront({ w, onFlip, hidden }) {
         </p>
       </div>
       <div className="daily-side">
-        <button type="button" className="btn primary btn-sm" onClick={onFlip}>Lật thẻ · tập tô ✍</button>
+        <button type="button" className="btn primary btn-sm" onClick={onFlip}><Icon name="pencil" /> Lật thẻ, tập tô</button>
         <Link to={`/hsk/${w.level}`} className="daily-link">Xem từ vựng HSK {w.level} →</Link>
       </div>
     </div>

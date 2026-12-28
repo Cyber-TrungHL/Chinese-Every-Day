@@ -40,7 +40,7 @@ function Analysis({ text }) {
   return (
     <section className="analysis">
       <div className="analysis-head">
-        <h3>Phân tích câu tiếng Trung</h3>
+        <h2 className="h3">Phân tích câu tiếng Trung</h2>
         <span className="muted small">{words.length} từ · {known} từ có trong HSK</span>
       </div>
       <div className="py-line">
@@ -221,7 +221,7 @@ export default function Translate() {
       {history.length > 0 && (
         <section className="tr-history">
           <div className="analysis-head">
-            <h3>Dịch gần đây</h3>
+            <h2 className="h3">Dịch gần đây</h2>
             <button type="button" className="linkish small" onClick={() => setHistory([])}>Xóa lịch sử</button>
           </div>
           <ul>

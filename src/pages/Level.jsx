@@ -4,7 +4,7 @@ import { vocab, levelInfo } from '../data/hsk'
 import { grammar } from '../data/grammar'
 import { exercises } from '../data/grammarExercises'
 import { GrammarPractice } from '../components/GrammarPractice'
-import { Py, SpeakBtn, Tabs, VoiceNotice } from '../components/ui'
+import { Icon, Py, SpeakBtn, Tabs, VoiceNotice } from '../components/ui'
 import { speak } from '../lib/speak'
 import { useStored } from '../lib/storage'
 import { HeadArt } from '../components/HeadArt'
@@ -36,7 +36,7 @@ function LevelView({ level }) {
         <div className="level-actions">
           <Link to={`/flashcard?level=${level}`} className="btn primary">Học flashcard</Link>
           <Link to={`/kiem-tra?level=${level}`} className="btn ghost">Làm bài kiểm tra</Link>
-          <Link to={`/nghe-chep?level=${level}`} className="btn ghost">🎧 Nghe chép & viết</Link>
+          <Link to={`/nghe-chep?level=${level}`} className="btn ghost"><Icon name="headphones" /> Nghe chép</Link>
         </div>
       </header>
       <VoiceNotice />
@@ -108,7 +108,7 @@ function Vocab({ topics, level }) {
       {shown.length === 0 && <p className="muted">Không tìm thấy từ nào khớp "{q}".</p>}
       {shown.map((t) => (
         <section key={t.topic}>
-          <h3>{t.topic} <span className="muted small">{t.words.length} từ</span></h3>
+          <h2 className="h3">{t.topic} <span className="muted small">{t.words.length} từ</span></h2>
           <div className="word-grid">
             {t.words.slice(0, limits[t.topic] ?? PAGE).map((w) => {
               const box = srs[w.id]?.box ?? 0
@@ -154,7 +154,7 @@ function Grammar({ points, level }) {
         <article key={g.title} className="gram">
           <header>
             <span className="gram-n">{i + 1}</span>
-            <h3>{g.title}</h3>
+            <h2 className="h3">{g.title}</h2>
           </header>
           <p className="gram-pattern hz-mix">{g.pattern}</p>
           <p>{g.note}</p>

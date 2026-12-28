@@ -27,15 +27,8 @@ const IDIOMS = [
 
 // Lời hạc giấy nói theo từng tư thế
 const LINES = {
-  write: ['Cùng làm bài nào!', 'Viết chậm mà chắc nhé.', '一笔一画，慢慢来。'],
-  listen: ['Nghe kỹ thanh điệu nhé!', 'Đọc theo cùng mình nào.'],
   cheer: ['Giỏi quá! 太棒了！', 'Chính xác! 对了！', 'Tuyệt vời!'],
   sad: ['Không sao, thử lại nhé!', 'Sai là để nhớ lâu hơn.', '加油！'],
-  read: ['Đọc to thành tiếng sẽ nhớ lâu hơn.', 'Mỗi ngày một chút thôi.'],
-  idle: ['Chào bạn! 你好！', 'Hôm nay học gì nhỉ?'],
-  wave: ['你好！Mình là Tiểu Hạc.', '加油！Cố lên nào!', 'Bấm nghe phát âm, mình sẽ nghe cùng.'],
-  sleep: ['Zzz… bấm để gọi mình dậy.', 'Đừng quên học mỗi ngày nhé!'],
-  fight: ['Cố lên! 加油！', 'Bình tĩnh, đọc kỹ từng câu nhé!', 'Mình tin bạn làm được!'],
 }
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
@@ -93,8 +86,7 @@ export function Mascot() {
       const { days = [], today } = load('ink', {})
       const streak = streakOf(days)
       const learned = today?.date === dayKey()
-      if (m === 'idle' && streak > 0) say(learned ? `Giỏi lắm! 🔥 ${streak} ngày liên tiếp rồi!` : `Hôm nay bạn học chưa? 🔥 ${streak} ngày liên tiếp!`, 4200)
-      else say(pick(LINES[m]))
+      if (m === 'idle' && streak > 0) say(learned ? `Giỏi lắm! ${streak} ngày liên tiếp rồi!` : `Hôm nay bạn học chưa? Đang có chuỗi ${streak} ngày đấy!`, 4200)
     }, 600)
     return () => clearTimeout(t)
   }, [pathname])
@@ -167,7 +159,7 @@ export function Mascot() {
   }
 
   return (
-    <div className={`mascot mood-${mood}`} aria-live="polite">
+    <div className={`mascot mood-${mood} ${pathname === '/' ? 'at-home' : ''} ${panel ? 'is-open' : ''}`} aria-live="polite">
       {line && !panel && <p className="mascot-bubble">{line}</p>}
       {gain && <span key={gain.k} className="mascot-gain">+{gain.n} 墨</span>}
       {panel && (

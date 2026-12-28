@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { wordsOf, levelInfo } from '../data/hsk'
 import { useStored } from '../lib/storage'
-import { Py, VoiceNotice } from '../components/ui'
+import { Icon, Py, VoiceNotice } from '../components/ui'
 import { joinPinyin, sample, shuffle } from '../lib/pinyin'
 import { sameMeaning } from '../lib/meaning'
 import { speak } from '../lib/speak'
@@ -115,7 +115,7 @@ export default function Quiz() {
           </div>
           {wrong.length > 0 && (
             <>
-              <h3>Từ cần ôn</h3>
+              <h2 className="h3">Từ cần ôn</h2>
               <div className="word-grid">
                 {wrong.map((w) => (
                   <button key={w.id} type="button" className="word" onClick={() => speak(w.hz)}>
@@ -142,7 +142,7 @@ export default function Quiz() {
             {q.type === 'hanzi' && <span className="prompt-vi">{q.word.vi}</span>}
             {q.type === 'pinyin' && <span className="hz prompt-hz">{q.word.hz}</span>}
             {q.type === 'listen' && (
-              <button type="button" className="btn primary big-btn" onClick={() => speak(q.word.hz, 0.75)}>▶ Nghe</button>
+              <button type="button" className="btn primary big-btn" onClick={() => speak(q.word.hz, 0.75)}><Icon name="play" /> Nghe</button>
             )}
           </div>
           <div className="options">
