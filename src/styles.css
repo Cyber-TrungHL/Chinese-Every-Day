@@ -1956,6 +1956,15 @@ span.by-syl { cursor: default; display: inline-block; }
 }
 :root[data-theme='thanhhoa'] { --t1: #bc2f2a; --t2: #8f5200; --t3: #1a7038; --t5: #5b6080; --fill: #1f4fa3; --fill-edge: #143670; --edge: #c4d0e6; --muted: #505c76; }
 :root[data-theme='lantern'] { --fill: #c9352b; --fill-edge: #8a1f18; --edge: #0a0d1b; }
+/* Cảnh 3D đổi màu theo hai giao diện này, cùng tông với hạc ở góc màn hình */
+:root[data-theme='thanhhoa'] {
+  --h3d-crane: #3f6fcb; --h3d-wing: #8db2f2; --h3d-rock: #4a72c4; --h3d-mountain: #8fb0e6; --h3d-accent: #5c86d6;
+  --h3d-glyph: #14305f; --h3d-glyph-glow: #4a77c6;
+}
+:root[data-theme='lantern'] {
+  --h3d-crane: #eda22c; --h3d-wing: #ffd27a; --h3d-rock: #7a3f3a; --h3d-grass: #3fa37c; --h3d-mountain: #7a6a9c; --h3d-snow: #fff2dc;
+  --h3d-pine: #23795a; --h3d-trunk: #5a4034; --h3d-accent: #d98a3a; --h3d-glyph: #fff6e0; --h3d-glyph-glow: #d98a3a; --h3d-halo: .3; --h3d-additive: 1;
+}
 
 body { background: var(--paper); font-size: 16px; }
 ::selection { background: var(--fill); color: var(--on-fill); }
