@@ -11,7 +11,7 @@ Web học tiếng Trung miễn phí cho người Việt, từ pinyin đến HSK 
 - **Chữ Hán:** nét cơ bản, bộ thủ, luyện viết từng nét.
 - **Từ vựng HSK 1–6:** 4991 từ, có pinyin, nghĩa tiếng Việt và âm Hán Việt.
 - **Ngữ pháp** trọng tâm kèm ví dụ.
-- **Tiếng Trung ở cửa hàng tiện lợi** (cho người làm thêm ở Hàn Quốc): lộ trình 10 chặng, tên món trên kệ kèm tiếng Hàn, từ vựng bán hàng, câu nói với khách, đọc giá tiền won, hội thoại tập nói vai nhân viên và luyện nghe. Dữ liệu trong src/data/store/.
+- **Tiếng Trung ở cửa hàng tiện lợi** (cho người làm thêm ở Hàn Quốc): lộ trình 10 chặng, màn hình dùng ngay tại quầy (nói nhanh, đưa chữ to cho khách, tính tiền thối, nghe khách nói, khách chỉ ảnh), hơn 200 món trên kệ kèm ảnh và tên tiếng Hàn, từ vựng bán hàng, câu nói với khách, đọc giá tiền won, hội thoại tập nói vai nhân viên và luyện nghe. Dữ liệu trong src/data/store/.
 - **Flashcard** ôn từ theo chu kỳ nhắc lại.
 - **Kiểm tra** trắc nghiệm 10 câu.
 - **Dịch** Việt – Trung và phân tích câu.

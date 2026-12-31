@@ -24,7 +24,7 @@ export const ROADMAP = [
   {
     id: 'an-uong', hz: '吃', title: 'Đồ ăn và đồ uống',
     goal: 'Nghe tên món là biết kệ nào: cơm nắm, mì ly, sữa chuối, nước suối.',
-    go: [['shelf', 'com', 'Cơm & đồ nóng'], ['shelf', 'mi', 'Mì & đồ khô'], ['shelf', 'do-uong', 'Đồ uống'], ['ear', 'item', 'Nghe tên món']],
+    go: [['shelf', 'com', 'Cơm & đồ nóng'], ['shelf', 'mi', 'Mì & đồ khô'], ['shelf', 'do-uong', 'Đồ uống'], ['ear', 'photo', 'Nhìn ảnh, chọn tên'], ['ear', 'item', 'Nghe tên món']],
   },
   {
     id: 'tim-hang', hz: '找', title: 'Chỉ chỗ và khuyến mãi',
@@ -38,8 +38,8 @@ export const ROADMAP = [
   },
   {
     id: 'ke-khac', hz: '货', title: 'Các kệ còn lại',
-    goal: 'Biết tên bánh kẹo, đồ dùng cá nhân và mấy loại thuốc được bán ở cửa hàng.',
-    go: [['shelf', 'banh-keo', 'Bánh kẹo & kem'], ['shelf', 'ca-nhan', 'Đồ cá nhân'], ['shelf', 'thuoc', 'Thuốc']],
+    goal: 'Biết tên bánh kẹo, trái cây, đồ dùng và mấy loại thuốc được bán ở cửa hàng.',
+    go: [['shelf', 'banh-keo', 'Bánh kẹo & kem'], ['shelf', 'trai-cay', 'Trái cây'], ['shelf', 'ca-nhan', 'Đồ cá nhân'], ['shelf', 'gia-dung', 'Đồ điện & gia dụng'], ['shelf', 'thuoc', 'Thuốc']],
   },
   {
     id: 'su-co', hz: '换', title: 'Nạp thẻ, đổi trả, sự cố',

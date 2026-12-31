@@ -31,7 +31,7 @@ export const DIALOGS = [
     title: 'Mua thuốc lá nhưng thiếu giấy tờ',
     lines: [
       ['guest', '你好，我要一包香烟，左边第三个。', 'nǐ hǎo, wǒ yào yì bāo xiāng yān, zuǒ biān dì sān ge', 'Chào bạn, cho tôi một bao thuốc lá, cái thứ ba bên trái.'],
-      ['me', '好的，请出示身份证或护照。', 'hǎo de, qǐng chū shì shēn fèn zhèng huò hù zhào', 'Vâng, xin cho xem căn cước hoặc hộ chiếu.'],
+      ['me', '好的，请出示护照或外国人登录证。', 'hǎo de, qǐng chū shì hù zhào huò wài guó rén dēng lù zhèng', 'Vâng, xin cho xem hộ chiếu hoặc thẻ người nước ngoài.'],
       ['guest', '我没带护照，可以看照片吗？', 'wǒ méi dài hù zhào, kě yǐ kàn zhào piàn ma?', 'Tôi không mang hộ chiếu, xem ảnh chụp được không?'],
       ['me', '不好意思，照片不行，要看原件。', 'bù hǎo yì si, zhào piàn bù xíng, yào kàn yuán jiàn', 'Xin lỗi, ảnh chụp không được, phải xem bản gốc.'],
       ['guest', '我已经三十岁了！', 'wǒ yǐ jīng sān shí suì le!', 'Tôi ba mươi tuổi rồi mà!'],

@@ -9,9 +9,11 @@ import { playStore, stopAudio } from '../../lib/storeAudio'
 import { setMascot } from '../../lib/mascot'
 import { addInk } from '../../lib/progress'
 import { Icon, Py } from '../ui'
+import IMAGES from '../../data/store/images.json'
+import { Photo } from './StorePhoto'
 
 const SIZE = 10
-const itemPool = (groups) => groups.flatMap((g) => g.items).map(([zh, py, vi, ko]) => ({ who: 'me', zh, py, show: vi, ko }))
+const itemPool = (groups) => groups.flatMap((g) => g.items).map(([zh, py, vi, ko]) => ({ who: 'me', zh, py, show: vi, vi, ko }))
 const MODES = {
   guest: {
     label: 'Khách nói gì?',
@@ -22,6 +24,12 @@ const MODES = {
     label: 'Khách tìm món nào?',
     ask: 'Đây là món nào?',
     pool: itemPool(PRODUCTS),
+    photos: true,
+  },
+  photo: {
+    label: 'Nhìn ảnh, chọn tên',
+    ask: 'Món này tiếng Trung là gì?',
+    pool: itemPool(PRODUCTS).filter((o) => IMAGES[o.zh]).map((o) => ({ ...o, show: o.zh, look: true })),
   },
   word: {
     label: 'Từ bán hàng',
@@ -52,12 +60,12 @@ function makeRound(mode) {
 }
 
 export function StoreEar({ start }) {
-  const [mode, setMode] = useState(MODES[start] ? start : 'guest')
+  const [mode, setMode] = useState(MODES[start]?.pool.length >= SIZE ? start : 'guest')
   const [turn, setTurn] = useState(0)
   return (
     <div className="stack">
       <div className="chips" role="group" aria-label="Chọn bài nghe">
-        {Object.entries(MODES).map(([id, m]) => (
+        {Object.entries(MODES).filter(([, m]) => m.pool.length >= SIZE).map(([id, m]) => (
           <button key={id} type="button" className={mode === id ? 'chip active' : 'chip'} aria-pressed={mode === id} onClick={() => { stopAudio(); setMode(id) }}>
             {m.label}
           </button>
@@ -81,6 +89,7 @@ function Round({ mode, onAgain }) {
     if (picked) return
     const ok = o.show === cur.show
     setPicked(o.show)
+    if (cur.look) playStore(cur.zh, cur.who)
     setMascot(ok ? 'cheer' : 'sad', 1600)
     if (ok) {
       setScore((s) => s + 1)
@@ -90,7 +99,7 @@ function Round({ mode, onAgain }) {
   const next = () => {
     setPicked(null)
     setI(i + 1)
-    if (set[i + 1]) playStore(set[i + 1].zh, set[i + 1].who)
+    if (set[i + 1] && !cur.look) playStore(set[i + 1].zh, set[i + 1].who)
   }
 
   if (!cur)
@@ -105,11 +114,15 @@ function Round({ mode, onAgain }) {
   return (
     <div className="panel drill">
       <p className="muted">Câu {i + 1}/{set.length} · Đúng {score}</p>
-      <button type="button" className="btn primary big-btn" onClick={() => playStore(cur.zh, cur.who)}>
-        <Icon name="play" /> {picked ? 'Nghe lại' : 'Nghe'}
-      </button>
+      {cur.look ? (
+        <Photo zh={cur.zh} alt="Ảnh món cần đoán tên" className="sv-photo quiz" />
+      ) : (
+        <button type="button" className="btn primary big-btn" onClick={() => playStore(cur.zh, cur.who)}>
+          <Icon name="play" /> {picked ? 'Nghe lại' : 'Nghe'}
+        </button>
+      )}
       <p>{MODES[mode].ask}</p>
-      <div className="sv-picks">
+      <div className={MODES[mode].photos ? 'sv-picks photos' : 'sv-picks'}>
         {cur.options.map((o) => (
           <button
             key={o.show}
@@ -118,14 +131,17 @@ function Round({ mode, onAgain }) {
             className={`choice ${picked ? (o.show === cur.show ? 'right' : o.show === picked ? 'wrong' : '') : ''}`}
             onClick={() => pick(o)}
           >
-            {o.show}
-            {o.ko && <span className="sv-pick-ko" lang="ko">{o.ko}</span>}
+            {MODES[mode].photos && <Photo zh={o.zh} />}
+            {o.look ? <><span className="hz sv-zh" lang="zh">{o.zh}</span><Py text={o.py} /></> : o.show}
+            {o.ko && !o.look && <span className="sv-pick-ko" lang="ko">{o.ko}</span>}
           </button>
         ))}
       </div>
       {picked && (
         <div className="reveal" role="status">
           <span className="hz lg" lang="zh">{cur.zh}</span> <Py text={cur.py} />
+          {cur.look && <span>{cur.vi} · <span lang="ko">{cur.ko}</span></span>}
+          {cur.look && <button type="button" className="btn ghost" onClick={() => playStore(cur.zh, cur.who)}><Icon name="sound" /> Nghe lại</button>}
           <button type="button" className="btn" onClick={next}>{i + 1 === set.length ? 'Xem kết quả' : 'Câu tiếp'}</button>
         </div>
       )}

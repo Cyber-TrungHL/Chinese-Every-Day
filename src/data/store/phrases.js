@@ -86,7 +86,7 @@ export const PHRASES = [
       ['guest', '我要一包香烟。', 'wǒ yào yì bāo xiāng yān', 'Cho tôi một bao thuốc lá.', '담배 한 갑 주세요.'],
       ['me', '您要哪一种？', 'nín yào nǎ yì zhǒng?', 'Anh/chị lấy loại nào?', '어떤 걸로 드릴까요?'],
       ['guest', '左边第三个。', 'zuǒ biān dì sān ge', 'Cái thứ ba bên trái.', '왼쪽에서 세 번째 거요.'],
-      ['me', '请出示身份证或护照。', 'qǐng chū shì shēn fèn zhèng huò hù zhào', 'Xin cho xem căn cước hoặc hộ chiếu.', '신분증이나 여권 보여 주세요.'],
+      ['me', '请出示护照或外国人登录证。', 'qǐng chū shì hù zhào huò wài guó rén dēng lù zhèng', 'Xin cho xem hộ chiếu hoặc thẻ người nước ngoài.', '여권이나 외국인등록증 보여 주세요.'],
       ['guest', '可以看手机里的照片吗？', 'kě yǐ kàn shǒu jī lǐ de zhào piàn ma?', 'Xem ảnh chụp trong điện thoại được không?', '휴대폰 사진으로 보여 드려도 돼요?'],
       ['me', '照片不行，要看原件。', 'zhào piàn bù xíng, yào kàn yuán jiàn', 'Ảnh chụp không được, phải xem bản gốc.', '사진은 안 돼요. 실물을 보여 주셔야 해요.'],
       ['me', '没有证件不能卖。', 'méi yǒu zhèng jiàn bù néng mài', 'Không có giấy tờ thì không bán được.', '신분증이 없으면 판매할 수 없어요.'],

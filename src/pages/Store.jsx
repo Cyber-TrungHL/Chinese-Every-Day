@@ -9,12 +9,16 @@ import { playStore, setPlaybackRate, stopAudio } from '../lib/storeAudio'
 import { useStored } from '../lib/storage'
 import { HeadArt } from '../components/HeadArt'
 import { Icon, Py, Tabs, VoiceNotice } from '../components/ui'
+import { StoreCounter } from '../components/store/StoreCounter'
+import { StoreShow } from '../components/store/StoreShow'
 import { StoreDialog } from '../components/store/StoreDialog'
 import { StoreEar } from '../components/store/StoreEar'
+import { Photo, PhotoCredits, PhotoDialog } from '../components/store/StorePhoto'
 import { StoreRoad } from '../components/store/StoreRoad'
 
 const TABS = [
   { value: 'road', label: 'Lộ trình' },
+  { value: 'counter', label: 'Tại quầy' },
   { value: 'shelf', label: 'Đồ trên kệ' },
   { value: 'word', label: 'Từ bán hàng' },
   { value: 'talk', label: 'Câu nói với khách' },
@@ -26,6 +30,9 @@ const TABS = [
 export default function Store() {
   const [stored, setTab] = useStored('storeTab', 'road')
   const tab = TABS.some((t) => t.value === stored) ? stored : 'road'
+  const [zoom, setZoom] = useState(null) // món đang xem ảnh lớn
+  const [show, setShow] = useState(null) // câu đang phóng to cho khách đọc
+  const [favs, setFavs] = useStored('storeFavs', [])
   const [picks, setPicks] = useState({}) // nhóm đang lọc của từng tab
   const [slow, setSlow] = useStored('storeSlow', false)
   const [now, setNow] = useState(null) // hàng đang phát
@@ -51,7 +58,7 @@ export default function Store() {
     change(v)
     window.scrollTo(0, 0)
   }
-  const browse = (v) => ({ pick: picks[v] || null, setPick: (id) => setPicks((p) => ({ ...p, [v]: id })), now, play })
+  const browse = (v) => ({ pick: picks[v] || null, setPick: (id) => setPicks((p) => ({ ...p, [v]: id })), now, play, zoom: setZoom, show: setShow, favs, setFavs })
 
   return (
     <div className="page">
@@ -72,12 +79,15 @@ export default function Store() {
         </label>
       </div>
       {tab === 'road' && <StoreRoad open={open} />}
+      {tab === 'counter' && <StoreCounter play={play} now={now} show={setShow} favs={favs} zoom={setZoom} />}
       {tab === 'shelf' && (
         <Browse key="shelf" groups={PRODUCTS} rowOf={itemRow} {...browse('shelf')} placeholder="Tìm món: sữa chuối, 우유, niu nai…" />
       )}
+      {tab === 'shelf' && <PhotoCredits groups={PRODUCTS} />}
       {tab === 'word' && (
         <Browse key="word" groups={WORDS} rowOf={itemRow} {...browse('word')} placeholder="Tìm từ: tiền mặt, 할인, tui kuan…" />
       )}
+      {tab === 'word' && <PhotoCredits groups={WORDS} />}
       {tab === 'talk' && (
         <Browse key="talk" groups={PHRASES} rowOf={phraseRow} {...browse('talk')} wide placeholder="Tìm câu: túi, hâm nóng, 영수증…" />
       )}
@@ -89,11 +99,13 @@ export default function Store() {
         </div>
       )}
       {tab === 'ear' && <StoreEar start={picks.ear} />}
+      <StoreShow item={show} onClose={() => { setShow(null); stopAudio(); setNow(null) }} play={play} />
+      <PhotoDialog r={zoom} onClose={() => setZoom(null)} play={play} />
     </div>
   )
 }
 
-const itemRow = ([zh, py, vi, ko]) => ({ zh, py, vi, ko, who: 'me' })
+const itemRow = ([zh, py, vi, ko]) => ({ zh, py, vi, ko, who: 'me', photo: true })
 const phraseRow = ([who, zh, py, vi, ko]) => ({ zh, py, vi, ko, who, tag: true })
 
 // Bỏ dấu để tìm được cả khi gõ không dấu: "sua chuoi", "niu nai", "niunai"
@@ -105,7 +117,7 @@ function matches(r, q) {
 }
 
 // Danh sách theo nhóm, có ô tìm và nút lọc nhóm
-function Browse({ groups, rowOf, pick, setPick, now, play, placeholder, wide = false }) {
+function Browse({ groups, rowOf, pick, setPick, now, play, zoom, show, favs, setFavs, placeholder, wide = false }) {
   const [q, setQ] = useState('')
   const searching = q.trim() !== ''
   const shown = groups
@@ -138,7 +150,7 @@ function Browse({ groups, rowOf, pick, setPick, now, play, placeholder, wide = f
           <h2 className="h3">{g.title} {g.ko && <span className="muted sv-ko-head" lang="ko">{g.ko}</span>}</h2>
           {g.note && !searching && <p className="muted small">{g.note}</p>}
           <div className={wide ? 'sv-list wide' : 'sv-list'}>
-            {g.rows.map((r) => <Row key={`${r.who}|${r.zh}`} r={r} on={now === `${r.who}|${r.zh}`} play={play} />)}
+            {g.rows.map((r) => <Row key={`${r.who}|${r.zh}`} r={r} on={now === `${r.who}|${r.zh}`} play={play} zoom={zoom} show={show} fav={favs.includes(r.zh)} setFavs={setFavs} />)}
           </div>
         </section>
       ))}
@@ -146,8 +158,8 @@ function Browse({ groups, rowOf, pick, setPick, now, play, placeholder, wide = f
   )
 }
 
-function Row({ r, on, play }) {
-  return (
+function Row({ r, on, play, zoom, show, fav, setFavs }) {
+  const row = (
     <button type="button" className={on ? 'sv-row on' : 'sv-row'} onClick={() => play(r.zh, r.who)}>
       <span className="sv-main">
         {r.tag && <span className={`sv-who ${r.who}`}>{r.who === 'me' ? 'Bạn nói' : 'Khách nói'}</span>}
@@ -158,6 +170,24 @@ function Row({ r, on, play }) {
       <span className="sv-ko" lang="ko">{r.ko}</span>
       <Sound on={on} />
     </button>
+  )
+  if (r.tag && r.who === 'me')
+    return (
+      <div className="sv-side-row">
+        {row}
+        <div className="sv-side">
+          <button type="button" className={fav ? 'on' : ''} aria-pressed={fav} aria-label={`Câu hay dùng: ${r.vi}`} title={fav ? 'Bỏ đánh dấu' : 'Đánh dấu hay dùng'} onClick={() => setFavs((l) => (fav ? l.filter((x) => x !== r.zh) : [...l, r.zh]))}><Icon name="star" /></button>
+          <button type="button" aria-label={`Đưa khách xem: ${r.vi}`} title="Đưa khách xem" onClick={() => show({ zh: r.zh, vi: r.vi })}><Icon name="expand" /></button>
+        </div>
+      </div>
+    )
+  if (r.tag) return <div className="sv-side-row">{row}<div className="sv-side" /></div>
+  if (!r.photo) return row
+  return (
+    <div className="sv-photo-row">
+      <button type="button" className="sv-thumb" onClick={() => zoom(r)} aria-label={`Xem ảnh lớn: ${r.vi}`}><Photo zh={r.zh} /></button>
+      {row}
+    </div>
   )
 }
 

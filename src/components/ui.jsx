@@ -26,6 +26,10 @@ const ICONS = {
   target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></>,
   tick: <><rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8 12.500l3 3 5-6" /></>,
   chat: <path d="M4 5.500h16v11H10L5.5 20v-3.500H4z" />,
+  star: <path d="M12 4l2.5 5.200 5.700.800-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.800z" />,
+  expand: <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />,
+  mic: <><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" /></>,
+  flip: <path d="M7 4v13M3.500 13.500L7 17l3.500-3.500M17 20V7M13.500 10.500L17 7l3.500 3.500" />,
   book: <path d="M12 6.500C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.500V5C17 4.5 14 5 12 6.500zM12 6.500v13" />,
 }
 // Tên không có trong bảng (ví dụ chữ Hán 文, 词) thì hiện nguyên chữ

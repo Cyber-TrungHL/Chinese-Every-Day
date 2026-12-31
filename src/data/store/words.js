@@ -73,6 +73,7 @@ export const WORDS = [
       ['换', 'huàn', 'đổi', '교환'],
       ['身份证', 'shēn fèn zhèng', 'căn cước', '신분증'],
       ['护照', 'hù zhào', 'hộ chiếu', '여권'],
+      ['外国人登录证', 'wài guó rén dēng lù zhèng', 'thẻ người nước ngoài ở Hàn', '외국인등록증'],
     ],
   },
 ]
