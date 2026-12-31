@@ -50,7 +50,7 @@ export function PhotoCredits({ groups }) {
   return (
     <details className="sv-credits">
       <summary>Nguồn ảnh ({rows.length})</summary>
-      <p className="muted small">Ảnh từ Wikimedia Commons, đã cắt vuông và thu nhỏ. Ảnh minh họa loại hàng; nhãn hiệu trên kệ của bạn có thể khác.</p>
+      <p className="muted small">Ảnh từ Wikimedia Commons, Open Food Facts và các trang cùng nhóm (Open Beauty Facts, Open Products Facts, Open Pet Food Facts), đã cắt vuông và thu nhỏ. Ảnh minh họa loại hàng; nhãn hiệu trên kệ của bạn có thể khác.</p>
       <ul>
         {rows.map(([zh, , vi]) => (
           <li key={zh}>
