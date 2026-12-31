@@ -12,6 +12,8 @@ import Dictation from './pages/Dictation'
 const Translate = lazy(() => import('./pages/Translate'))
 // Giáo trình Boya kèm dữ liệu bài học và bảng âm thanh: tải khi mở
 const Boya = lazy(() => import('./pages/Boya'))
+// Tiếng Trung cửa hàng tiện lợi: dữ liệu và bảng âm thanh riêng, tải khi mở
+const Store = lazy(() => import('./pages/Store'))
 import { ThemeToggle, ContactButton, Icon } from './components/ui'
 import { Mascot } from './components/Mascot'
 import { JourneyBadge } from './components/Journey'
@@ -21,6 +23,7 @@ const nav = [
   { to: '/pinyin', label: 'Pinyin & thanh điệu', hz: '音' },
   { to: '/chu-han', label: 'Chữ Hán & bộ thủ', hz: '字' },
   { to: '/giao-trinh', label: 'Giáo trình Boya 1', hz: '博' },
+  { to: '/cua-hang', label: 'Cửa hàng tiện lợi', hz: '店' },
 ]
 const levels = [1, 2, 3, 4, 5, 6]
 const practice = [
@@ -30,12 +33,13 @@ const practice = [
   { to: '/dich', label: 'Dịch Trung ↔ Việt', hz: '译' },
   { to: '/tien-do', label: 'Tiến độ', hz: '进' },
 ]
-// Thanh tab dưới (điện thoại): 4 nơi hay vào nhất, còn lại nằm trong Menu
+// Thanh tab dưới (điện thoại): 5 nơi hay vào nhất, còn lại nằm trong Menu
 const tabs = [
   { to: '/', label: 'Lộ trình', hz: '路', end: true },
   { to: '/giao-trinh', label: 'Giáo trình', hz: '博' },
   { to: '/hsk/1', match: '/hsk', label: 'HSK', hz: '词' },
   { to: '/flashcard', label: 'Flashcard', hz: '卡' },
+  { to: '/cua-hang', label: 'Cửa hàng', hz: '店' },
 ]
 
 // Đổi trang: cuộn lên đầu, đặt tên tab và đưa tiêu điểm vào nội dung cho người dùng bàn phím, trình đọc màn hình
@@ -110,6 +114,7 @@ function pageTitle(pathname) {
   return {
     '/pinyin': 'Pinyin & thanh điệu',
     '/chu-han': 'Chữ Hán & bộ thủ',
+    '/cua-hang': 'Cửa hàng tiện lợi',
     '/flashcard': 'Flashcard',
     '/kiem-tra': 'Kiểm tra',
     '/nghe-chep': 'Nghe chép & viết',
@@ -208,6 +213,7 @@ export default function App() {
             <Route path="/nghe-chep" element={<Dictation />} />
             <Route path="/tien-do" element={<Progress />} />
             <Route path="/giao-trinh/*" element={<Suspense fallback={<p className="muted">Đang tải giáo trình…</p>}><Boya /></Suspense>} />
+            <Route path="/cua-hang" element={<Suspense fallback={<p className="muted">Đang tải bài cửa hàng…</p>}><Store /></Suspense>} />
             <Route path="/dich" element={<Suspense fallback={<p className="muted">Đang tải công cụ dịch…</p>}><Translate /></Suspense>} />
             <Route path="*" element={<Home />} />
           </Routes>

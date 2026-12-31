@@ -4,54 +4,13 @@
 import manifest from '../data/boya/audio.json'
 import { VOICES, voiceOf } from '../data/boya/book'
 import { sylFile } from './boya'
-import { speak } from './speak'
-import { setMascot } from './mascot'
+import { fallback, playFile as playUrl, playSequence as playLines, setPlaybackRate, stopAudio } from './player'
+
+export { setPlaybackRate, stopAudio }
 
 const base = `${import.meta.env.BASE_URL || './'}audio/boya/`
 const sylSet = new Set(manifest.s || [])
-let audio = null
-let token = 0
-let rate = 1
-
-export function setPlaybackRate(r) {
-  rate = r
-  if (audio) audio.playbackRate = r
-}
-
-export function stopAudio() {
-  token++
-  if (audio) {
-    audio.pause()
-    audio = null
-  }
-  if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
-}
-
-// Phát một file; trả về Promise kết thúc khi phát xong (hoặc bị dừng)
-function playFile(path) {
-  stopAudio()
-  const my = ++token
-  return new Promise((resolve, reject) => {
-    const a = new Audio(base + path)
-    a.playbackRate = rate
-    audio = a
-    a.onended = () => {
-      setMascot('listen', 300)
-      resolve(my === token)
-    }
-    a.onerror = () => reject(new Error('audio'))
-    a.onloadedmetadata = () => setMascot('listen', (a.duration / rate) * 1000 + 400)
-    a.play().catch(reject)
-  })
-}
-
-// Giọng trình duyệt: không có sự kiện kết thúc ổn định nên ước lượng theo độ dài câu
-function fallback(text) {
-  const my = ++token
-  speak(text, 0.8 * rate)
-  const ms = 700 + [...text].length * 330
-  return new Promise((resolve) => setTimeout(() => resolve(my === token), ms / rate))
-}
+const playFile = (path) => playUrl(base + path)
 
 const sentenceFile = (text, who) => manifest.t?.[`${voiceOf(who)}|${text}`] || manifest.t?.[`${VOICES.default}|${text}`]
 
@@ -88,15 +47,6 @@ export async function playFourTones(syl) {
 }
 
 // Đọc nối tiếp nhiều câu; dừng khi stopAudio() được gọi. onLine(i) báo câu đang đọc.
-export async function playSequence(lines, onLine, gap = 350) {
-  for (let i = 0; i < lines.length; i++) {
-    onLine?.(i)
-    const ok = await playText(lines[i].text, lines[i].who)
-    if (!ok) return false
-    const my = token
-    await new Promise((r) => setTimeout(r, gap))
-    if (my !== token) return false
-  }
-  onLine?.(-1)
-  return true
+export function playSequence(lines, onLine, gap = 350) {
+  return playLines(lines, (l) => playText(l.text, l.who), onLine, gap)
 }

@@ -11,6 +11,7 @@ Web học tiếng Trung miễn phí cho người Việt, từ pinyin đến HSK 
 - **Chữ Hán:** nét cơ bản, bộ thủ, luyện viết từng nét.
 - **Từ vựng HSK 1–6:** 4991 từ, có pinyin, nghĩa tiếng Việt và âm Hán Việt.
 - **Ngữ pháp** trọng tâm kèm ví dụ.
+- **Tiếng Trung ở cửa hàng tiện lợi** (cho người làm thêm ở Hàn Quốc): lộ trình 10 chặng, tên món trên kệ kèm tiếng Hàn, từ vựng bán hàng, câu nói với khách, đọc giá tiền won, hội thoại tập nói vai nhân viên và luyện nghe. Dữ liệu trong src/data/store/.
 - **Flashcard** ôn từ theo chu kỳ nhắc lại.
 - **Kiểm tra** trắc nghiệm 10 câu.
 - **Dịch** Việt – Trung và phân tích câu.
@@ -26,5 +27,5 @@ Mở http://localhost:5173 để xem web.
 - Danh sách từ HSK: [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (giấy phép MIT).
 - Dữ liệu nét chữ: [Hanzi Writer](https://hanziwriter.org) (giấy phép Arphic Public License).
 - Nghĩa tiếng Việt và âm Hán Việt được biên soạn thêm.
-- Âm thanh Giáo trình Boya: âm tiết và từ vựng là bản ghi giọng người thật của [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0: Chen Wang, Yue Tan, Nicolas Vion, Hugo Lopez); hội thoại và câu dùng giọng đọc neural của Microsoft Edge (edge-tts). Tạo lại bằng `node scripts/build-boya-audio.mjs` (cần `pip install edge-tts`).
+- Âm thanh Giáo trình Boya: âm tiết và từ vựng là bản ghi giọng người thật của [Audio-CMN](https://github.com/hugolpz/audio-cmn) (CC BY-SA 4.0: Chen Wang, Yue Tan, Nicolas Vion, Hugo Lopez); hội thoại và câu dùng giọng đọc neural của Microsoft Edge (edge-tts). Tạo lại bằng `node scripts/build-boya-audio.mjs` (cần `pip install edge-tts`). Âm thanh phần cửa hàng tiện lợi cũng dùng edge-tts: `node scripts/build-store-audio.mjs`.
 
